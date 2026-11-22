@@ -1,16 +1,16 @@
 # Phase 16 — Calendar and reminders
 
 - Status: `blocked-external`
-- Started / updated: 2026-11-01 / 2026-11-04
+- Started / updated: 2026-11-01 / 2026-11-22
 - Namespace: current numbered roadmap
 - Recommended Codex model / reasoning: gpt-6-astra / ultra (recommendation only)
-- Session start / five-hour stop: 2026-11-04 17:47 / 2026-11-04 22:47 America/Toronto
+- Prior implementation session start / five-hour stop: 2026-11-04 17:47 / 2026-11-04 22:47 America/Toronto
 
 ## Objective and scope
 
 Inspect bounded events, detect conflicts, prepare unsent changes and reuse existing
-owner-authored foreground reminder policy. Phase 7 dependency is complete. Phase 15
-is independently blocked; no email access is required. Read historical expansion J,
+owner-authored foreground reminder policy. Phase 7 dependency and independent Phase 15
+acceptance are complete. Phase 16 requires zero email access. Read historical expansion J,
 security, execution protocol, full roadmap and current architecture before implementation.
 Local foundation used an explicit `.ics` source; owner now selected Google primary calendar.
 No ambient account discovery, automatic provider acquisition, provider mutation, invitations,
@@ -46,6 +46,29 @@ Provider selection is missing information, not permission for account access.
   required live read evidence.
 
 ## Milestone log
+
+### Independent preflight — 2026-11-22
+
+The owner directed that work without owner input come first. The master roadmap now records
+the work order. Baseline `ff28fe2` matched `main`, `origin/main` and the live remote before this
+documentation update. The Calendar runbook records that Google-side revocation can invalidate
+Gmail credentials when both OAuth clients share the Phase 15 project.
+
+- The inert `google-plan` and 289 focused Calendar/reminder tests passed on the prior review.
+  A fresh wheel matches all 221 installed package files to source, prints the inactive plan,
+  and passes 201 Google Calendar adapter, auth and proof tests in a locked Python 3.12 environment.
+- Base, optional voice/vision and Garmin environments were synchronized and audited in separate
+  ignored directories. Lock checks, strict audits, Ruff, Mypy, 175 PWA lifecycle/PCM tests,
+  72 desktop accessibility cases, nine `prototype-text` cases, documentation anchors and secret
+  scans passed.
+- The full locked suite passed **2,315 tests** with three existing skips and **87.12%** combined
+  statement/branch coverage in 367.36 s on Python 3.12.16 with pure-Python coverage. An earlier
+  Python 3.11 full run reported fixture failures and was stopped. The focused 11-case attachment
+  web diagnostic passed on 3.11. The complete 3.12 run used a fresh ignored temporary directory
+  and retained the 85% coverage floor. The existing Starlette TestClient warning remains.
+- Phase 16 has zero live Google access. The owner session still covers setup and new OAuth
+  consent, Google sign-in, and a separately approved exact interval for one primary-calendar read.
+  Publication and closure after that proof follow the existing gates.
 
 ### Protected foreground auth preparation — 2026-11-04
 
@@ -307,12 +330,12 @@ documentation alone updated afterward. Current architecture is unchanged; [calen
 records placement/lifecycle/recovery. Exact staged/publication agreement, root refs/push and
 fresh exact-commit CI are separately checked during publication and retained in ignored receipt
 plus final handoff. No phase completion or live provider acceptance inferred from publication.
-Progress **14/19 primary receipts closed (~74%)**, unweighted management count;
-mobile/physical acceptance remains unestablished. Original Google read-adapter milestone published
+The [master ledger](../../JARVIS_MASTER_ROADMAP.md#phase-ledger) records current progress.
+Original Google read-adapter milestone published
 ten reviewed paths; the 2026-11-04 protected-auth milestone contains 14 reviewed paths. Source
 hashes, exact tested/publication tree, refs and fresh CI are separately retained in ignored
 `runtime/phase16/auth/` receipts and final handoff. No live/provider/phase completion inferred.
 Next current phase:
-**Continue Phase 16** with selected Google primary/same personal account, prepared setup
-decision, actual protected auth and applicable live-read authority. Phase 15 remains
-independently blocked; Phase 17 is not started by this report.
+**Continue Phase 16** following the master's [work order](../../JARVIS_MASTER_ROADMAP.md#next-action).
+Complete independent checks before the owner session for separate setup/OAuth consent and
+approval of one exact live read. Phases 15 and 17 are complete. Phase 18 depends on Phase 16.

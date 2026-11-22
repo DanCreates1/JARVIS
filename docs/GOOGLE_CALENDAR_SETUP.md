@@ -155,11 +155,13 @@ rtk proxy uv run --locked jarvis calendar google-disconnect `
   --account <exact-lowercase-account> --client-file C:\private\calendar-desktop.json
 ```
 
-Deletion affects only this local Calendar grant; it does not revoke Google consent or delete events,
-Gmail grants or history. Provider revocation stays an explicit owner operation in Google Account
-settings. No automatic remote revocation/token replacement. New consent after expiration or
-revocation requires applicable approval. Google's External/Testing refresh grants can expire after
-seven days for these scopes; expiry is unavailable evidence, not authority to log in again. See
+Local disconnect removes only the Calendar credential from Windows Credential Manager. Google
+consent, events, Gmail grants and history are unaffected by the local command. Google-side
+revocation is project-wide and can invalidate Gmail grants if both clients share the Phase 15
+project. Remote revocation requires a separate owner decision. See
+[Google's revocation behavior](https://developers.google.com/identity/protocols/oauth2/native-app#tokenrevoke).
+New consent after expiration or revocation requires applicable approval. External/Testing grants
+can expire after seven days for these scopes. See
 [Google token expiration](https://developers.google.com/identity/protocols/oauth2#expiration).
 Current official desktop/scopes/expiration/Windows CredWrite contracts rechecked 2026-11-04;
 [Windows storage contract](https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credwritew).

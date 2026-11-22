@@ -74,7 +74,8 @@ soak, task-only source publication and fresh exact-source CI pass.
 [Completion](phase-reports/current/PHASE_17_COMPLETION.md), [bounded controls](BACKGROUND_PROACTIVITY.md).
 Production activation/external notifications excluded; Phase 18 remains unstarted.
 
-Definitions, exact prerequisites, current status and gates are in the master:
+The master records definitions, exact prerequisites, current status, gates and the
+[work ordered by owner involvement](JARVIS_MASTER_ROADMAP.md#next-action).
 
 | Current IDs | Planned owner value |
 | --- | --- |

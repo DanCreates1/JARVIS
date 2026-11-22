@@ -446,13 +446,32 @@ as legacy when a number collides. Old PROTO names remain searchable aliases only
 
 ## Next action
 
-**Next: Continue Phase 16 — Calendar and reminders.** Phase 15 bounded protected Gmail acceptance
-and Phase 17 isolated scheduling acceptance are complete. Review [Calendar progress](phase-reports/current/PHASE_16_PROGRESS.md)
-and the [prepared Google primary-calendar setup](GOOGLE_CALENDAR_SETUP.md); independent Calendar
-scope/setup/grant authority and actual bounded live proof remain pending. Gmail consent grants
-no Calendar or background acquisition authority. Phase 18 — Daily briefing remains unstarted
-and depends on the actual approved-source prerequisites. No next phase starts automatically.
-No production activation, external notifications, new scopes or deployment authority follows.
-Preserve held provider/native changes, prototype-text, current locks, Wikimedia/legacy limits,
-endpoint-specific volume qualification and skipped/unverified phone status. Phase 16 initiation
-and provider-independent verification grant no deployment or external-message authority.
+**Next: Continue Phase 16 — Calendar and reminders.** The owner directed that independent work
+come first and run without routine prompts. Phase 15 Gmail acceptance and Phase 17 isolated
+scheduling acceptance are complete.
+
+### Work without owner input
+
+- **Phase 16** — The setup runbook, synthetic checks and release preflight are ready. After
+  consent and the selected read window are available, run the
+  approved proof, record aggregate evidence, run the closure gates and publish verified source.
+  See [Calendar progress](phase-reports/current/PHASE_16_PROGRESS.md).
+- **Phase 18** — Implement and test the briefing using synthetic data and the approved source
+  contracts after its listed dependencies are satisfied. A live demonstration can use only the
+  applicable existing authority. Garmin is optional.
+- **Phase 19** — Run the integrated laptop/PWA, recovery, audit and CI checks after the release
+  dependencies are satisfied. Physical phone checks remain **skipped by owner; unverified**.
+
+### Work requiring owner involvement
+
+- **Phase 16** — Hold the [Google setup decision](GOOGLE_CALENDAR_SETUP.md) until independent work
+  is done. In one session, the owner reviews and approves the Calendar API/client setup and new
+  OAuth grant, handles Google sign-in and consent, and separately approves one exact primary-calendar
+  read window. Gmail consent grants no Calendar authority.
+- **Phases 18 and 19** — Use existing authority for routine work. Bring any actual new private-data
+  access, credential or other consequential decision to the owner only when it is required. The
+  selected release scope excludes public deployment, signing, and native distribution.
+
+Preserve held provider/native changes, `prototype-text`, current locks, Wikimedia/legacy limits
+and endpoint-specific volume qualification. Deferred phases 20–24 require a separate priority
+decision. This work order grants no new provider scopes, deployment or external-message authority.
