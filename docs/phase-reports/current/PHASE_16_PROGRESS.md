@@ -1,7 +1,7 @@
 # Phase 16 — Calendar and reminders
 
 - Status: `blocked-external`
-- Started / updated: 2026-11-01 / 2026-11-23
+- Started / updated: 2026-11-01 / 2026-11-24
 - Namespace: current numbered roadmap
 - Recommended Codex model / reasoning: gpt-6-astra / ultra (recommendation only)
 - Prior implementation session start / five-hour stop: 2026-11-04 17:47 / 2026-11-04 22:47 America/Toronto
@@ -40,12 +40,37 @@ Provider selection is missing information, not permission for account access.
 - [x] Exact-source-bound changes are volatile proposals only; source text grants no authority.
   Reminders prepare existing zero-effect proactivity proposals; activation remains trusted-local.
 - [x] Synthetic restart, duplicate/cancel/privacy/ownership tests and working/isolated full gates.
-- [ ] Authorized selected-source read evidence; missing local path or live provider/auth remains
-  external input. Physical phone checks: **skipped by owner; unverified**.
-- [ ] Runbook, safe publication, exact remote refs and fresh CI. No full phase closure without
-  required live read evidence.
+- [x] Setup, limits and recovery runbook. The owner approved the zero-cost setup and two scopes.
+- [ ] Protected Calendar grant and authorized read/preparation evidence from one exact primary
+  calendar window. Physical phone checks: **skipped by owner; unverified**.
+- [ ] Publish the local documentation work, verify local and remote refs, and confirm fresh CI.
 
 ## Milestone log
+
+### Authorization reconciliation and release preflight — 2026-11-24
+
+Resume baseline `5aac8a1`, clean `main`, two documentation commits ahead of tracking and live
+`origin/main` at `ff28fe2`. The prior owner exchange approves the zero-cost Calendar API setup,
+separate Desktop client, two requested scopes and the protected foreground-grant workflow.
+The reply supplies neither endpoint of the proposed live read. The earlier setup session stopped
+at Google sign-in. No project change, issued grant or live read is recorded. The no-prompt direction
+was honored. The session used only public provider references and isolated synthetic verification.
+No owner credentials, private Calendar data or connected Calendar credentials were accessed.
+
+Fresh Windows Python 3.11.9 base suite: **2,315 passed**, three existing skips, **87.01%**
+combined statement/branch coverage in 268.78 s. The existing Starlette warning remains.
+The fresh installed wheel matches all **221** package files to the working source and passes
+**201** Calendar adapter, protected-auth and proof tests. The inactive `google-plan` passes from
+both installations. Root and Garmin locks and sync, Ruff format/lint, Mypy, strict base,
+voice/vision and Garmin dependency audits, Gitleaks, **175** PWA lifecycle/PCM tests, **72**
+desktop accessibility cases, **9** `prototype-text` cases and **155** local document links and
+anchors passed. The PWA checks used Node 26.13.1. The local evidence is under ignored
+`runtime/phase16-gates-20261124/`. The publication diff contains only documentation.
+
+The noninteractive Git push preflight found no usable write credential. The GitHub connector can
+read the repository, but `5aac8a1` is absent on GitHub and the connector lacks an exact local
+commit upload operation. Preserve the existing commit history. Fresh GitHub CI for the local
+work is pending publication.
 
 ### Independent Windows verification — 2026-11-23
 
@@ -290,19 +315,15 @@ source can be read or required live proof recorded without that input. Completed
 implementation, recovery, release checks and prepared operator contract instead. Do not infer
 Google selection from personal Gmail or inspect a connected calendar to guess. No Phase 17 work
 started. Provider writes/invitations remain separately exact-approved future operations.
-Current Google/primary selection supersedes that missing-choice blocker. Required new calendar
-OAuth setup/grant and actual authorized read remain unavailable; provider selection does not
-approve them. [Prepared review](../../GOOGLE_CALENDAR_SETUP.md) groups Calendar API/client,
-two scopes, exact primary target and one <=7-day/100-entry proof. No external setup, new login,
-grant persistence/renewal or identity/calendar read is authorized yet. The prepared review explicitly
-includes distinct protected Windows refresh-grant storage and bounded foreground same-account
-renewal; no background use, token replacement or scope expansion.
-No owner grant, identity/calendar read or owner protected auth-store creation attempted. Gmail
-approval persists within its existing email scope. Protected Calendar login/storage/renewal and
-aggregate proof are now implemented for explicit trusted-local use, with synthetic-only testing;
-normal runtime/bootstrap remains inactive. Approval is still required for external setup, new
-consent/protected owner-grant creation and the selected live read. This follows root AGENTS.md's
-consequential-action policy, not a routine repository permission gate. No Phase 17 work started.
+The later owner approval covers Google Calendar API setup, the separate Desktop client, the two
+scopes, protected Windows refresh-grant storage and bounded foreground same-account renewal.
+Google sign-in, the actual consent interaction and grant creation remain unverified. No exact
+window was supplied or authorized. The [setup runbook](../../GOOGLE_CALENDAR_SETUP.md) preserves
+the one-page, <=7-day/100-entry limit and the separate invocation boundary. Gmail approval
+persists within its existing email scope. Protected Calendar login/storage/renewal and aggregate
+proof are implemented for explicit trusted-local use and verified synthetically. Normal runtime
+and bootstrap remain inactive. The completion gate requires actual authorized read and unsent
+proposal evidence.
 
 ## Verification and measurements
 
@@ -333,9 +354,9 @@ Local export freshness cannot prove current provider state. Unsupported ICS sema
 the whole snapshot; conflict absence never proves availability across missing sources. No remote
 PWA calendar scope, chat integration or notifications. Existing reminder controls remain off.
 Google adapter remains inactive without a trusted approved token source. Protected calendar
-login/store/foreground renewal and live CLI/proof implementation are present; no real invocation
-or production configuration is inferred. Google primary/account selection is settled; scope/setup authority
-and actual authenticated read proof remain external requirements. Do not reuse Gmail auth or
+login/store/foreground renewal and live CLI/proof implementation are present. The zero-cost setup
+and scope authority are recorded. Setup completion, actual protected consent and authenticated
+exact-window read proof remain external requirements. Do not reuse Gmail auth or
 connected-chat credentials to bridge that boundary. [Prepared setup](../../GOOGLE_CALENDAR_SETUP.md)
 states scope breadth, data minimization and remaining implementation/recovery requirements.
 
@@ -355,5 +376,6 @@ hashes, exact tested/publication tree, refs and fresh CI are separately retained
 `runtime/phase16/auth/` receipts and final handoff. No live/provider/phase completion inferred.
 Next current phase:
 **Continue Phase 16** following the master's [work order](../../JARVIS_MASTER_ROADMAP.md#next-action).
-Complete independent checks before the owner session for separate setup/OAuth consent and
-approval of one exact live read. Phases 15 and 17 are complete. Phase 18 depends on Phase 16.
+The Calendar setup and scopes are approved. The protected grant and separately approved exact
+read window are outstanding. Publish the preserved documentation commits when GitHub write
+access is available. Phases 15 and 17 are complete. Phase 18 depends on Phase 16.

@@ -1,16 +1,17 @@
 # Phase 16 Google Calendar decision and setup review
 
 Owner selected **Google Calendar**, **primary calendar**, **same personal Google account as
-Phase 15**, on 2026-11-01. Selection is not consent to a new OAuth scope, account read or setup
-commitment. No calendar, Google profile, credential, console project or client has been accessed.
-Current implementation includes an inactive read adapter, explicit default-off service factory,
-protected foreground auth/renewal and an aggregate-only proof CLI. Setup approval, actual login
-and live proof remain pending. Connected-chat Calendar credentials are
-not Windows Core credentials. No Gmail grant is reused or expanded.
+Phase 15**, on 2026-11-01. The owner subsequently approved the zero-cost setup and the two scopes
+in steps 1–3 below. The setup session stopped at Google sign-in before any verified project
+change or grant creation. The reply supplied no start or end for step 4. Protected sign-in,
+consent and the separately authorized live read remain pending. The inactive read adapter,
+default-off service factory, protected foreground auth/renewal and aggregate-only proof CLI are
+implemented. Windows Core uses a separate Calendar grant for this workflow.
 
 ## Concrete proposed decision
 
-Review and approve together before external setup/access:
+Steps 1–3 are covered by the recorded setup approval. Step 4 requires a separately approved
+exact read window.
 
 1. Add **Google Calendar API** to the owner-controlled personal project prepared for Phase 15,
    or identify the exact approved replacement project if that project still does not exist.
@@ -58,10 +59,11 @@ Review actual console requirements at setup; stop if it demands billing or a dif
 rtk proxy uv run --locked jarvis calendar google-plan
 ```
 
-This prints the selected target, proposed scopes, limits and explicit disabled/unapproved state.
-It reads no account, client file, token or calendar and opens no browser. Following commands
-are prepared for use **only after the concrete decision above is approved**. No real invocation
-has occurred. Do not substitute Gmail auth or paste tokens into chat/command arguments.
+This prints the selected target, scopes, limits and the inactive plan without an invocation-level
+grant. It reads no account, client file, token or calendar and opens no browser. `google-auth`
+requires the provisioned Desktop client and Google sign-in and consent. `google-proof` requires
+the resulting protected grant and the separately approved exact window. Neither command has a
+recorded live invocation. Keep tokens out of chat and command arguments.
 
 ```powershell
 rtk proxy uv run --locked jarvis calendar google-auth `
@@ -160,10 +162,11 @@ consent, events, Gmail grants and history are unaffected by the local command. G
 revocation is project-wide and can invalidate Gmail grants if both clients share the Phase 15
 project. Remote revocation requires a separate owner decision. See
 [Google's revocation behavior](https://developers.google.com/identity/protocols/oauth2/native-app#tokenrevoke).
-New consent after expiration or revocation requires applicable approval. External/Testing grants
-can expire after seven days for these scopes. See
+New consent after expiration or revocation requires applicable approval. Google issues a refresh
+token with a seven-day expiry for an External/Testing app requesting these scopes. See
 [Google token expiration](https://developers.google.com/identity/protocols/oauth2#expiration).
-Current official desktop/scopes/expiration/Windows CredWrite contracts rechecked 2026-11-04;
+Official desktop OAuth, Calendar scopes, token expiration and Windows CredWrite contracts
+rechecked 2026-11-24.
 [Windows storage contract](https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credwritew).
 
 No calendar cache, database migration or provider mutation to roll back. Existing `.ics` and
