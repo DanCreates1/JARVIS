@@ -452,9 +452,9 @@ scheduling acceptance are complete.
 
 ### Work without owner input
 
-- **Phase 16** — The setup runbook, synthetic checks and release preflight are ready. After
-  consent and the selected read window are available, run the
-  approved proof, record aggregate evidence, run the closure gates and publish verified source.
+- **Phase 16** — The setup runbook is ready. Synthetic checks, release preflight and publication
+  of verified local work can proceed independently. Once the exact live read is authorized, run
+  the approved proof, record aggregate evidence, run the closure gates and publish verified source.
   See [Calendar progress](phase-reports/current/PHASE_16_PROGRESS.md).
 - **Phase 18** — Implement and test the briefing using synthetic data and the approved source
   contracts after its listed dependencies are satisfied. A live demonstration can use only the
@@ -464,10 +464,11 @@ scheduling acceptance are complete.
 
 ### Work requiring owner involvement
 
-- **Phase 16** — Hold the [Google setup decision](GOOGLE_CALENDAR_SETUP.md) until independent work
-  is done. In one session, the owner reviews and approves the Calendar API/client setup and new
-  OAuth grant, handles Google sign-in and consent, and separately approves one exact primary-calendar
-  read window. Gmail consent grants no Calendar authority.
+- **Phase 16** — Keep the [Google setup decision](GOOGLE_CALENDAR_SETUP.md) pending during
+  sessions limited to work under existing authority. When the owner takes up the decision, group
+  review of Calendar API/client setup, Google sign-in and new OAuth consent in one session with
+  separate approval for one exact primary-calendar read window. Gmail consent grants no Calendar
+  authority.
 - **Phases 18 and 19** — Use existing authority for routine work. Bring any actual new private-data
   access, credential or other consequential decision to the owner only when it is required. The
   selected release scope excludes public deployment, signing, and native distribution.

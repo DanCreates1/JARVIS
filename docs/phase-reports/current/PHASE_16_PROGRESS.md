@@ -1,7 +1,7 @@
 # Phase 16 — Calendar and reminders
 
 - Status: `blocked-external`
-- Started / updated: 2026-11-01 / 2026-11-22
+- Started / updated: 2026-11-01 / 2026-11-23
 - Namespace: current numbered roadmap
 - Recommended Codex model / reasoning: gpt-6-astra / ultra (recommendation only)
 - Prior implementation session start / five-hour stop: 2026-11-04 17:47 / 2026-11-04 22:47 America/Toronto
@@ -46,6 +46,24 @@ Provider selection is missing information, not permission for account access.
   required live read evidence.
 
 ## Milestone log
+
+### Independent Windows verification — 2026-11-23
+
+Completed the work available under existing authority. On Windows with freshly synchronized
+locked Python 3.11.9, the full suite passed **2,315 tests** with three existing skips and **86.99%**
+combined statement/branch coverage in 235.52 s. The run used the CI-default coverage settings
+and a fresh ignored `runtime/` temporary directory. The existing Starlette warning remains.
+
+A diagnostic run with `COVERAGE_CORE=pytrace` reproduced web fixture failures and was stopped.
+The 79-case contract, attachment and memory diagnostic and the full gate passed with the default
+tracer. Application code, tests, coverage configuration and the 85% floor were unchanged.
+
+Root and Garmin lock checks, Ruff, Mypy, strict base/optional/Garmin audits, Gitleaks, the
+175 PWA lifecycle/PCM tests, 72 desktop accessibility cases, nine prototype desktop cases and
+the inactive `google-plan` command passed. Verified local documentation links and anchors and
+reviewed the publication diff. This milestone made zero live Google Calendar requests and
+accessed zero owner credentials. Live acceptance remains pending. Physical phone checks remain
+**skipped by owner; unverified**.
 
 ### Independent preflight — 2026-11-22
 
