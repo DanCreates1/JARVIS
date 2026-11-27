@@ -3,8 +3,8 @@
 Current Phase 16: trusted-local CLI read/prepare foundation. One Core, no calendar cache,
 new scheduler, model tool, PWA scope or automatic feature activation. Google primary calendar
 on the Phase 15 personal account is selected; inactive read/protected foreground auth and bounded
-proof commands implemented. Setup and scopes are approved. Google sign-in and consent,
-protected grant creation, and the separately authorized live proof are pending.
+proof commands implemented. The Calendar API and separate Desktop client are set up. Google
+consent, protected grant creation, and the separately authorized live proof are pending.
 [Google setup review](GOOGLE_CALENDAR_SETUP.md),
 [progress](phase-reports/current/PHASE_16_PROGRESS.md).
 
@@ -99,7 +99,7 @@ disable, cancellation, export, delete, replay prevention and restart recovery. N
 ## Provider choice and recovery
 
 Google Calendar primary on the same personal account as Phase 15 is selected. The approved
-setup reached Google sign-in. Setup completion, the protected grant and the separately authorized
+setup produced a validated local Calendar client. The protected grant and the separately authorized
 live proof remain pending. Prepared
 `google-auth`, `google-proof` and `google-disconnect` require their exact local confirmations;
 normal runtime never constructs Calendar auth or activates acquisition. Gmail credentials

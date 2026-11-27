@@ -1,7 +1,7 @@
 # Phase 16 — Calendar and reminders
 
 - Status: `blocked-external`
-- Started / updated: 2026-11-01 / 2026-11-24
+- Started / updated: 2026-11-01 / 2026-11-27
 - Namespace: current numbered roadmap
 - Recommended Codex model / reasoning: gpt-6-astra / ultra (recommendation only)
 - Prior implementation session start / five-hour stop: 2026-11-04 17:47 / 2026-11-04 22:47 America/Toronto
@@ -46,6 +46,17 @@ Provider selection is missing information, not permission for account access.
 - [ ] Publish the local documentation work, verify local and remote refs, and confirm fresh CI.
 
 ## Milestone log
+
+### Google Calendar setup — 2026-11-27
+
+Verified that the Google Calendar API is enabled in the selected Phase 15 project and that
+the separate Calendar Desktop OAuth client was created. A browser inspection exposed the
+first client's secret in tool output. The owner approved replacing that client. Removed it
+and verified the existing Gmail client was still present. Created the replacement and
+validated its private Desktop client JSON outside the checkout. The existing `google-auth`
+command opened consent and returned `calendar_auth_timeout`. The protected grant and one
+expressly approved exact read window remain acceptance prerequisites. No Calendar event read
+or write is recorded at this milestone.
 
 ### Authorization reconciliation and release preflight — 2026-11-24
 
@@ -317,7 +328,8 @@ Google selection from personal Gmail or inspect a connected calendar to guess. N
 started. Provider writes/invitations remain separately exact-approved future operations.
 The later owner approval covers Google Calendar API setup, the separate Desktop client, the two
 scopes, protected Windows refresh-grant storage and bounded foreground same-account renewal.
-Google sign-in, the actual consent interaction and grant creation remain unverified. No exact
+Google Cloud sign-in, API setup and client creation were verified. The OAuth consent interaction
+and grant creation remain unverified. No exact
 window was supplied or authorized. The [setup runbook](../../GOOGLE_CALENDAR_SETUP.md) preserves
 the one-page, <=7-day/100-entry limit and the separate invocation boundary. Gmail approval
 persists within its existing email scope. Protected Calendar login/storage/renewal and aggregate

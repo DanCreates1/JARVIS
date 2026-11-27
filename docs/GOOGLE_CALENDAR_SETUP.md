@@ -2,9 +2,9 @@
 
 Owner selected **Google Calendar**, **primary calendar**, **same personal Google account as
 Phase 15**, on 2026-11-01. The owner subsequently approved the zero-cost setup and the two scopes
-in steps 1–3 below. The setup session stopped at Google sign-in before any verified project
-change or grant creation. The reply supplied no start or end for step 4. Protected sign-in,
-consent and the separately authorized live read remain pending. The inactive read adapter,
+in steps 1–3 below. The Calendar API is enabled in the existing project and the replacement
+Desktop client metadata has been validated locally. The consent attempt timed out. The protected
+grant and separately authorized exact read window remain pending. The inactive read adapter,
 default-off service factory, protected foreground auth/renewal and aggregate-only proof CLI are
 implemented. Windows Core uses a separate Calendar grant for this workflow.
 
@@ -62,8 +62,8 @@ rtk proxy uv run --locked jarvis calendar google-plan
 This prints the selected target, scopes, limits and the inactive plan without an invocation-level
 grant. It reads no account, client file, token or calendar and opens no browser. `google-auth`
 requires the provisioned Desktop client and Google sign-in and consent. `google-proof` requires
-the resulting protected grant and the separately approved exact window. Neither command has a
-recorded live invocation. Keep tokens out of chat and command arguments.
+the resulting protected grant and the separately approved exact window. Consent timed out on the
+first live `google-auth` attempt. No live proof was run. Keep tokens out of chat and command arguments.
 
 ```powershell
 rtk proxy uv run --locked jarvis calendar google-auth `

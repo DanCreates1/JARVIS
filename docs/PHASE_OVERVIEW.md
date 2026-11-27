@@ -1,6 +1,6 @@
 # JARVIS Phase Overview
 
-Navigation view, **2026-11-24**. [Master Roadmap](JARVIS_MASTER_ROADMAP.md) is the **single status
+Navigation view, **2026-11-27**. [Master Roadmap](JARVIS_MASTER_ROADMAP.md) is the **single status
 ledger** and owns scope/dependencies. [Phase Execution](PHASE_EXECUTION.md) owns commands;
 [current reports](phase-reports/current/) hold acceptance evidence. Old phase numbers are legacy
 aliases; the [crosswalk](JARVIS_MASTER_ROADMAP.md#historical-alias-map) resolves collisions.
@@ -64,8 +64,8 @@ and application identity stay intact. [Architecture decision](JARVIS_ARCHITECTUR
   controls. [Contract](CALENDAR.md), [progress](phase-reports/current/PHASE_16_PROGRESS.md).
   Local foundation gates pass. Google primary on Phase 15's personal account selected;
   inactive read/protected foreground auth/proof commands and [setup runbook](GOOGLE_CALENDAR_SETUP.md)
-  are ready. The setup and scopes are approved. Setup stopped at sign-in, and the protected grant
-  and exact-window live proof remain pending.
+  are ready. The API and separate Desktop client are set up. The protected grant and exact-window
+  live proof remain pending.
 
 ## Remaining delivery map
 
