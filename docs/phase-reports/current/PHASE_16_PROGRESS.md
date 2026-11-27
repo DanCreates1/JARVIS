@@ -43,9 +43,40 @@ Provider selection is missing information, not permission for account access.
 - [x] Setup, limits and recovery runbook. The owner approved the zero-cost setup and two scopes.
 - [ ] Protected Calendar grant and authorized read/preparation evidence from one exact primary
   calendar window. Physical phone checks: **skipped by owner; unverified**.
-- [ ] Publish the local documentation work, verify local and remote refs, and confirm fresh CI.
+- [x] Publish the four previously held documentation commits and verify local and remote refs.
+- [ ] Verify the final Phase 16 source on GitHub CI and publish a completion receipt after live proof.
 
 ## Milestone log
+
+### Closeout attempt and documentation publication — 2026-11-27
+
+Owner approved GitHub sign-in through Git Credential Manager. Published the four previously
+held documentation commits without rewriting their history. Local `main`, tracking `origin/main`
+and live remote `main` agreed at `dc2f55e` after publication. The Windows quality and secret-scan
+jobs passed in the [fresh workflow for that exact commit](https://github.com/DanCreates1/JARVIS/actions/runs/46029658041).
+
+Retried the approved same-account Calendar consent with the existing Desktop client. Windows
+application control blocked the generated CLI launcher. The supported `python -m jarvis` entry
+point ran. One retry reported `calendar_auth_invalid`. Added fixed error codes for missing or
+unexpected scopes and a missing refresh grant. The exact two-scope check and protected-store
+requirements still apply. The next consent attempt timed out. No protected grant was created
+and no event read or proposal was verified. The owner can approve the exact interval in the
+local terminal after successful consent. The procedure retains no account, interval or token in
+its diagnostic receipts.
+
+Current focused Calendar and reminder suite passed **290 tests**, including fixed-code regressions.
+An independently built wheel matched all **221** package files and passed **202** installed-wheel
+Calendar adapter, authorization and proof tests. Lock checks, Ruff, Mypy, strict dependency audits,
+Gitleaks and the PWA gates passed. Node reported **175** lifecycle/PCM, **72** desktop accessibility
+and **9** `prototype-text` cases. Mypy ran using the universal wheel already pinned in `uv.lock`
+after Windows blocked the native wheel. Windows also blocked the native coverage tracer. The first
+Python 3.11 coverage run fell back to the Python tracer and failed in unrelated web fixtures and
+the tracer itself. The same Python 3.11 source passed **2,316** functional tests with three existing
+skips in 188.36 seconds, with coverage disabled for diagnosis. A separate isolated Python 3.12.14
+environment installed from the hash-locked export passed **2,316** tests with three existing skips
+and **87.11%** combined statement and branch coverage, above the unchanged 85% floor. The isolated
+run used the Python tracer under the existing Windows application-control policy. Physical phone checks remain
+**skipped by owner; unverified**.
 
 ### Google Calendar setup — 2026-11-27
 
@@ -389,5 +420,5 @@ hashes, exact tested/publication tree, refs and fresh CI are separately retained
 Next current phase:
 **Continue Phase 16** following the master's [work order](../../JARVIS_MASTER_ROADMAP.md#next-action).
 The Calendar setup and scopes are approved. The protected grant and separately approved exact
-read window are outstanding. Publish the preserved documentation commits when GitHub write
-access is available. Phases 15 and 17 are complete. Phase 18 depends on Phase 16.
+read window are outstanding. The four documentation commits were published at `dc2f55e`.
+Phases 15 and 17 are complete. Phase 18 depends on Phase 16.

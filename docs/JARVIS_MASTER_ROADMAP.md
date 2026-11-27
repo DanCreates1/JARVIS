@@ -295,8 +295,9 @@ on the Phase 15 personal account. Inactive bounded Google read/service adapter a
 [setup runbook](GOOGLE_CALENDAR_SETUP.md) prepared. Protected foreground auth/renewal, exact local
 disconnect and <=7-day/100-entry aggregate proof commands are implemented. The owner approved the
 zero-cost setup and two Calendar client scopes. The Calendar API is enabled and the separate
-Desktop client was validated locally. The consent attempt timed out. Protected grant creation,
-the separately approved exact read window and live proof remain pending.
+Desktop client was validated locally. The CLI reported an invalid authorization response on one
+foreground consent retry and timed out on the next. Protected grant creation, the separately
+approved exact read window and live proof remain pending.
 
 Outcome: inspect events, detect conflicts, prepare changes and manage owner-authored reminders.
 Add a provider-neutral adapter reusing identity/secret/permission boundaries; select provider and
@@ -453,8 +454,8 @@ scheduling acceptance are complete.
 
 ### Work without owner input
 
-- **Phase 16** — The setup runbook and local preflight are ready. Documentation commits are
-  preserved locally pending GitHub write access. With the protected grant and an approved exact
+- **Phase 16** — The setup runbook and local preflight are ready. The previously held
+  documentation commits are published. With the protected grant and an approved exact
   interval, run the bounded proof, record aggregate evidence, run the closure gates and publish
   verified source. See [Calendar progress](phase-reports/current/PHASE_16_PROGRESS.md).
 - **Phase 18** — Implement and test the briefing using synthetic data and the approved source

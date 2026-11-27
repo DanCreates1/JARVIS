@@ -3,8 +3,9 @@
 Owner selected **Google Calendar**, **primary calendar**, **same personal Google account as
 Phase 15**, on 2026-11-01. The owner subsequently approved the zero-cost setup and the two scopes
 in steps 1–3 below. The Calendar API is enabled in the existing project and the replacement
-Desktop client metadata has been validated locally. The consent attempt timed out. The protected
-grant and separately authorized exact read window remain pending. The inactive read adapter,
+Desktop client metadata has been validated locally. The CLI reported an invalid authorization
+response on one foreground consent retry and timed out on the next. The protected grant and
+separately authorized exact read window remain pending. The inactive read adapter,
 default-off service factory, protected foreground auth/renewal and aggregate-only proof CLI are
 implemented. Windows Core uses a separate Calendar grant for this workflow.
 
@@ -56,7 +57,7 @@ Review actual console requirements at setup; stop if it demands billing or a dif
 ## Current executable preparation
 
 ```powershell
-rtk proxy uv run --locked jarvis calendar google-plan
+rtk proxy uv run --locked python -m jarvis calendar google-plan
 ```
 
 This prints the selected target, scopes, limits and the inactive plan without an invocation-level
@@ -66,10 +67,10 @@ the resulting protected grant and the separately approved exact window. Consent 
 first live `google-auth` attempt. No live proof was run. Keep tokens out of chat and command arguments.
 
 ```powershell
-rtk proxy uv run --locked jarvis calendar google-auth `
+rtk proxy uv run --locked python -m jarvis calendar google-auth `
   --account <exact-lowercase-account> --client-file C:\private\calendar-desktop.json
 
-rtk proxy uv run --locked jarvis calendar google-proof `
+rtk proxy uv run --locked python -m jarvis calendar google-proof `
   <owner-selected-whole-second-start-with-offset> <owner-selected-whole-second-end-with-offset> `
   --account <exact-lowercase-account> --client-file C:\private\calendar-desktop.json
 ```
@@ -80,6 +81,14 @@ This application confirmation enforces a local invocation boundary; it does not 
 owner setup, scope or private-read authorization. After owner approval covering an exact
 invocation, automation may answer its matching prompt without requesting the same approval again.
 Wrong/expired/missing grants fail closed; commands never silently start a new login or replace one.
+The Python module entry point also works on Windows hosts where application control blocks the
+generated `jarvis` launcher.
+
+`calendar_auth_scope_missing` means Google returned a subset of the two requested scopes.
+Check that both approved permissions were selected during consent. `calendar_auth_scope_unexpected`
+means Google returned a scope beyond the approved pair. `calendar_auth_refresh_missing` means
+the provider response did not include the refresh grant needed for protected storage. These
+outcomes save no grant. Diagnostics never include returned scope names, identity or tokens.
 
 `google-auth` requests only the two listed scopes with PKCE S256, random state and ephemeral
 127.0.0.1 callback. Total login timeout is 180 seconds; callback requests are bounded to eight,
@@ -153,7 +162,7 @@ Stop explicit callers or disable the service/provider to end acquisition. Stop o
 processes before the separately confirmed exact local deletion command:
 
 ```powershell
-rtk proxy uv run --locked jarvis calendar google-disconnect `
+rtk proxy uv run --locked python -m jarvis calendar google-disconnect `
   --account <exact-lowercase-account> --client-file C:\private\calendar-desktop.json
 ```
 

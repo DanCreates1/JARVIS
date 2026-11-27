@@ -206,13 +206,13 @@ async def _exchange(
 
 def _access(account: str, data: dict[str, Any]) -> GoogleCalendarAccessToken:
     seconds = data.get("expires_in")
-    if (
-        data.get("token_type") != "Bearer"
-        or _scopes(data.get("scope")) != GOOGLE_CALENDAR_SCOPES
-        or type(seconds) is not int
-        or not 60 <= seconds <= 86400
-    ):
+    if data.get("token_type") != "Bearer" or type(seconds) is not int or not 60 <= seconds <= 86400:
         raise CalendarError("calendar_auth_invalid")
+    scopes = _scopes(data.get("scope"))
+    if scopes - GOOGLE_CALENDAR_SCOPES:
+        raise CalendarError("calendar_auth_scope_unexpected")
+    if scopes != GOOGLE_CALENDAR_SCOPES:
+        raise CalendarError("calendar_auth_scope_missing")
     return GoogleCalendarAccessToken(
         account,
         _ascii(data.get("access_token"), 8192, token=True),
@@ -456,6 +456,8 @@ async def authorize_desktop(
                 transport,
             )
             token = _access(account, data)
+            if "refresh_token" not in data:
+                raise CalendarError("calendar_auth_refresh_missing")
             refresh = _ascii(data.get("refresh_token"), 2048, token=True)
             provider = GoogleCalendarReadProvider(
                 account, _InitialToken(token), enabled=True, transport=transport

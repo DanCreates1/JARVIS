@@ -337,13 +337,26 @@ async def test_auth_refuses_existing_before_browser_or_network():
         )
 
 
-@pytest.mark.parametrize("kind", ["denied", "wrong-account", "missing-refresh", "wrong-scope"])
-async def test_auth_no_storage_on_failure(kind):
+@pytest.mark.parametrize(
+    ("kind", "code"),
+    [
+        ("denied", "calendar_consent_denied"),
+        ("wrong-account", "calendar_account_mismatch"),
+        ("missing-refresh", "calendar_auth_refresh_missing"),
+        ("extra-scope", "calendar_auth_scope_unexpected"),
+        ("missing-scope", "calendar_auth_scope_missing"),
+    ],
+)
+async def test_auth_no_storage_on_failure(kind, code):
     store, browser = Store(), Browser(mode="denied" if kind == "denied" else "ok")
 
     def endpoint(request):
         if request.url == TOKEN_URI:
-            data = token(scope="extra" if kind == "wrong-scope" else SCOPE)
+            data = token()
+            if kind == "extra-scope":
+                data["scope"] = SCOPE + " openid"
+            if kind == "missing-scope":
+                data["scope"] = "https://www.googleapis.com/auth/userinfo.email"
             if kind == "missing-refresh":
                 data.pop("refresh_token")
             return response(data)
@@ -354,7 +367,7 @@ async def test_auth_no_storage_on_failure(kind):
             }
         )
 
-    with pytest.raises(CalendarError):
+    with pytest.raises(CalendarError, match=f"^{code}$"):
         await authorize_desktop(
             ACCOUNT, CLIENT, store, open_browser=browser, transport=httpx.MockTransport(endpoint)
         )
