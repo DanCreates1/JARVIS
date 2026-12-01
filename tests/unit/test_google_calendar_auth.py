@@ -26,7 +26,11 @@ from jarvis.calendar.google_credentials import WindowsGoogleCalendarCredentials
 from jarvis.calendar.models import CalendarError
 from jarvis.cli import app
 
-SCOPE = " ".join(sorted(GOOGLE_CALENDAR_SCOPES))
+SCOPE = (
+    "https://www.googleapis.com/auth/calendar.events.owned.readonly "
+    "https://www.googleapis.com/auth/userinfo.email openid"
+)
+PROFILE_SCOPE = "https://www.googleapis.com/auth/userinfo.profile"
 ACCOUNT = "synthetic-owner@gmail.com"
 CLIENT = DesktopClient("synthetic-client.apps.googleusercontent.com", "synthetic-client-sentinel")
 
@@ -227,7 +231,8 @@ async def test_renewal_cached_restart_and_local_deletion():
         {"client_id": "other"},
         {"calendar_id": "other@gmail.com"},
         {"scopes": []},
-        {"scopes": [*sorted(GOOGLE_CALENDAR_SCOPES), "openid"]},
+        {"scopes": sorted(GOOGLE_CALENDAR_SCOPES - {"openid"})},
+        {"scopes": sorted(GOOGLE_CALENDAR_SCOPES | {PROFILE_SCOPE})},
         {"scope": "gmail.modify"},
         {"version": True},
         {"version": 2},
@@ -261,7 +266,8 @@ async def test_malformed_store(raw):
     [
         {"scope": "gmail.modify"},
         {"scope": None},
-        {"scope": SCOPE + " openid"},
+        {"scope": SCOPE.removesuffix(" openid")},
+        {"scope": SCOPE + " " + PROFILE_SCOPE},
         {"scope": SCOPE + " " + SCOPE},
         {"scope": SCOPE + " "},
         {"scope": "x" * 1025},
@@ -354,9 +360,9 @@ async def test_auth_no_storage_on_failure(kind, code):
         if request.url == TOKEN_URI:
             data = token()
             if kind == "extra-scope":
-                data["scope"] = SCOPE + " openid"
+                data["scope"] = SCOPE + " " + PROFILE_SCOPE
             if kind == "missing-scope":
-                data["scope"] = "https://www.googleapis.com/auth/userinfo.email"
+                data["scope"] = SCOPE.removesuffix(" openid")
             if kind == "missing-refresh":
                 data.pop("refresh_token")
             return response(data)

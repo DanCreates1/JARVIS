@@ -38,7 +38,10 @@ async def test_auth_restart_renewal_and_single_read_aggregate_proof(count, caplo
         calls.append(request)
         assert "cookie" not in request.headers
         if request.url == TOKEN_URI:
-            return response(token(), headers={"set-cookie": "private=forbidden"})
+            return response(
+                token(id_token="synthetic-identity-sentinel"),
+                headers={"set-cookie": "private=forbidden"},
+            )
         if request.url.path == "/oauth2/v2/userinfo":
             return response({"email": ACCOUNT, "verified_email": True})
         assert request.url.path == "/calendar/v3/calendars/primary/events"

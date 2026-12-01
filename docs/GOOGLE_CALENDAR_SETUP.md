@@ -1,18 +1,17 @@
 # Phase 16 Google Calendar decision and setup review
 
 Owner selected **Google Calendar**, **primary calendar**, **same personal Google account as
-Phase 15**, on 2026-11-01. The owner subsequently approved the zero-cost setup and the two scopes
-in steps 1–3 below. The Calendar API is enabled in the existing project and the replacement
-Desktop client metadata has been validated locally. The CLI reported an invalid authorization
-response on one foreground consent retry and timed out on the next. The protected grant and
-separately authorized exact read window remain pending. The inactive read adapter,
-default-off service factory, protected foreground auth/renewal and aggregate-only proof CLI are
-implemented. Windows Core uses a separate Calendar grant for this workflow.
+Phase 15**, on 2026-11-01. The owner approved the zero-cost setup and the original Calendar-read
+and verified-email permissions. The API is enabled and the replacement Desktop client was
+validated locally. The two-scope consent received a token with an unexpected scope. The current
+CLI explicitly lists OpenID sign-in alongside the two original permissions and requires local
+authorization before opening Google consent. Windows Core uses a separate Calendar grant.
 
 ## Concrete proposed decision
 
-Steps 1–3 are covered by the recorded setup approval. Step 4 requires a separately approved
-exact read window.
+The recorded setup approval covers steps 1–2 and the original two permissions. The updated
+sign-in scope set requires applicable owner approval. Step 4 requires a separately approved exact
+read window.
 
 1. Add **Google Calendar API** to the owner-controlled personal project prepared for Phase 15,
    or identify the exact approved replacement project if that project still does not exist.
@@ -24,6 +23,7 @@ exact read window.
 3. Request exactly:
    - `https://www.googleapis.com/auth/calendar.events.owned.readonly`
    - `https://www.googleapis.com/auth/userinfo.email`
+   - `openid`
 
    Include offline access for **explicit foreground same-account renewal**, not background
    polling. Store the exact account/client/primary/scope-bound refresh grant in a distinct
@@ -40,7 +40,10 @@ exact read window.
 The owned-events scope can read **all Google calendars the account owns**. JARVIS's selected
 target is only the primary calendar; the trusted token port binds account **and calendar** and
 rejects a substituted selector. The identity scope reveals the primary email solely to verify
-the chosen exact account before calendar acquisition. No contacts, broad profile, shared-calendar
+the chosen exact account before calendar acquisition. OpenID is Google's sign-in scope. The CLI
+verifies email through the existing bounded user-info endpoint and discards any ID token.
+See [Google's sign-in scopes](https://developers.google.com/identity/openid-connect/openid-connect#scope-param).
+No contacts, broad profile, shared-calendar
 read, calendar list/settings, Drive, Gmail, write, attendee response or invitation scope.
 No background polling, notification sender, provider writes, PWA scope or model disclosure.
 Initial-read approval does not authorize unattended future acquisition or broadened targets.
@@ -63,8 +66,8 @@ rtk proxy uv run --locked python -m jarvis calendar google-plan
 This prints the selected target, scopes, limits and the inactive plan without an invocation-level
 grant. It reads no account, client file, token or calendar and opens no browser. `google-auth`
 requires the provisioned Desktop client and Google sign-in and consent. `google-proof` requires
-the resulting protected grant and the separately approved exact window. Consent timed out on the
-first live `google-auth` attempt. No live proof was run. Keep tokens out of chat and command arguments.
+the resulting protected grant and the separately approved exact window. Keep tokens out of chat
+and command arguments.
 
 ```powershell
 rtk proxy uv run --locked python -m jarvis calendar google-auth `
@@ -84,13 +87,13 @@ Wrong/expired/missing grants fail closed; commands never silently start a new lo
 The Python module entry point also works on Windows hosts where application control blocks the
 generated `jarvis` launcher.
 
-`calendar_auth_scope_missing` means Google returned a subset of the two requested scopes.
-Check that both approved permissions were selected during consent. `calendar_auth_scope_unexpected`
-means Google returned a scope beyond the approved pair. `calendar_auth_refresh_missing` means
+`calendar_auth_scope_missing` means Google returned a subset of the requested scopes.
+Check the requested permissions during consent. `calendar_auth_scope_unexpected`
+means Google returned a scope beyond the exact approved set. `calendar_auth_refresh_missing` means
 the provider response did not include the refresh grant needed for protected storage. These
 outcomes save no grant. Diagnostics never include returned scope names, identity or tokens.
 
-`google-auth` requests only the two listed scopes with PKCE S256, random state and ephemeral
+`google-auth` requests only the three listed scopes with PKCE S256, random state and ephemeral
 127.0.0.1 callback. Total login timeout is 180 seconds; callback requests are bounded to eight,
 four active handlers, 8 KiB/request and two seconds/handler. Host/path/state/issuer/header/body
 checks reject hostile callbacks. One bounded token POST and verified-email GET precede exact

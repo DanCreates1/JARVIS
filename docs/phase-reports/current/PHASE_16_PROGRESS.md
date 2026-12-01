@@ -1,7 +1,7 @@
 # Phase 16 — Calendar and reminders
 
 - Status: `blocked-external`
-- Started / updated: 2026-11-01 / 2026-11-27
+- Started / updated: 2026-11-01 / 2026-11-30
 - Namespace: current numbered roadmap
 - Recommended Codex model / reasoning: gpt-6-astra / ultra (recommendation only)
 - Prior implementation session start / five-hour stop: 2026-11-04 17:47 / 2026-11-04 22:47 America/Toronto
@@ -47,6 +47,25 @@ Provider selection is missing information, not permission for account access.
 - [ ] Verify the final Phase 16 source on GitHub CI and publish a completion receipt after live proof.
 
 ## Milestone log
+
+### Google sign-in scope compatibility — 2026-11-30
+
+The November 27 retry reached Google's token endpoint and returned `calendar_auth_scope_unexpected`.
+No protected grant or event read resulted. The token's raw scopes and payload were discarded.
+Google documents OpenID as part of its email sign-in flow. The updated CLI requests exactly
+owned-event read, verified email and OpenID, and exposes the set before local confirmation. Auth
+and renewal reject all other scopes, verify the exact account and discard any ID token. The
+provider and protected credential binding use the same exact set. Existing bounds, primary-only
+live proof and default-off runtime remain in force.
+
+All **292** focused Calendar and reminder tests pass, including rejection of a missing OpenID
+scope, extra profile permission and mismatched stored scope bindings. The synthetic full auth
+and read proof ignores an ID token. A rebuilt wheel matches all **221** package files and passes
+**204** installed Calendar tests. The full locked Windows suite on Python 3.12.14 passes with
+**2,318 passed**, three skips, one existing warning and **87.11%** combined coverage. Ruff, Mypy,
+base/optional/Garmin dependency audits, secret scan, 175 PWA lifecycle/PCM tests, 72 desktop
+accessibility cases, nine `prototype-text` cases and 155 local links and anchors pass. No native
+manifest, dependency lock or coverage threshold changed. Live proof remains pending.
 
 ### Closeout attempt and documentation publication — 2026-11-27
 

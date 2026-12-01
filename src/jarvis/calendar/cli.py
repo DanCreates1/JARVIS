@@ -164,9 +164,10 @@ def google_auth(
         account = _account(account)
         typer.echo(
             "Setup must already be owner-approved. Google consent requests "
-            "calendar.events.owned.readonly and userinfo.email, including offline foreground "
-            "renewal. The scope covers all owned calendars; JARVIS binds only primary. "
-            "Login verifies your exact email, then creates a separate protected Windows grant. "
+            "calendar.events.owned.readonly, userinfo.email and openid, with offline foreground "
+            "renewal. The Calendar scope covers all owned calendars; JARVIS binds only primary. "
+            "OpenID is for Google sign-in. JARVIS verifies your exact email and creates a "
+            "separate protected Windows grant without using or storing any identity token. "
             "No event read, write, background worker or Gmail credential access."
         )
         if not typer.confirm("Authorize this exact Calendar account/client now?", default=False):

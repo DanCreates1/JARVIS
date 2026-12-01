@@ -62,7 +62,7 @@ Rows 1–19 form the primary laptop/PWA delivery plan. Rows 20–24 retain the w
 | [13](#phase-13--controlled-windows-actions) | Controlled Windows actions | complete | 7 | Current app/STOP and bounded volume retry pass; recovery, automated release gates and reviewed publication |
 | [14](#phase-14--bounded-tasks-and-project-workflows) | Bounded tasks and project workflows | complete | 7; 13 for action-bearing flows | Bounded project review, durable foreground controls, current recovery/release gates and reviewed publication |
 | [15](#phase-15--email) | Email | complete | 7 | Actual approved protected Gmail auth/read/preparation, current working/publication gates and exact-source CI pass; production acquisition and sends remain off |
-| [16](#phase-16--calendar-and-reminders) | Calendar and reminders | blocked-external | 7 | Google primary selected; API and separate Desktop client set up; protected grant and exact-window live proof pending |
+| [16](#phase-16--calendar-and-reminders) | Calendar and reminders | blocked-external | 7 | Google primary selected; exact OpenID sign-in set implemented; protected grant and exact-window live proof pending |
 | [17](#phase-17--background-scheduling-and-proactivity) | Background scheduling and proactivity | complete | 14 | Exact opt-in worker, isolated 1,800-tick soak, full source gates and fresh source CI pass; production activation and external notifications excluded |
 | [18](#phase-18--daily-briefing) | Daily briefing | not-started | 10, 15, 16, 17; 8 only for Garmin content | Compose approved sources with honest freshness/omissions |
 | [19](#phase-19--laptoppwa-release-and-operations) | Laptop/PWA release and operations | not-started | 7–18 | Integrated release, recovery, maintenance and honest acceptance receipt |
@@ -285,7 +285,7 @@ Read [email](EMAIL.md), [legacy I progress](phase-reports/PHASE_I_PROGRESS.md).
 
 ### Phase 16 — Calendar and reminders
 
-Status: **blocked-external**, 2026-11-27. [Current progress](phase-reports/current/PHASE_16_PROGRESS.md),
+Status: **blocked-external**, 2026-11-30. [Current progress](phase-reports/current/PHASE_16_PROGRESS.md),
 [read/prepare and reminder contract](CALENDAR.md). Provider-neutral bounded local ICS inspection,
 conflict evidence and unsent proposals reuse Core CLI; reminders use existing inert proactivity
 draft/activation/lifecycle. No provider account, calendar scope, writes or worker activated.
@@ -295,9 +295,10 @@ on the Phase 15 personal account. Inactive bounded Google read/service adapter a
 [setup runbook](GOOGLE_CALENDAR_SETUP.md) prepared. Protected foreground auth/renewal, exact local
 disconnect and <=7-day/100-entry aggregate proof commands are implemented. The owner approved the
 zero-cost setup and two Calendar client scopes. The Calendar API is enabled and the separate
-Desktop client was validated locally. The CLI reported an invalid authorization response on one
-foreground consent retry and timed out on the next. Protected grant creation, the separately
-approved exact read window and live proof remain pending.
+Desktop client was validated locally. A completed two-scope consent exchange returned an
+unexpected scope and saved no grant. The updated CLI requests exactly owned-event read,
+verified email and OpenID sign-in with explicit authorization. Protected grant creation, exact
+read-window approval and live proof remain pending.
 
 Outcome: inspect events, detect conflicts, prepare changes and manage owner-authored reminders.
 Add a provider-neutral adapter reusing identity/secret/permission boundaries; select provider and

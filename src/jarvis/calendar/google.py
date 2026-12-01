@@ -20,7 +20,7 @@ from .service import CalendarService
 
 GOOGLE_CALENDAR_READ_SCOPE = "https://www.googleapis.com/auth/calendar.events.owned.readonly"
 GOOGLE_EMAIL_SCOPE = "https://www.googleapis.com/auth/userinfo.email"
-GOOGLE_CALENDAR_SCOPES = frozenset({GOOGLE_CALENDAR_READ_SCOPE, GOOGLE_EMAIL_SCOPE})
+GOOGLE_CALENDAR_SCOPES = frozenset({GOOGLE_CALENDAR_READ_SCOPE, GOOGLE_EMAIL_SCOPE, "openid"})
 _ORIGIN = "https://www.googleapis.com"
 _FIELDS = (
     "kind,etag,timeZone,accessRole,nextPageToken,nextSyncToken,items("
