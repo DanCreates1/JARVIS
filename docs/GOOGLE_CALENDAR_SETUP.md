@@ -7,11 +7,11 @@ validated locally. The two-scope consent received a token with an unexpected sco
 CLI explicitly lists OpenID sign-in alongside the two original permissions and requires local
 authorization before opening Google consent. Windows Core uses a separate Calendar grant.
 
-## Concrete proposed decision
+## Approved setup and invocation boundary
 
-The recorded setup approval covers steps 1–2 and the original two permissions. The updated
-sign-in scope set requires applicable owner approval. Step 4 requires a separately approved exact
-read window.
+The owner approved steps 1–2, then approved the three-scope set in step 3 and completed consent.
+Windows created the protected Calendar grant. A separate local approval covered the successful
+step 4 proof. Future proof calls still require applicable approval for the exact read window.
 
 1. Add **Google Calendar API** to the owner-controlled personal project prepared for Phase 15,
    or identify the exact approved replacement project if that project still does not exist.
@@ -187,7 +187,8 @@ Official desktop OAuth, Calendar scopes, token expiration and Windows CredWrite 
 rechecked 2026-11-24.
 [Windows storage contract](https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credwritew).
 
-No calendar cache, database migration or provider mutation to roll back. Existing `.ics` and
-reminder controls remain as [documented](CALENDAR.md). The owner completed consent and the
-protected Calendar grant was created. Phase 16 still requires the aggregate receipt from an
-approved Calendar read. Physical phone checks: **skipped by owner; unverified**.
+The proof used a volatile snapshot and left no calendar cache, database migration or provider
+mutation to roll back. The owner-approved read and unsent proposal passed with zero provider writes
+and $0 cost. [Calendar and reminder controls](CALENDAR.md),
+[completion evidence](phase-reports/current/PHASE_16_COMPLETION.md). Physical phone checks remain
+**skipped by owner; unverified**.

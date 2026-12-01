@@ -1,12 +1,12 @@
 # Private calendar and owner-authored reminders
 
-Current Phase 16: trusted-local CLI read/prepare foundation. One Core, no calendar cache,
-new scheduler, model tool, PWA scope or automatic feature activation. Google primary calendar
-on the Phase 15 personal account is selected; inactive read/protected foreground auth and bounded
-proof commands implemented. Google consent and protected grant creation passed. The separately
-authorized live read and preparation still need an aggregate receipt.
+Phase 16 accepts trusted-local CLI inspection, conflict detection and unsent proposals, plus
+owner-authored foreground reminders. Google consent and protected grant creation passed. An
+explicitly approved read of the Google primary calendar on the Phase 15 account produced an
+unsent local proposal from the same volatile snapshot. Normal runtime leaves provider acquisition
+off. The command keeps the snapshot out of caches, model context and PWA scopes.
 [Google setup review](GOOGLE_CALENDAR_SETUP.md),
-[progress](phase-reports/current/PHASE_16_PROGRESS.md).
+[completion evidence](phase-reports/current/PHASE_16_COMPLETION.md).
 
 ## Explicit source and inspection
 
@@ -98,16 +98,13 @@ disable, cancellation, export, delete, replay prevention and restart recovery. N
 
 ## Provider choice and recovery
 
-Google Calendar primary on the same personal account as Phase 15 is selected. The approved
-setup produced a validated local Calendar client and protected grant. The separately authorized
-live proof still needs an aggregate receipt. Prepared
-`google-auth`, `google-proof` and `google-disconnect` require their exact local confirmations;
-normal runtime never constructs Calendar auth or activates acquisition. Gmail credentials
-and `gmail.readonly` confer no calendar access. Connected chat integrations are not desktop Core
-credentials. For Google, review [events list](https://developers.google.com/workspace/calendar/api/v3/reference/events/list)
-and [narrow scopes](https://developers.google.com/workspace/calendar/api/auth) before the separate
-[prepared auth/read decision](GOOGLE_CALENDAR_SETUP.md#concrete-proposed-decision).
-No connected calendar/profile was read in this phase.
+The approved Google primary calendar uses the same personal account as Phase 15 and a separate
+validated Desktop client and Windows protected grant. The exact-window live receipt is recorded in
+the completion report. `google-auth`, `google-proof` and `google-disconnect` require their exact
+local confirmations. Normal runtime leaves acquisition off. The Calendar commands use only Core's
+separate Calendar credential. See [Google events list](https://developers.google.com/workspace/calendar/api/v3/reference/events/list),
+[scope definitions](https://developers.google.com/workspace/calendar/api/auth) and the
+[approved setup and invocation boundary](GOOGLE_CALENDAR_SETUP.md#approved-setup-and-invocation-boundary).
 
 Stop invoking calendar commands to stop acquisition. There is no calendar state migration or
 cache to restore/delete. Google auth has an exact separate protected local grant deletion path in

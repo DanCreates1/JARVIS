@@ -122,6 +122,14 @@ time-based takeover. PWA retains its authenticated read-only projection; trusted
 planning, run, results and controls. No background scheduler, remote scope, provider call or new OS
 effect authority follows. [Workflow and recovery](BOUNDED_TASKS.md).
 
+**Calendar and reminders (Phase 16):** trusted-local CLI inspection uses Core's provider-neutral
+calendar service with explicit local ICS files or an approved Google primary-calendar invocation.
+Windows Credential Manager holds the separate Google refresh grant. Availability remains uncertain
+outside the observed window and provider freshness remains unknown. Event snapshots and unsent
+proposals stay in volatile local state. Owner-authored reminders use existing foreground proactivity
+controls. Default Core startup leaves Google acquisition off. [Calendar contract](CALENDAR.md),
+[Google setup and recovery](GOOGLE_CALENDAR_SETUP.md).
+
 ## Historical target architecture and technical contracts
 
 > Active delivery architecture (2026-10-22): [Prototype Plan](PROTOTYPE_PLAN.md).

@@ -47,8 +47,6 @@ and application identity stay intact. [Architecture decision](JARVIS_ARCHITECTUR
 - **Phase 14 complete — Bounded tasks and project workflows.** Trusted-local project reviews,
   durable foreground controls, restart/ownership acceptance and full release gates pass. Remote monitoring remains
   read-only. [Completion evidence](phase-reports/current/PHASE_14_COMPLETION.md).
-- Progress basis: **16/19 primary phase receipts closed (~84%)**; an
-  unweighted management count, not code/effort percentage or full mobile MVP acceptance.
 - **Phase 15 complete — Email.** Personal Gmail / desktop OAuth / `gmail.readonly`
   selected. Bounded read adapter/protected Windows auth/default-off composition implemented.
   Actual approved setup/auth/protected grant passed. First selected thread exceeded the fixed
@@ -59,21 +57,22 @@ and application identity stay intact. [Architecture decision](JARVIS_ARCHITECTUR
   acquisition stays off.
 - Historical prototype acceptance stays **100% = 10/10 groups**, corpus **8/10**. Full mobile MVP,
   physical acceptance and production readiness remain unestablished.
-- **Phase 16 blocked-external — Calendar and reminders.** Explicit bounded local ICS inspection,
-  conflict/change proposals and owner-authored drafts reuse existing Core/foreground reminder
-  controls. [Contract](CALENDAR.md), [progress](phase-reports/current/PHASE_16_PROGRESS.md).
-  Local foundation gates pass. Google primary on Phase 15's personal account selected;
-  inactive read/protected foreground auth/proof commands and [setup runbook](GOOGLE_CALENDAR_SETUP.md)
-  are ready. The API and separate Desktop client are set up. The updated CLI requests exact
-  Calendar-read, verified-email and OpenID sign-in permissions. The protected grant was created.
-  The exact-window live proof receipt remains pending.
+- **Phase 16 complete — Calendar and reminders.** Bounded ICS inspection, conflict detection,
+  unsent proposals and owner-authored reminders use existing Core and foreground controls.
+  The protected Google primary-calendar read and unsent proposal passed under exact local
+  approval, with zero writes and $0 cost. Automated release gates and exact-source CI passed.
+  [Contract](CALENDAR.md), [completion](phase-reports/current/PHASE_16_COMPLETION.md),
+  [setup and recovery](GOOGLE_CALENDAR_SETUP.md).
+- Progress basis: **17/19 primary phase receipts closed (~89%)**. This unweighted count tracks
+  phase receipts. Physical acceptance remains unverified.
 
 ## Remaining delivery map
 
 Phase 17 is **complete**: exact opt-in worker, full source gates, isolated 1,800-tick Windows
 soak, task-only source publication and fresh exact-source CI pass.
 [Completion](phase-reports/current/PHASE_17_COMPLETION.md), [bounded controls](BACKGROUND_PROACTIVITY.md).
-Production activation/external notifications excluded; Phase 18 remains unstarted.
+Production activation and external notifications remain outside its accepted scope. Phase 18 is
+next, with its required dependencies complete.
 
 The master records definitions, exact prerequisites, current status, gates and the
 [work ordered by owner involvement](JARVIS_MASTER_ROADMAP.md#next-action).

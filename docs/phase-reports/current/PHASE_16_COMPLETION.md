@@ -1,6 +1,6 @@
 # Phase 16 — Calendar and reminders
 
-- Status: `blocked-external`
+- Status: `complete`
 - Started / updated: 2026-11-01 / 2026-11-30
 - Namespace: current numbered roadmap
 - Recommended Codex model / reasoning: gpt-6-astra / ultra (recommendation only)
@@ -17,6 +17,10 @@ No ambient account discovery, automatic provider acquisition, provider mutation,
 background worker, client scopes or model tools. Live acquisition requires applicable approval.
 
 ## Baseline and preservation
+
+Closeout resumed from clean `main` at `c1e0728`. The tracking ref and live `main` matched.
+The closeout changes documentation only. The tested Calendar implementation and dependency locks
+remain at the published source revision.
 
 Baseline `fc0a54f`, branch `main`. Existing dirty provider/native/documentation changes
 remain held, including shared architecture/security files. Snapshot exact bytes before edits.
@@ -40,14 +44,38 @@ Provider selection is missing information, not permission for account access.
 - [x] Exact-source-bound changes are volatile proposals only; source text grants no authority.
   Reminders prepare existing zero-effect proactivity proposals; activation remains trusted-local.
 - [x] Synthetic restart, duplicate/cancel/privacy/ownership tests and working/isolated full gates.
-- [x] Setup, limits and recovery runbook. The owner approved the zero-cost setup and two scopes.
+- [x] Setup, limits and recovery runbook. The owner approved the zero-cost setup and final
+  Calendar-read, verified-email and OpenID scope set.
 - [x] Protected Calendar grant created after explicit owner consent and exact verified email.
-- [ ] Authorized read/preparation evidence from one exact primary calendar window. Physical phone
-  checks: **skipped by owner; unverified**.
+- [x] Authorized primary-calendar read and unsent proposal from one exact owner-approved window.
+  Physical phone checks: **skipped by owner; unverified**.
 - [x] Publish the four previously held documentation commits and verify local and remote refs.
-- [ ] Verify the final Phase 16 source on GitHub CI and publish a completion receipt after live proof.
+- [x] Verify the final Phase 16 application source on GitHub CI and record the live proof.
 
 ## Milestone log
+
+### Exact-window live acceptance and closeout — 2026-11-30
+
+The owner approved one exact read window in the trusted-local dialog. The published `google-proof`
+command used the existing protected Calendar grant and verified the selected account. The bounded
+primary-calendar read and preparation both passed. The same volatile snapshot yielded conflict
+evidence and one unsent local cancellation proposal. The receipt confirmed zero provider writes,
+zero model/cloud calls, zero cost, no stored calendar snapshot and no approval for an event change.
+Provider freshness and full availability remained unknown. The dialog captured only counts and
+booleans in ignored local evidence. Account details, window endpoints and event data stay private.
+
+The earlier receipt-framing failure stays in the history below. This attempt used the CLI output
+fix published at `c1e0728`. That revision passed the Windows quality and secret-scan jobs in its
+[exact GitHub workflow](https://github.com/DanCreates1/JARVIS/actions/runs/46559658335).
+
+Fresh locked Windows verification on Python 3.12.16 passed **2,319 tests** with three existing
+skips, one existing warning and **87.12%** combined statement/branch coverage against the 85%
+floor. A rebuilt wheel matched all **221** package files and passed **205** installed Google
+Calendar tests. Lock checks and sync, Ruff, Mypy, strict base/voice/vision/Garmin dependency
+audits, Gitleaks, **175** PWA lifecycle/PCM tests, **72** desktop accessibility cases, **9**
+`prototype-text` cases and **173** local links and anchors passed. The inactive `google-plan`
+passed from source and the installed wheel. Application source, tests and locks match the
+verified baseline. Local gate and aggregate proof receipts are kept under ignored `runtime/`.
 
 ### Google sign-in scope compatibility — 2026-11-30
 
@@ -407,8 +435,8 @@ passed. The [setup runbook](../../GOOGLE_CALENDAR_SETUP.md) preserves the one-pa
 <=7-day/100-entry limit and the separate invocation boundary. Gmail approval
 persists within its existing email scope. Protected Calendar login/storage/renewal and aggregate
 proof are implemented for explicit trusted-local use and verified synthetically. Normal runtime
-and bootstrap remain inactive. The completion gate requires actual authorized read and unsent
-proposal evidence.
+and bootstrap leave acquisition off. The successful exact-window proof above satisfies the
+authorized read and unsent preparation gate.
 
 ## Verification and measurements
 
@@ -438,12 +466,11 @@ not the earlier working-source wheel. No source/gate/threshold weakened to pass.
 Local export freshness cannot prove current provider state. Unsupported ICS semantics reject
 the whole snapshot; conflict absence never proves availability across missing sources. No remote
 PWA calendar scope, chat integration or notifications. Existing reminder controls remain off.
-Google adapter remains inactive without a trusted approved token source. Protected calendar
-login/store/foreground renewal and live CLI/proof implementation are present. The zero-cost setup
-and scope authority are recorded. Protected consent passed. An authenticated exact-window read
-and preparation receipt remains the live requirement. Do not reuse Gmail auth or
-connected-chat credentials to bridge that boundary. [Prepared setup](../../GOOGLE_CALENDAR_SETUP.md)
-states scope breadth, data minimization and remaining implementation/recovery requirements.
+Google acquisition remains off in normal Core startup. The live receipt covers only the approved
+primary-calendar invocation. Further private reads require applicable authority and any provider
+write requires separate exact approval and scope. Protected Calendar access uses its separate
+grant. [Setup and recovery](../../GOOGLE_CALENDAR_SETUP.md) documents scope, data minimization,
+expiry and local disconnect. Physical phone checks remain **skipped by owner; unverified**.
 
 ## Publication and handoff
 
@@ -459,8 +486,12 @@ Original Google read-adapter milestone published
 ten reviewed paths; the 2026-11-04 protected-auth milestone contains 14 reviewed paths. Source
 hashes, exact tested/publication tree, refs and fresh CI are separately retained in ignored
 `runtime/phase16/auth/` receipts and final handoff. No live/provider/phase completion inferred.
-Next current phase:
-**Continue Phase 16** following the master's [work order](../../JARVIS_MASTER_ROADMAP.md#next-action).
-The Calendar setup and scopes are approved, and the protected grant is verified. The retry needs
-its exact-window approval and aggregate receipt. The four documentation commits were published at `dc2f55e`.
-Phases 15 and 17 are complete. Phase 18 depends on Phase 16.
+
+The final application source at `c1e0728` passed exact GitHub CI. This receipt and the current
+roadmap, overview, architecture and setup updates document the verified closeout. The earlier four
+documentation commits were published at `dc2f55e`.
+
+The primary roadmap has 17 of 19 receipts closed (about 89%). **Initiate Phase 18 — Daily briefing**
+when requested. Phases 10, 15, 16 and 17 satisfy its required dependencies. The successful Calendar
+proof authorized one window. Any fresh Calendar read in a briefing needs applicable authority.
+[Current work order](../../JARVIS_MASTER_ROADMAP.md#next-action).
