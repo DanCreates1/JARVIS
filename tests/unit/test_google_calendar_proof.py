@@ -184,6 +184,7 @@ def test_decline_before_private_file_or_credentials(tmp_path, monkeypatch, comma
 
 
 def test_cli_proof_real_composition_and_sanitized_failures(tmp_path, monkeypatch):
+    import jarvis.calendar.cli as calendar_cli
     import jarvis.calendar.google as google
     import jarvis.calendar.google_auth as auth
     import jarvis.calendar.google_credentials as credentials
@@ -219,6 +220,13 @@ def test_cli_proof_real_composition_and_sanitized_failures(tmp_path, monkeypatch
         "GoogleCalendarReadProvider",
         lambda *a, **k: original_provider(*a, **k, transport=transport),
     )
+
+    def piped_confirmation(prompt, *, default):
+        assert default is False
+        calendar_cli.typer.echo(prompt, nl=False)
+        return True
+
+    monkeypatch.setattr(calendar_cli.typer, "confirm", piped_confirmation)
     args = [
         "calendar",
         "google-proof",

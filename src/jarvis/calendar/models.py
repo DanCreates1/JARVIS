@@ -65,6 +65,8 @@ _ERROR_CODES = frozenset(
         "calendar_occurrence_limit",
         "calendar_credentials_denied",
         "calendar_account_mismatch",
+        "calendar_identity_invalid",
+        "calendar_identity_unverified",
         "calendar_rate_limited",
         "calendar_response_limit",
         "calendar_provider_incomplete",

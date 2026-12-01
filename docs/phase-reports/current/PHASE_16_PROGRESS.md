@@ -41,8 +41,9 @@ Provider selection is missing information, not permission for account access.
   Reminders prepare existing zero-effect proactivity proposals; activation remains trusted-local.
 - [x] Synthetic restart, duplicate/cancel/privacy/ownership tests and working/isolated full gates.
 - [x] Setup, limits and recovery runbook. The owner approved the zero-cost setup and two scopes.
-- [ ] Protected Calendar grant and authorized read/preparation evidence from one exact primary
-  calendar window. Physical phone checks: **skipped by owner; unverified**.
+- [x] Protected Calendar grant created after explicit owner consent and exact verified email.
+- [ ] Authorized read/preparation evidence from one exact primary calendar window. Physical phone
+  checks: **skipped by owner; unverified**.
 - [x] Publish the four previously held documentation commits and verify local and remote refs.
 - [ ] Verify the final Phase 16 source on GitHub CI and publish a completion receipt after live proof.
 
@@ -66,6 +67,28 @@ and read proof ignores an ID token. A rebuilt wheel matches all **221** package 
 base/optional/Garmin dependency audits, secret scan, 175 PWA lifecycle/PCM tests, 72 desktop
 accessibility cases, nine `prototype-text` cases and 155 local links and anchors pass. No native
 manifest, dependency lock or coverage threshold changed. Live proof remains pending.
+
+Published `e2c08ef`. Branch, tracking and live remote agreed. The Windows quality and secret-scan
+jobs passed in the [exact workflow](https://github.com/DanCreates1/JARVIS/actions/runs/46554308981).
+The next live consent passed the exact scope check and reached Google user info. The existing
+identity check emitted `calendar_account_mismatch`, which at that point also covered unverified or
+malformed identity responses. No grant was stored and no Calendar event was read. Retained the
+strict verification and split its failure codes. An ignored Windows dialog now captures the exact
+read-window approval before opening consent and then runs the same gated CLI automatically.
+
+The owner approved the updated permission set in the local dialog and completed Google consent.
+The exact account verified and Windows Credential Manager created the protected Calendar grant.
+Auth read zero events. The authorized proof attempt did not produce a usable local receipt because
+the dialog could not parse the output following the confirmation prompt. The CLI now puts the
+aggregate on its own line, with a piped-confirmation regression test. The dialog retains the
+verified grant and requires one explicit read-window approval for the retry.
+
+After the output fix, the locked Windows suite passed **2,319 tests**, with three existing skips,
+one existing warning and **87.13%** combined coverage. Focused Calendar/reminder checks passed
+**293** tests. The installed wheel matched **221** package files and passed **205** Calendar tests.
+Root/Garmin lock checks, strict base/optional/Garmin audits, Ruff, Mypy, Gitleaks, 175 PWA
+lifecycle/PCM tests, 72 desktop accessibility cases, nine prototype-text cases and 155 local links
+and anchors passed. The pipe-framing check used a synthetic confirmation and no provider access.
 
 ### Closeout attempt and documentation publication — 2026-11-27
 
@@ -365,7 +388,7 @@ final tests. Prepared read/renewal approval remains pending; no auth or live act
 
 ## Decisions, authority and blockers
 
-No actual owner calendar, account, credential or provider profile inspected. Local source
+Before live consent, no owner calendar, account, credential or provider profile was inspected. Local source
 selection does not grant external calendar scopes or writes. Any provider-specific auth/read
 needs the selected exact provider/account/calendar and applicable authority. New grants and
 external writes remain consequential boundaries. Existing email approval covers email only.
@@ -378,10 +401,10 @@ Google selection from personal Gmail or inspect a connected calendar to guess. N
 started. Provider writes/invitations remain separately exact-approved future operations.
 The later owner approval covers Google Calendar API setup, the separate Desktop client, the two
 scopes, protected Windows refresh-grant storage and bounded foreground same-account renewal.
-Google Cloud sign-in, API setup and client creation were verified. The OAuth consent interaction
-and grant creation remain unverified. No exact
-window was supplied or authorized. The [setup runbook](../../GOOGLE_CALENDAR_SETUP.md) preserves
-the one-page, <=7-day/100-entry limit and the separate invocation boundary. Gmail approval
+Google Cloud sign-in, API setup and client creation were verified. The owner later approved OpenID
+sign-in and an exact initial read interval locally. Google consent and protected grant creation
+passed. The [setup runbook](../../GOOGLE_CALENDAR_SETUP.md) preserves the one-page,
+<=7-day/100-entry limit and the separate invocation boundary. Gmail approval
 persists within its existing email scope. Protected Calendar login/storage/renewal and aggregate
 proof are implemented for explicit trusted-local use and verified synthetically. Normal runtime
 and bootstrap remain inactive. The completion gate requires actual authorized read and unsent
@@ -417,8 +440,8 @@ the whole snapshot; conflict absence never proves availability across missing so
 PWA calendar scope, chat integration or notifications. Existing reminder controls remain off.
 Google adapter remains inactive without a trusted approved token source. Protected calendar
 login/store/foreground renewal and live CLI/proof implementation are present. The zero-cost setup
-and scope authority are recorded. Setup completion, actual protected consent and authenticated
-exact-window read proof remain external requirements. Do not reuse Gmail auth or
+and scope authority are recorded. Protected consent passed. An authenticated exact-window read
+and preparation receipt remains the live requirement. Do not reuse Gmail auth or
 connected-chat credentials to bridge that boundary. [Prepared setup](../../GOOGLE_CALENDAR_SETUP.md)
 states scope breadth, data minimization and remaining implementation/recovery requirements.
 
@@ -438,6 +461,6 @@ hashes, exact tested/publication tree, refs and fresh CI are separately retained
 `runtime/phase16/auth/` receipts and final handoff. No live/provider/phase completion inferred.
 Next current phase:
 **Continue Phase 16** following the master's [work order](../../JARVIS_MASTER_ROADMAP.md#next-action).
-The Calendar setup and scopes are approved. The protected grant and separately approved exact
-read window are outstanding. The four documentation commits were published at `dc2f55e`.
+The Calendar setup and scopes are approved, and the protected grant is verified. The retry needs
+its exact-window approval and aggregate receipt. The four documentation commits were published at `dc2f55e`.
 Phases 15 and 17 are complete. Phase 18 depends on Phase 16.

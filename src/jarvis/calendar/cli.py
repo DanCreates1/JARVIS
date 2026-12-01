@@ -236,6 +236,7 @@ def google_proof(
         )
         if not typer.confirm("Perform this bounded private Calendar read now?", default=False):
             raise typer.Exit(0)
+        typer.echo()
         client = load_desktop_client(client_file)
         provider = GoogleCalendarReadProvider(
             account,

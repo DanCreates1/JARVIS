@@ -65,8 +65,8 @@ and application identity stay intact. [Architecture decision](JARVIS_ARCHITECTUR
   Local foundation gates pass. Google primary on Phase 15's personal account selected;
   inactive read/protected foreground auth/proof commands and [setup runbook](GOOGLE_CALENDAR_SETUP.md)
   are ready. The API and separate Desktop client are set up. The updated CLI requests exact
-  Calendar-read, verified-email and OpenID sign-in permissions. The protected grant and
-  exact-window live proof remain pending.
+  Calendar-read, verified-email and OpenID sign-in permissions. The protected grant was created.
+  The exact-window live proof receipt remains pending.
 
 ## Remaining delivery map
 

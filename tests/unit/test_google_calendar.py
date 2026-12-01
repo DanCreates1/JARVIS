@@ -230,19 +230,25 @@ async def test_grant_account_calendar_scope_and_token_bounds(changes: dict[str, 
 
 
 @pytest.mark.parametrize(
-    "identity",
+    ("identity", "code"),
     [
-        {"email": "other@gmail.com", "verified_email": True},
-        {"email": ACCOUNT, "verified_email": False},
-        {"email": ACCOUNT, "verified_email": 1},
-        {"email": ACCOUNT},
-        {"email": ACCOUNT, "verified_email": True, "name": "PRIVATE"},
+        ({"email": "other@gmail.com", "verified_email": True}, "calendar_account_mismatch"),
+        ({"email": ACCOUNT, "verified_email": False}, "calendar_identity_unverified"),
+        ({"email": ACCOUNT, "verified_email": 1}, "calendar_identity_invalid"),
+        ({"email": ACCOUNT}, "calendar_identity_invalid"),
+        ({"email": None, "verified_email": True}, "calendar_identity_invalid"),
+        (
+            {"email": ACCOUNT, "verified_email": True, "name": "PRIVATE"},
+            "calendar_identity_invalid",
+        ),
     ],
 )
-async def test_identity_mismatch_stops_before_calendar_read(identity: dict[str, Any]) -> None:
+async def test_identity_denial_stops_before_calendar_read(
+    identity: dict[str, Any], code: str
+) -> None:
     wire = Wire()
     wire.identity = identity
-    with pytest.raises(CalendarError, match="calendar_account_mismatch"):
+    with pytest.raises(CalendarError, match=f"^{code}$"):
         await provider(wire).read(WINDOW)
     assert len(wire.requests) == 1
 

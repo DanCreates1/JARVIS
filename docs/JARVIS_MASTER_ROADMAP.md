@@ -62,7 +62,7 @@ Rows 1–19 form the primary laptop/PWA delivery plan. Rows 20–24 retain the w
 | [13](#phase-13--controlled-windows-actions) | Controlled Windows actions | complete | 7 | Current app/STOP and bounded volume retry pass; recovery, automated release gates and reviewed publication |
 | [14](#phase-14--bounded-tasks-and-project-workflows) | Bounded tasks and project workflows | complete | 7; 13 for action-bearing flows | Bounded project review, durable foreground controls, current recovery/release gates and reviewed publication |
 | [15](#phase-15--email) | Email | complete | 7 | Actual approved protected Gmail auth/read/preparation, current working/publication gates and exact-source CI pass; production acquisition and sends remain off |
-| [16](#phase-16--calendar-and-reminders) | Calendar and reminders | blocked-external | 7 | Google primary selected; exact OpenID sign-in set implemented; protected grant and exact-window live proof pending |
+| [16](#phase-16--calendar-and-reminders) | Calendar and reminders | blocked-external | 7 | Google primary selected and protected grant verified; exact-window live proof receipt pending |
 | [17](#phase-17--background-scheduling-and-proactivity) | Background scheduling and proactivity | complete | 14 | Exact opt-in worker, isolated 1,800-tick soak, full source gates and fresh source CI pass; production activation and external notifications excluded |
 | [18](#phase-18--daily-briefing) | Daily briefing | not-started | 10, 15, 16, 17; 8 only for Garmin content | Compose approved sources with honest freshness/omissions |
 | [19](#phase-19--laptoppwa-release-and-operations) | Laptop/PWA release and operations | not-started | 7–18 | Integrated release, recovery, maintenance and honest acceptance receipt |
@@ -297,8 +297,9 @@ disconnect and <=7-day/100-entry aggregate proof commands are implemented. The o
 zero-cost setup and two Calendar client scopes. The Calendar API is enabled and the separate
 Desktop client was validated locally. A completed two-scope consent exchange returned an
 unexpected scope and saved no grant. The updated CLI requests exactly owned-event read,
-verified email and OpenID sign-in with explicit authorization. Protected grant creation, exact
-read-window approval and live proof remain pending.
+verified email and OpenID sign-in with explicit authorization. The owner completed consent and
+the exact-account protected grant was created. The first proof attempt did not yield a usable
+aggregate. The output fix is ready for a separately approved read retry using the saved grant.
 
 Outcome: inspect events, detect conflicts, prepare changes and manage owner-authored reminders.
 Add a provider-neutral adapter reusing identity/secret/permission boundaries; select provider and
@@ -441,7 +442,7 @@ as legacy when a number collides. Old PROTO names remain searchable aliases only
 | Research live endpoint | Wikimedia `authentication_required` remains confirmed 2026-10-31. Phase 11 direct-source acceptance passes; general discovery remains unavailable until directly revalidated working. |
 | Windows effects | Phase 13 current approved app/STOP and bounded volume retry pass; earlier headphone readback failure retained. Original output/scalar/mute restored; no arbitrary-percentage/all-device qualification. Chat/read/task-monitor scope grants no OS/control authority. |
 | Garmin | Existing protected session and normal renewal authority retained. Phase 8 grants no new login, enrollment, health scope, credential replacement or health disclosure. |
-| Email/calendar | Phase 15 protected Gmail auth/read/preparation accepted. Phase 16 API/client setup verified; protected grant and exact-window live proof pending. Writes/sends require separate exact approval. |
+| Email/calendar | Phase 15 protected Gmail auth/read/preparation accepted. Phase 16 protected Google Calendar grant verified; exact-window live proof receipt pending. Writes/sends require separate exact approval. |
 | Native dependencies | Held manifests stay unchanged and unpublished; only selected Phase 21 may revisit a passing reviewed candidate. |
 | Physical phone checks | **Skipped by owner; unverified** everywhere. Do not ask, queue reminders, count passes or block repository development on them. |
 | Server/native/wearable activation | Deferred rows grant no spend, deployment, signing, device enrollment or scope authority. |
@@ -467,9 +468,9 @@ scheduling acceptance are complete.
 
 ### Work requiring owner involvement
 
-- **Phase 16** — The [Google API and Desktop client](GOOGLE_CALENDAR_SETUP.md) are set up. The
-  owner consent interaction and approval of one exact primary-calendar read interval remain
-  necessary before capture of the live receipt.
+- **Phase 16** — [Google Calendar consent](GOOGLE_CALENDAR_SETUP.md) and protected grant creation
+  passed. One exact primary-calendar read approval in the open dialog remains necessary to capture
+  the live receipt with the output fix.
 - **Phases 18 and 19** — Use existing authority for routine work. Bring any actual new private-data
   access, credential or other consequential decision to the owner only when it is required. The
   selected release scope excludes public deployment, signing, and native distribution.

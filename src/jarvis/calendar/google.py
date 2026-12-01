@@ -389,10 +389,14 @@ class GoogleCalendarReadProvider:
         )
         if (
             set(identity) != {"email", "verified_email"}
-            or identity["email"] != self._account
-            or identity["verified_email"] is not True
+            or not isinstance(identity["email"], str)
+            or type(identity["verified_email"]) is not bool
         ):
+            raise CalendarError("calendar_identity_invalid")
+        if identity["email"] != self._account:
             raise CalendarError("calendar_account_mismatch")
+        if not identity["verified_email"]:
+            raise CalendarError("calendar_identity_unverified")
 
     def _client(self, token: GoogleCalendarAccessToken) -> httpx.AsyncClient:
         return httpx.AsyncClient(

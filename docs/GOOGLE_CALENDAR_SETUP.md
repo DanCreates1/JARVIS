@@ -93,6 +93,12 @@ means Google returned a scope beyond the exact approved set. `calendar_auth_refr
 the provider response did not include the refresh grant needed for protected storage. These
 outcomes save no grant. Diagnostics never include returned scope names, identity or tokens.
 
+`calendar_account_mismatch` means the verified-email response supplied a different address.
+Enter the primary email of the approved account and select that same account in Google consent.
+`calendar_identity_unverified` means the response marked that email unverified.
+`calendar_identity_invalid` means the identity projection had missing, unexpected or invalid
+fields. Each outcome stops before the protected grant is created or Calendar is read.
+
 `google-auth` requests only the three listed scopes with PKCE S256, random state and ephemeral
 127.0.0.1 callback. Total login timeout is 180 seconds; callback requests are bounded to eight,
 four active handlers, 8 KiB/request and two seconds/handler. Host/path/state/issuer/header/body
@@ -182,6 +188,6 @@ rechecked 2026-11-24.
 [Windows storage contract](https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credwritew).
 
 No calendar cache, database migration or provider mutation to roll back. Existing `.ics` and
-reminder controls remain as [documented](CALENDAR.md). No real Google grant or private source
-access exists from this work. Synthetic protocol/Windows-storage verification is distinct from
-pending real protected-auth and live acceptance. Physical phone checks: **skipped by owner; unverified**.
+reminder controls remain as [documented](CALENDAR.md). The owner completed consent and the
+protected Calendar grant was created. Phase 16 still requires the aggregate receipt from an
+approved Calendar read. Physical phone checks: **skipped by owner; unverified**.
