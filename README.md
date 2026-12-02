@@ -24,9 +24,10 @@ Historical PROTO work maps to completed **Phases 1–5**. **Phase 6 complete**: 
 planning consolidated. **Phase 7 — Text quality and daily-use polish** is complete;
 [daily text contract](docs/DAILY_TEXT.md) defines the explicit opt-in capability slice.
 Use [Phase Execution](docs/PHASE_EXECUTION.md), [overview](docs/PHASE_OVERVIEW.md) and current
-reports under `docs/phase-reports/current/`. Avoid subphases; old numerical/lettered/mobile/F-series
-IDs are explicit legacy aliases. The [old prototype plan](docs/PROTOTYPE_PLAN.md) and
-[acceptance receipt](docs/PROTO_2_2_EVIDENCE.md) retain their original evidence.
+reports under `docs/phase-reports/current/`. Phases stay whole and finish in the same chat.
+Old numerical/lettered/mobile/F-series IDs are legacy aliases. The
+[old prototype plan](docs/PROTOTYPE_PLAN.md) and [acceptance receipt](docs/PROTO_2_2_EVIDENCE.md)
+retain their original evidence.
 
 Prototype acceptance remains **100% (10/10 groups)**; installed `qwen3:1.7b` scores **8/10**.
 These limitations remain historical prototype evidence; daily text has separate Phase 7 qualification.

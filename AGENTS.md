@@ -20,26 +20,28 @@ These repository instructions apply to every Codex task in JARVIS.
 
 - Owner selected laptop-first Windows Core and PWA-first clients. Record architecture in
   `docs/JARVIS_ARCHITECTURE.md`; active sequence/status lives only in `docs/JARVIS_MASTER_ROADMAP.md`.
-- Use flat numbered phases. Avoid lettered/decimal subphases; keep session milestones/checklists
-  inside the current phase report. A subphase needs an actual independent boundary and recorded reason.
+- Use flat numbered phases. Keep milestones and checklists inside the current phase report.
+  Do not split phases into subphases.
 - Unqualified `Phase N` means the current master-roadmap ID. Qualify old numbers as `Legacy Phase N`;
   PROTO, A–M, mobile and F-series names are historical aliases, not competing active roadmaps.
 - Current reports live under `docs/phase-reports/current/`; preserve old reports and filenames.
   Renumbering grants no new acceptance, authority, feature activation or native publication permission.
 
-## Cross-chat handoff
+## Same-chat phase completion — 2026-12-01
 
-- After completing a task or subphase, end the final reply with a standalone, copy-pasteable
-  **Next chat:** prompt. Make it the last text in the reply.
-- Name the exact next current numbered phase (for example, `Initiate Phase 7`) and include
-  only essential repository state, prerequisite, and blocker context so a new
-  chat can resume without this conversation. Do not include credentials, tickets, or private data.
-- A handoff prompt is not permission to start the next subphase in the current chat. Respect each
-  subphase's scope. Apply the confirmation policy below; do not renew routine permissions at
-  each subphase or chat boundary.
-- If no next phase is planned, end with `Next chat: No phase queued.` rather than inventing work.
+- A request to finish a phase is a request to complete it in the same chat. Continue through
+  implementation, verification, and closeout. Do not impose a time cutoff or require a new chat.
+- Record the current phase, completed work, evidence, and next action in its progress report
+  after verified milestones. If a usage limit interrupts work, the owner will say
+  `continue where you left off` in the same chat after the limit resets. Resume that phase from
+  its report and current repository state without repeating completed work or asking for routine
+  authorization again.
+- If the owner asks to stop or a genuine blocker requires their input or approval, record it and
+  stop only the work it prevents. Resume in the same chat when the owner unblocks it or asks to
+  continue. Completion still requires the phase's exit criteria.
+- A phase closeout may name the next numbered phase. Starting it requires the owner's request.
 - While the mobile MVP is active, include an estimated app-completion percentage or progress bar
-  after every work session. State the estimate's basis and keep the handoff prompt last.
+  after every work session and state the estimate's basis.
 
 ## Codex confirmation policy
 
@@ -65,7 +67,9 @@ These repository instructions apply to every Codex task in JARVIS.
 ## Phase command trigger
 
 When the user says `initiate phase X`, `start phase X`, `continue phase X`, `finish phase X`,
-or an obvious equivalent, use the defined current integer ID in the master roadmap:
+or an obvious equivalent, use the defined current integer ID in the master roadmap. When the
+user says `continue where you left off`, resume the active phase in the same chat under the
+rules above.
 
 1. Read `docs/PHASE_EXECUTION.md` and `docs/JARVIS_MASTER_ROADMAP.md` completely before planning
    or changing files. Read the current architecture decision before implementation.
@@ -75,8 +79,8 @@ or an obvious equivalent, use the defined current integer ID in the master roadm
 4. Follow the active execution protocol and target phase gates. Explicit historical aliases use
    the master crosswalk and original technical contracts, without reinterpreting old evidence.
 5. Create or resume `docs/phase-reports/current/PHASE_X_PROGRESS.md` using its current template.
-6. Work milestone-by-milestone until the phase exit criteria pass or a genuine external blocker
-   requires user action.
+6. Work through the milestones in the same chat until the phase exit criteria pass. Follow the
+   same-chat rules for usage limits, owner-requested stops, and genuine blockers.
 7. Do not declare the phase complete because code exists. Run the required acceptance, security,
    quality, hardware, and documentation checks and preserve evidence.
 8. When complete, rename/update the current report to `PHASE_X_COMPLETION.md`, update
@@ -85,9 +89,10 @@ or an obvious equivalent, use the defined current integer ID in the master roadm
 
 ## Phase execution rules
 
-- Use the phase/subphase's listed Codex model and reasoning level as the minimum recommendation. Codex cannot change the
-  user's selected model or reasoning effort; never claim it did. Continue with maximum available
-  diligence unless the user must select a stronger model for a safety-critical decision.
+- Use the phase's listed Codex model and reasoning level as the minimum recommendation. Codex
+  cannot change the user's selected model or reasoning effort; never claim it did. Continue with
+  maximum available diligence unless the user must select a stronger model for a safety-critical
+  decision.
 - A request to finish a phase means persist through safe in-scope implementation and verification.
   Use existing authority and the confirmation policy above; normal saved-session renewal is part
   of requested integration work. Purchases, new accounts and consequential effects require explicit

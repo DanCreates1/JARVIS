@@ -19,10 +19,13 @@ its historical contract and the master's alias map. Name both the alias and curr
 report. Never overwrite legacy reports or substitute a new acceptance pass for a failed old gate.
 Existing historical implementation is reused; current product acceptance must still be evidenced.
 
-Use **one integer per phase**. Work checklists and resume-safe milestones stay inside that phase's
-report; session boundaries do not create `7A`, `7.1` or new roadmaps. Add a subphase only when an
-actual independent release/authority boundary requires it, with a recorded reason and updated
-master map. Never add subphases solely because work spans several chats.
+Use **one integer per phase**. Keep work checklists and milestones in that phase's report.
+Do not split phases into subphases. A request to finish a phase keeps implementation,
+verification, and closeout in the same chat.
+
+When the owner says `continue where you left off` after a usage limit resets, resume the active
+phase in that chat. Use its current progress report and inspect the current repository state.
+Continue from the first incomplete milestone. Preserve completed evidence and applicable approvals.
 
 ## Start and resume
 
@@ -41,8 +44,9 @@ master map. Never add subphases solely because work spans several chats.
    targets before live measurement or tuning. Report implementation separately from acceptance.
 5. Work one bounded milestone at a time. Fix failed gates under existing authority; never lower a
    threshold, suppress an audit, waive a failure or relabel a skipped check to pass.
-6. Update the report after verified milestones. Stop after five elapsed hours; at four hours,
-   reserve the remaining hour for gates, evidence, recovery and a resume-safe handoff.
+6. Update the report after verified milestones with completed work, evidence, and the next
+   action. Keep working in the same chat through the exit criteria. If an owner-requested stop,
+   usage limit, or genuine blocker interrupts the work, preserve the state for same-chat resumption.
 
 ## Design and authority
 
@@ -114,6 +118,7 @@ the intended publication source when it differs from the working checkout. No fo
 rewrite, unsafe deletion or reset of user work. Verify exact HEAD/tracking/live remote agreement
 after push, and fresh relevant CI separately. Initial CI is not evidence for a later commit.
 
-End with outcome, concise checks/limits, progress basis and a final copy-pasteable `Next chat:`
-prompt naming the next **current numbered phase**. Planning or that handoff never starts the next
-implementation phase automatically. Deferred rows require an explicit owner priority decision.
+Report the outcome, checks, limits, and progress basis. If work pauses, identify what remains and
+any input needed to resume in the same chat. A completed phase can name the next numbered phase.
+Starting that phase requires the owner's request. Deferred rows require an explicit owner priority
+decision.

@@ -4,12 +4,12 @@
 - Started / updated: YYYY-MM-DD / YYYY-MM-DD
 - Namespace: current numbered roadmap
 - Recommended Codex model / reasoning: MODEL / LEVEL (recommendation only)
-- Session start / five-hour stop: TIMESTAMP / TIMESTAMP
+- Last verified milestone / next action: MILESTONE / ACTION
 
 ## Objective and scope
 
 Master-roadmap outcome, exclusions, actual dependencies and existing implementation to reuse.
-Use milestones/checklists within this phase; no default lettered/decimal subphases.
+Keep milestones and checklists within this numbered phase.
 
 ## Baseline and preservation
 
@@ -44,8 +44,8 @@ Keep private data, logs, raw outputs and runtime artifacts ignored; commit sanit
 
 Distinguish current implementation, acceptance, historical evidence, skips and deployment status.
 
-## Publication and handoff
+## Publication and resumption
 
 - Safe paths / held-file preservation / local and isolated-source gates:
 - Commit / tracking / live remote / fresh CI, checked separately after publication:
-- Progress basis and exact next current phase; no automatic next-phase execution:
+- Progress basis and any remaining work for same-chat resumption:

@@ -23,8 +23,9 @@ integrations globally or creating another runtime. This plan itself enables no f
 
 ## Management rules
 
-- Use **Phase 1, Phase 2, ...** only. Milestones/checklists live inside a phase report; no default
-  lettered or decimal subphases. Never create a subphase just to cross a chat/session boundary.
+- Use **Phase 1, Phase 2, ...** only. Keep milestones and checklists in the current phase report.
+  Do not split phases into subphases. Finish a requested phase in the same chat and resume there
+  after a usage limit resets when the owner says `continue where you left off`.
 - `Initiate Phase N` always means this current namespace. Use `Legacy Phase N`, `Legacy A–M`,
   `Historical PROTO-X` or the exact old report name for historical evidence.
 - Reports live in `docs/phase-reports/current/PHASE_N_PROGRESS.md` or `PHASE_N_COMPLETION.md`.
