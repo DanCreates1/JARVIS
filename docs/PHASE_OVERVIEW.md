@@ -63,18 +63,18 @@ and application identity stay intact. [Architecture decision](JARVIS_ARCHITECTUR
   approval, with zero writes and $0 cost. Automated release gates and exact-source CI passed.
   [Contract](CALENDAR.md), [completion](phase-reports/current/PHASE_16_COMPLETION.md),
   [setup and recovery](GOOGLE_CALENDAR_SETUP.md).
-- Progress basis: **17/19 primary phase receipts closed (~89%)**. This unweighted count tracks
+- **Phase 17 complete — Background scheduling and proactivity.** Opt-in worker, isolated
+  1,800-tick Windows soak, full source gates and fresh exact-source CI pass.
+  [Completion evidence](phase-reports/current/PHASE_17_COMPLETION.md),
+  [bounded controls](BACKGROUND_PROACTIVITY.md).
+- **Phase 18 complete — Daily briefing.** The trusted-local CLI passed synthetic checks and a
+  bounded live public calendar demonstration. Windows release gates and fresh exact-source CI passed.
+  [Completion evidence](phase-reports/current/PHASE_18_COMPLETION.md),
+  [briefing contract](DAILY_BRIEFING.md).
+- Progress basis: **18/19 primary phase receipts closed (~95%)**. This unweighted count tracks
   phase receipts. Physical acceptance remains unverified.
 
 ## Remaining delivery map
-
-Phase 17 is **complete**: exact opt-in worker, full source gates, isolated 1,800-tick Windows
-soak, task-only source publication and fresh exact-source CI pass.
-[Completion](phase-reports/current/PHASE_17_COMPLETION.md), [bounded controls](BACKGROUND_PROACTIVITY.md).
-Production activation and external notifications remain outside its accepted scope. Phase 18
-passed the synthetic briefing, bounded live public calendar check and Windows release gates.
-Publication and fresh CI are pending.
-[Briefing contract](DAILY_BRIEFING.md), [progress](phase-reports/current/PHASE_18_PROGRESS.md).
 
 The master records definitions, exact prerequisites, current status, gates and the
 [work ordered by owner involvement](JARVIS_MASTER_ROADMAP.md#next-action).

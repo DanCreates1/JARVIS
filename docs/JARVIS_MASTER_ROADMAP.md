@@ -65,7 +65,7 @@ Rows 1–19 form the primary laptop/PWA delivery plan. Rows 20–24 retain the w
 | [15](#phase-15--email) | Email | complete | 7 | Actual approved protected Gmail auth/read/preparation, current working/publication gates and exact-source CI pass; production acquisition and sends remain off |
 | [16](#phase-16--calendar-and-reminders) | Calendar and reminders | complete | 7 | Protected Google primary read and unsent local proposal verified within the approved window; foreground reminders and release gates pass |
 | [17](#phase-17--background-scheduling-and-proactivity) | Background scheduling and proactivity | complete | 14 | Exact opt-in worker, isolated 1,800-tick soak, full source gates and fresh source CI pass; production activation and external notifications excluded |
-| [18](#phase-18--daily-briefing) | Daily briefing | implemented-closeout-pending | 10, 15, 16, 17; 8 only for Garmin content | Trusted-local live public export and Windows release gates pass; publication and fresh CI pending |
+| [18](#phase-18--daily-briefing) | Daily briefing | complete | 10, 15, 16, 17; 8 only for Garmin content | Trusted-local live public export, Windows release gates and exact-source CI pass |
 | [19](#phase-19--laptoppwa-release-and-operations) | Laptop/PWA release and operations | not-started | 7–18 | Integrated release, recovery, maintenance and honest acceptance receipt |
 | [20](#phase-20--vision-and-gestures) | Vision and gestures | deferred | 13 + reviewed capture boundary | Existing legacy vision foundation; demonstrated owner need |
 | [21](#phase-21--native-mobile) | Native mobile | deferred | Required OS capability + passing native gates | Existing M1/M2 foundation; dependency publication hold remains |
@@ -73,7 +73,7 @@ Rows 1–19 form the primary laptop/PWA delivery plan. Rows 20–24 retain the w
 | [23](#phase-23--wearables-and-additional-devices) | Wearables and additional devices | deferred | Supported vendor path + device/scopes authority | Generic legacy wearable boundary; adapter/device acceptance absent |
 | [24](#phase-24--restricted-maintenance-assistance) | Restricted maintenance assistance | deferred | 14, 17, 19 + explicit narrow use case | Proposal-only isolated assistance; no self-authorized production changes |
 
-**Progress basis:** **17/19 primary phase receipts closed (~89%)**. This is an unweighted management
+**Progress basis:** **18/19 primary phase receipts closed (~95%)**. This is an unweighted management
 count, not percentage of code written, elapsed effort or mobile MVP acceptance.
 Existing foundations reduce future work but earn no new phase closure without current evidence.
 Prototype acceptance remains **100% = 10/10 groups** under its original scope. Full mobile MVP,
@@ -325,10 +325,10 @@ Read [proactivity evidence](phase-reports/PHASE_11_COMPLETION.md), [architecture
 
 ### Phase 18 — Daily briefing
 
-Status: **implemented-closeout-pending**, 2026-12-03. The trusted-local briefing passed with a
-bounded live public calendar export, synthetic checks and Windows release gates. Publication
-and fresh CI are pending.
-[Progress](phase-reports/current/PHASE_18_PROGRESS.md), [briefing contract](DAILY_BRIEFING.md).
+Status: **complete**, 2026-12-03. The trusted-local briefing passed with a bounded live public
+calendar export, synthetic source checks, Windows release gates and fresh exact-source CI.
+[Completion evidence](phase-reports/current/PHASE_18_COMPLETION.md),
+[briefing contract](DAILY_BRIEFING.md).
 
 Outcome: one concise source-attributed briefing using only configured approved memory/projects,
 email, calendar/reminders/tasks and optional Garmin/weather/news. Reuse Phase 17 scheduling and
@@ -449,19 +449,9 @@ as legacy when a number collides. Old PROTO names remain searchable aliases only
 
 ## Next action
 
-**Next: Continue Phase 18 — Daily briefing.** Verify publication and fresh CI after the live
-public-source and Windows release passes.
-
-### Work without owner input
-
-- **Phase 18** — Verify publication and fresh CI. Record the receipt.
-- **Phase 19** — Run the integrated laptop/PWA, recovery, audit and CI checks after the release
-  dependencies are satisfied. Physical phone checks remain **skipped by owner; unverified**.
-
-### Work requiring owner involvement
-
-- **Phase 19** — Use existing authority for routine work. Public deployment, signing and native
-  distribution are outside the selected release scope.
+**Next: [Phase 19 — Laptop/PWA release and operations](#phase-19--laptoppwa-release-and-operations)**,
+when requested. Phases 7–18 satisfy its prerequisites. Phase 19 covers integrated laptop/PWA,
+recovery, audit and CI checks. Physical phone checks remain **skipped by owner; unverified**.
 
 Preserve held provider/native changes, `prototype-text`, current locks, Wikimedia/legacy limits
 and endpoint-specific volume qualification. Deferred phases 20–24 require a separate priority

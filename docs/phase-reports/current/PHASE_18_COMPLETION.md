@@ -1,10 +1,10 @@
 # Phase 18 — Daily briefing
 
-- Status: `implemented-closeout-pending`
+- Status: `complete`
 - Started / updated: 2026-11-30 / 2026-12-03
 - Namespace: current numbered roadmap
 - Recommended Codex model / reasoning: `gpt-6-astra` / `xhigh`, `ultra` for authority decisions
-- Last verified milestone / next action: working and isolated release gates / verify publication and fresh CI
+- Last verified milestone: live public-source briefing, release gates and exact-source CI
 
 ## Objective and scope
 
@@ -44,7 +44,7 @@ Frozen before implementation and fixture evaluation:
 - [x] Bounded live configured-source demonstration with a public export after synthetic
   checks. Physical phone checks **skipped by owner; unverified**.
 - [x] Current setup/recovery and local quality, privacy, audit and secret gates.
-- [ ] Reviewed publication and fresh exact-source CI after live verification.
+- [x] Reviewed publication and fresh exact-source CI after live verification.
 
 ## Milestone log
 
@@ -69,7 +69,7 @@ Frozen before implementation and fixture evaluation:
   export contained 75 events and its SHA-256 stayed
   `9942c5c5acbf1de367aef289a8a2d8de838caab355413b2de3bfbc62bfe7d2da` across reads.
 
-## Decisions, authority and blockers
+## Decisions and authority
 
 - A generic inbox suggestion can identify when the owner may request a briefing. Source
   selection stays with the invoking owner. Production worker activation stays out of scope.
@@ -136,13 +136,24 @@ uv run --locked python -m jarvis briefing show --timezone Europe/London --day 20
 
 ## Known limits, recovery and deferred scope
 
-The laptop must be available. Manual phone checks are **skipped by owner; unverified**.
+The laptop must be available. The live check covered a public calendar export. The protected
+provider and private Core paths were exercised with synthetic evidence for this phase. Export
+freshness remains unknown. See the [briefing runbook](../../DAILY_BRIEFING.md) for source selection,
+omissions and recovery. Manual phone checks are **skipped by owner; unverified**.
 
 ## Publication and handoff
 
 The original session verified HEAD, tracking and live remote at `c20b467`. The closeout session
-verified all three at `c46f06b` before reviewing the unpublished Phase 18 changes. Publication
-and fresh CI follow the passing isolated release suite. Only Phase 18 source, tests and
-documentation are selected for publication.
-Progress is **17 of 19 primary phase receipts closed (~89%)**. The next task is to continue
-Phase 18. Phase 19 depends on Phase 18 closure.
+verified all three at `c46f06b` before reviewing the unpublished Phase 18 changes. Reviewed source,
+tests and documentation were published as `0d324c7aa0fe45db197994c971d7b8154feb23ea`. Local HEAD,
+tracking and live `main` matched. The Windows quality and secret scan jobs passed in the fresh
+[source CI run](https://github.com/DanCreates1/JARVIS/actions/runs/47204418148).
+
+The documentation closeout records this evidence without changing the verified application,
+tests, dependencies, or configuration. Its own refs and fresh CI are verified independently
+and recorded in the local release receipts and final handoff. Evidence and public feed bytes
+stay in ignored `runtime/`. Native dependency publication remains held.
+
+Progress is **18 of 19 primary phase receipts closed (~95%)**, counted without weights. The next
+delivery phase is [Phase 19 — Laptop/PWA release and operations](../../JARVIS_MASTER_ROADMAP.md#phase-19--laptoppwa-release-and-operations),
+when requested.
