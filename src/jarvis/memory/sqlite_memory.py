@@ -40,7 +40,7 @@ from jarvis.memory.models import (
     ProvenanceTrust,
     RetentionClass,
 )
-from jarvis.memory.sqlite_store import SQLiteConversationStore
+from jarvis.memory.sqlite_store import SQLiteConversationStore, open_read_snapshot
 
 _DEFAULT_BUSY_TIMEOUT_MS: Final = 5_000
 _DEFAULT_CANDIDATE_RETENTION_DAYS: Final = 30
@@ -88,11 +88,14 @@ class SQLiteMemoryStore:
         database_path: str | Path,
         *,
         busy_timeout_ms: int = _DEFAULT_BUSY_TIMEOUT_MS,
+        read_only: bool = False,
     ) -> None:
         if busy_timeout_ms < 0:
             raise ValueError("busy_timeout_ms must be non-negative")
         self._database_path = Path(database_path)
         self._busy_timeout_ms = busy_timeout_ms
+        self._read_only = read_only
+        self._database_uri = self._database_path.absolute().as_uri() if read_only else ""
         self._connection: aiosqlite.Connection | None = None
         self._lifecycle_lock = asyncio.Lock()
         self._operation_lock = asyncio.Lock()
@@ -104,6 +107,11 @@ class SQLiteMemoryStore:
     async def initialize(self) -> None:
         async with self._lifecycle_lock:
             if self._connection is not None:
+                return
+            if self._read_only:
+                self._connection = await open_read_snapshot(
+                    self._database_uri, busy_timeout_ms=self._busy_timeout_ms
+                )
                 return
             self._database_path.parent.mkdir(parents=True, exist_ok=True)
             connection = await aiosqlite.connect(self._database_path)

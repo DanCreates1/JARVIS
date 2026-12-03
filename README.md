@@ -60,6 +60,10 @@ Private files launch: `rtk proxy .\scripts\open-files.cmd`.
 selection, private processing and same-conversation reuse. Image understanding requires configured
 installed local vision; otherwise unavailable. No cloud upload or automatic memory promotion.
 
+Daily briefing: `rtk proxy uv run --locked jarvis briefing show --help`. Choose exact local
+or protected sources and review the attributed result in the laptop terminal.
+[Briefing setup and recovery](docs/DAILY_BRIEFING.md).
+
 JARVIS is a privacy-aware hybrid assistant for Windows. Phases 1–8, Phases 9A–9C, and Phase 11 implement a
 local deterministic privacy gate, configurable NVIDIA/Groq/Gemini/Ollama roles,
 zero-cost fallback routing, durable SQLite state, audited read-only tools, CLI,

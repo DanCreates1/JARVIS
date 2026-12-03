@@ -1,6 +1,6 @@
 # JARVIS Phase Overview
 
-Navigation view, **2026-11-30**. [Master Roadmap](JARVIS_MASTER_ROADMAP.md) is the **single status
+Navigation view, **2026-12-03**. [Master Roadmap](JARVIS_MASTER_ROADMAP.md) is the **single status
 ledger** and owns scope/dependencies. [Phase Execution](PHASE_EXECUTION.md) owns commands;
 [current reports](phase-reports/current/) hold acceptance evidence. Old phase numbers are legacy
 aliases; the [crosswalk](JARVIS_MASTER_ROADMAP.md#historical-alias-map) resolves collisions.
@@ -71,8 +71,10 @@ and application identity stay intact. [Architecture decision](JARVIS_ARCHITECTUR
 Phase 17 is **complete**: exact opt-in worker, full source gates, isolated 1,800-tick Windows
 soak, task-only source publication and fresh exact-source CI pass.
 [Completion](phase-reports/current/PHASE_17_COMPLETION.md), [bounded controls](BACKGROUND_PROACTIVITY.md).
-Production activation and external notifications remain outside its accepted scope. Phase 18 is
-next, with its required dependencies complete.
+Production activation and external notifications remain outside its accepted scope. Phase 18
+passed the synthetic briefing, bounded live public calendar check and Windows release gates.
+Publication and fresh CI are pending.
+[Briefing contract](DAILY_BRIEFING.md), [progress](phase-reports/current/PHASE_18_PROGRESS.md).
 
 The master records definitions, exact prerequisites, current status, gates and the
 [work ordered by owner involvement](JARVIS_MASTER_ROADMAP.md#next-action).

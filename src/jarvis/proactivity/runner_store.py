@@ -12,7 +12,7 @@ from uuid import uuid4
 import aiosqlite
 from pydantic import ValidationError
 
-from jarvis.memory.sqlite_store import SQLiteConversationStore
+from jarvis.memory.sqlite_store import SQLiteConversationStore, open_read_snapshot
 from jarvis.planning import TaskRecord, TaskStatus
 
 from .models import ProactivityRule
@@ -48,9 +48,13 @@ class RunnerCorruptionError(ProactivityRunnerStoreError):
 
 
 class SQLiteProactivityRunnerStore:
-    def __init__(self, database_path: str | Path, *, busy_timeout_ms: int = 5_000) -> None:
+    def __init__(
+        self, database_path: str | Path, *, busy_timeout_ms: int = 5_000, read_only: bool = False
+    ) -> None:
         self._database_path = Path(database_path)
         self._busy_timeout_ms = busy_timeout_ms
+        self._read_only = read_only
+        self._database_uri = self._database_path.absolute().as_uri() if read_only else ""
         self._connection: aiosqlite.Connection | None = None
         self._lifecycle_lock = asyncio.Lock()
         self._operation_lock = asyncio.Lock()
@@ -58,6 +62,11 @@ class SQLiteProactivityRunnerStore:
     async def initialize(self) -> None:
         async with self._lifecycle_lock:
             if self._connection is not None:
+                return
+            if self._read_only:
+                self._connection = await open_read_snapshot(
+                    self._database_uri, busy_timeout_ms=self._busy_timeout_ms
+                )
                 return
             self._database_path.parent.mkdir(parents=True, exist_ok=True)
             connection = await aiosqlite.connect(self._database_path)
@@ -561,7 +570,13 @@ class SQLiteProactivityRunnerStore:
         return dispatch
 
     async def list_notifications(
-        self, *, host_id: str, active_only: bool = False, limit: int = 100
+        self,
+        *,
+        host_id: str,
+        active_only: bool = False,
+        limit: int = 100,
+        candidate_id: str | None = None,
+        local_only: bool = False,
     ) -> Sequence[LocalNotification]:
         if not 1 <= limit <= 500:
             raise ValueError("notification limit must be between 1 and 500")
@@ -574,6 +589,18 @@ class SQLiteProactivityRunnerStore:
         parameters: list[object] = [host_id]
         if active_only:
             sql += " AND n.state = 'active'"
+        if candidate_id is not None:
+            sql += " AND n.candidate_id = ?"
+            parameters.append(candidate_id)
+        if local_only:
+            sql += """
+                AND d.state = 'notified'
+                AND EXISTS (
+                    SELECT 1 FROM proactivity_ownerships AS o
+                    WHERE o.candidate_id = n.candidate_id AND o.host_id = n.host_id
+                        AND o.owner_kind = 'local_host' AND o.owner_id = n.host_id
+                )
+            """
         sql += " ORDER BY n.available_at DESC, n.id DESC LIMIT ?"
         parameters.append(limit)
         async with self._operation_lock:

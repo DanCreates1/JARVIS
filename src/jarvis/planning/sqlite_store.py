@@ -14,7 +14,7 @@ from uuid import uuid4
 import aiosqlite
 from pydantic import ValidationError
 
-from jarvis.memory.sqlite_store import SQLiteConversationStore
+from jarvis.memory.sqlite_store import SQLiteConversationStore, open_read_snapshot
 
 from .models import (
     NodeStatus,
@@ -52,11 +52,15 @@ class TaskCorruptionError(TaskStoreError):
 
 
 class SQLiteTaskStore:
-    def __init__(self, database_path: str | Path, *, busy_timeout_ms: int = 5_000) -> None:
+    def __init__(
+        self, database_path: str | Path, *, busy_timeout_ms: int = 5_000, read_only: bool = False
+    ) -> None:
         if busy_timeout_ms < 0:
             raise ValueError("busy_timeout_ms must be non-negative")
         self._database_path = Path(database_path)
         self._busy_timeout_ms = busy_timeout_ms
+        self._read_only = read_only
+        self._database_uri = self._database_path.absolute().as_uri() if read_only else ""
         self._connection: aiosqlite.Connection | None = None
         self._lifecycle_lock = asyncio.Lock()
         self._operation_lock = asyncio.Lock()
@@ -64,6 +68,11 @@ class SQLiteTaskStore:
     async def initialize(self) -> None:
         async with self._lifecycle_lock:
             if self._connection is not None:
+                return
+            if self._read_only:
+                self._connection = await open_read_snapshot(
+                    self._database_uri, busy_timeout_ms=self._busy_timeout_ms
+                )
                 return
             self._database_path.parent.mkdir(parents=True, exist_ok=True)
             connection = await aiosqlite.connect(self._database_path)

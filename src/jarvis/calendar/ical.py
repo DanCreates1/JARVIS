@@ -104,7 +104,13 @@ def _properties(raw: bytes) -> list[dict[str, list[Property]]]:
             if not sep or name in {"BEGIN", "END"}:
                 raise CalendarError("calendar_unsupported_component")
             if current is None:
-                if params or name not in {"VERSION", "PRODID", "CALSCALE"} or name in headers:
+                if (
+                    params
+                    or name not in {"VERSION", "PRODID", "CALSCALE", "METHOD"}
+                    or name in headers
+                ):
+                    raise CalendarError("calendar_unsupported_header")
+                if name == "METHOD" and value.upper() != "PUBLISH":
                     raise CalendarError("calendar_unsupported_header")
                 headers[name] = value
             else:

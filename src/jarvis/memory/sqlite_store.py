@@ -23,6 +23,22 @@ _DEFAULT_BUSY_TIMEOUT_MS: Final = 5_000
 _DEFAULT_MAX_RECENT_MESSAGES: Final = 500
 
 
+async def open_read_snapshot(database_uri: str, *, busy_timeout_ms: int) -> aiosqlite.Connection:
+    """Read an existing canonical database without initialization, repair or migrations."""
+    connection = await aiosqlite.connect(
+        database_uri + "?mode=ro",
+        uri=True,
+        timeout=busy_timeout_ms / 1000,
+    )
+    try:
+        connection.row_factory = aiosqlite.Row
+        await connection.execute("BEGIN")
+    except BaseException:
+        await connection.close()
+        raise
+    return connection
+
+
 class SQLiteConversationStore:
     """Persist conversations and messages in a local SQLite database.
 

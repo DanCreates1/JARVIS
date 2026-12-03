@@ -65,7 +65,7 @@ Rows 1–19 form the primary laptop/PWA delivery plan. Rows 20–24 retain the w
 | [15](#phase-15--email) | Email | complete | 7 | Actual approved protected Gmail auth/read/preparation, current working/publication gates and exact-source CI pass; production acquisition and sends remain off |
 | [16](#phase-16--calendar-and-reminders) | Calendar and reminders | complete | 7 | Protected Google primary read and unsent local proposal verified within the approved window; foreground reminders and release gates pass |
 | [17](#phase-17--background-scheduling-and-proactivity) | Background scheduling and proactivity | complete | 14 | Exact opt-in worker, isolated 1,800-tick soak, full source gates and fresh source CI pass; production activation and external notifications excluded |
-| [18](#phase-18--daily-briefing) | Daily briefing | not-started | 10, 15, 16, 17; 8 only for Garmin content | Compose approved sources with honest freshness/omissions |
+| [18](#phase-18--daily-briefing) | Daily briefing | implemented-closeout-pending | 10, 15, 16, 17; 8 only for Garmin content | Trusted-local live public export and Windows release gates pass; publication and fresh CI pending |
 | [19](#phase-19--laptoppwa-release-and-operations) | Laptop/PWA release and operations | not-started | 7–18 | Integrated release, recovery, maintenance and honest acceptance receipt |
 | [20](#phase-20--vision-and-gestures) | Vision and gestures | deferred | 13 + reviewed capture boundary | Existing legacy vision foundation; demonstrated owner need |
 | [21](#phase-21--native-mobile) | Native mobile | deferred | Required OS capability + passing native gates | Existing M1/M2 foundation; dependency publication hold remains |
@@ -325,6 +325,11 @@ Read [proactivity evidence](phase-reports/PHASE_11_COMPLETION.md), [architecture
 
 ### Phase 18 — Daily briefing
 
+Status: **implemented-closeout-pending**, 2026-12-03. The trusted-local briefing passed with a
+bounded live public calendar export, synthetic checks and Windows release gates. Publication
+and fresh CI are pending.
+[Progress](phase-reports/current/PHASE_18_PROGRESS.md), [briefing contract](DAILY_BRIEFING.md).
+
 Outcome: one concise source-attributed briefing using only configured approved memory/projects,
 email, calendar/reminders/tasks and optional Garmin/weather/news. Reuse Phase 17 scheduling and
 existing evidence/summary ports. Exit: fixed fixtures for stale/missing/conflicting/private sources,
@@ -444,22 +449,19 @@ as legacy when a number collides. Old PROTO names remain searchable aliases only
 
 ## Next action
 
-**Next: Initiate Phase 18 — Daily briefing.** Phases 10, 15, 16 and 17 satisfy its required
-dependencies. The owner directed that independent work come first and run without routine prompts.
+**Next: Continue Phase 18 — Daily briefing.** Verify publication and fresh CI after the live
+public-source and Windows release passes.
 
 ### Work without owner input
 
-- **Phase 18** — When requested, implement and test the briefing using synthetic data and the
-  approved source contracts. A live demonstration can use only the applicable existing authority.
-  Garmin is optional.
+- **Phase 18** — Verify publication and fresh CI. Record the receipt.
 - **Phase 19** — Run the integrated laptop/PWA, recovery, audit and CI checks after the release
   dependencies are satisfied. Physical phone checks remain **skipped by owner; unverified**.
 
 ### Work requiring owner involvement
 
-- **Phases 18 and 19** — Use existing authority for routine work. Bring any actual new private-data
-  access, credential or other consequential decision to the owner only when it is required. The
-  selected release scope excludes public deployment, signing, and native distribution.
+- **Phase 19** — Use existing authority for routine work. Public deployment, signing and native
+  distribution are outside the selected release scope.
 
 Preserve held provider/native changes, `prototype-text`, current locks, Wikimedia/legacy limits
 and endpoint-specific volume qualification. Deferred phases 20–24 require a separate priority

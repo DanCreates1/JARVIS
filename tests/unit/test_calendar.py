@@ -144,6 +144,21 @@ def test_weekly_count_cancel_and_text_data() -> None:
     assert parsed(calendar(folded))[0].title == "Ownerappointment"
 
 
+def test_published_calendar_preserves_event_evidence() -> None:
+    raw = calendar(EVENT).replace(b"VERSION:2.0\n", b"VERSION:2.0\nMETHOD:PUBLISH\n")
+    assert parsed(raw) == parsed()
+
+
+@pytest.mark.parametrize(
+    "header",
+    [b"METHOD:REQUEST", b"METHOD:CANCEL", b"METHOD;X=Y:PUBLISH", b"METHOD:PUBLISH\nMETHOD:PUBLISH"],
+)
+def test_calendar_rejects_other_or_malformed_methods(header: bytes) -> None:
+    raw = calendar(EVENT).replace(b"VERSION:2.0\n", b"VERSION:2.0\n" + header + b"\n")
+    with pytest.raises(CalendarError, match="calendar_unsupported_header"):
+        parsed(raw)
+
+
 @pytest.mark.parametrize(
     "old,new",
     [

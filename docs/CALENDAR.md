@@ -33,7 +33,8 @@ retained after a failed refresh. Every command reads anew; cancellation never re
 ## Supported calendar semantics and bounds
 
 RFC 5545 subset, reviewed against [official specification](https://www.rfc-editor.org/rfc/rfc5545):
-one VCALENDAR with VERSION 2.0, PRODID and optional GREGORIAN CALSCALE; VEVENT fields UID,
+one VCALENDAR with VERSION 2.0, PRODID, optional GREGORIAN CALSCALE and optional `METHOD:PUBLISH`
+for read-only evidence. Other calendar methods reject the snapshot. VEVENT fields are UID,
 UTC DTSTAMP, DTSTART, DTEND, SUMMARY, RRULE, EXDATE, STATUS, TRANSP and SEQUENCE. UTF-8
 line folding and escaped summary text supported. Timed events require explicit UTC `Z` or
 IANA TZID on start/end, same zone and positive duration. Floating times fail closed. All-day

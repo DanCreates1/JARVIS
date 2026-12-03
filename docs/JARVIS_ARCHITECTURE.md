@@ -130,6 +130,13 @@ proposals stay in volatile local state. Owner-authored reminders use existing fo
 controls. Default Core startup leaves Google acquisition off. [Calendar contract](CALENDAR.md),
 [Google setup and recovery](GOOGLE_CALENDAR_SETUP.md).
 
+**Daily briefing (Phase 18):** the trusted-local CLI composes bounded excerpts and source
+references from exact selections. It reuses the email and calendar read adapters and reads
+canonical memory, tasks and proactivity through owner-partitioned SQLite snapshots. Phase 17
+can supply a generic local cue under existing opt-in controls. Generation is foreground-only
+and has no model, store, remote transport or sender. Each section shows observation and
+omission state. [Briefing contract and recovery](DAILY_BRIEFING.md).
+
 ## Historical target architecture and technical contracts
 
 > Active delivery architecture (2026-10-22): [Prototype Plan](PROTOTYPE_PLAN.md).

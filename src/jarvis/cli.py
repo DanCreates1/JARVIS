@@ -25,6 +25,7 @@ from jarvis import __version__
 from jarvis.attachments import AttachmentError, AttachmentService, AttachmentType, AttachmentUpload
 from jarvis.attachments.models import MAX_UPLOAD_BYTES
 from jarvis.bootstrap import build_runtime
+from jarvis.briefing_cli import app as briefing_app
 from jarvis.calendar.cli import app as calendar_app
 from jarvis.coding_context import CodingContextError, build_coding_context
 from jarvis.config import Settings
@@ -115,6 +116,7 @@ app = typer.Typer(
     add_completion=False,
 )
 app.add_typer(calendar_app, name="calendar")
+app.add_typer(briefing_app, name="briefing")
 voice_app = typer.Typer(
     name="voice",
     help="Local push-to-talk, devices, kill switch, and diagnostics.",
