@@ -3,6 +3,8 @@
 Current architecture/order: [Master Roadmap](JARVIS_MASTER_ROADMAP.md) and
 [core decision](JARVIS_ARCHITECTURE.md#current-core-decision--2026-10-26), laptop-first/PWA-first.
 Unqualified phase commands use [Phase Execution](PHASE_EXECUTION.md); old names below are legacy.
+The [laptop/PWA operations guide](LAPTOP_PWA_OPERATIONS.md) covers release startup, session
+recovery, verified backup, rollback and maintenance.
 
 For the active narrow text slice, use the [text prototype runbook](PROTOTYPE_TEXT_RUNBOOK.md)
 after locked setup. One launch: `rtk proxy .\scripts\open-local.cmd`; Chat/Settings and local
@@ -260,9 +262,8 @@ uv run jarvis memory export .\jarvis-memory-export.json
 
 Run `uv run jarvis memory --help` and the subcommand help before correction, confirmation, conflict
 resolution, or deletion. Export refuses an existing destination and should be moved to private
-storage. Closing JARVIS before copying `jarvis.db`, then restoring only a verified backup and
-running `uv run jarvis doctor`, is the manual recovery path. JSON export is for inspection and data
-portability; it is not an automatic database restore command.
+storage. Use JSON export for inspection and data portability. For database snapshots and recovery,
+follow the [laptop backup and rollback procedure](LAPTOP_PWA_OPERATIONS.md#back-up-restore-and-roll-back).
 
 Set `JARVIS_MEMORY_RETRIEVAL_ENABLED=false` to stop durable prompt projection without deleting
 records. Inspection, export, correction, retention, and deletion remain available. Migration 005
@@ -797,8 +798,9 @@ for exact bounds, sticky privacy and IB's fresh-authority gate.
 ./scripts/quality.ps1
 ```
 
-Use `-Fix` only when formatting changes are intended. The script reports when
-Gitleaks is unavailable locally; GitHub CI always runs the secret scanner.
+Use `-Fix` only when formatting changes are intended. For release, follow the full
+[verification gates](PHASE_EXECUTION.md#verification-and-release), including the local Gitleaks
+scan and fresh Windows CI and secret scanning on the reviewed commit.
 
 ## Troubleshooting
 

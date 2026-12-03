@@ -66,7 +66,7 @@ Rows 1–19 form the primary laptop/PWA delivery plan. Rows 20–24 retain the w
 | [16](#phase-16--calendar-and-reminders) | Calendar and reminders | complete | 7 | Protected Google primary read and unsent local proposal verified within the approved window; foreground reminders and release gates pass |
 | [17](#phase-17--background-scheduling-and-proactivity) | Background scheduling and proactivity | complete | 14 | Exact opt-in worker, isolated 1,800-tick soak, full source gates and fresh source CI pass; production activation and external notifications excluded |
 | [18](#phase-18--daily-briefing) | Daily briefing | complete | 10, 15, 16, 17; 8 only for Garmin content | Trusted-local live public export, Windows release gates and exact-source CI pass |
-| [19](#phase-19--laptoppwa-release-and-operations) | Laptop/PWA release and operations | not-started | 7–18 | Integrated release, recovery, maintenance and honest acceptance receipt |
+| [19](#phase-19--laptoppwa-release-and-operations) | Laptop/PWA release and operations | implemented-closeout-pending | 7–18 | Integrated release and recovery verified locally; reviewed publication and exact-source CI pending |
 | [20](#phase-20--vision-and-gestures) | Vision and gestures | deferred | 13 + reviewed capture boundary | Existing legacy vision foundation; demonstrated owner need |
 | [21](#phase-21--native-mobile) | Native mobile | deferred | Required OS capability + passing native gates | Existing M1/M2 foundation; dependency publication hold remains |
 | [22](#phase-22--dedicated-server) | Dedicated server | deferred | New availability requirement + approved target | Legacy topology/migration foundation; no server selected or deployed |
@@ -341,6 +341,9 @@ the chosen source phase reports and [security](SECURITY_MODEL.md).
 
 ### Phase 19 — Laptop/PWA release and operations
 
+Status: **implemented, closeout pending**, 2026-12-03. [Progress report](phase-reports/current/PHASE_19_PROGRESS.md),
+[operations guide](LAPTOP_PWA_OPERATIONS.md).
+
 Outcome: supported laptop/PWA daily-use release with a truthful acceptance receipt. Reuse existing
 startup, diagnostics, migration/backup/restore, auth, lifecycle and release scripts. Exit: full
 integrated enabled-feature matrix, locked clean-source/Windows CI and current audits, safe synthetic
@@ -449,9 +452,9 @@ as legacy when a number collides. Old PROTO names remain searchable aliases only
 
 ## Next action
 
-**Next: [Phase 19 — Laptop/PWA release and operations](#phase-19--laptoppwa-release-and-operations)**,
-when requested. Phases 7–18 satisfy its prerequisites. Phase 19 covers integrated laptop/PWA,
-recovery, audit and CI checks. Physical phone checks remain **skipped by owner; unverified**.
+**Active: [Phase 19 — Laptop/PWA release and operations](#phase-19--laptoppwa-release-and-operations)**.
+Phases 7–18 satisfy its prerequisites. Phase 19 covers integrated laptop/PWA, recovery, audit and
+CI checks. Physical phone checks remain **skipped by owner; unverified**.
 
 Preserve held provider/native changes, `prototype-text`, current locks, Wikimedia/legacy limits
 and endpoint-specific volume qualification. Deferred phases 20–24 require a separate priority

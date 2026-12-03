@@ -1,7 +1,8 @@
 # JARVIS
 
-Phase 13 controlled Windows actions: [restricted local workflow](docs/CONTROLLED_WINDOWS.md).
-Current live app/audio/media acceptance pending separate exact owner approval.
+Windows laptop and PWA startup, diagnostics, recovery and maintenance are covered in the
+[operations guide](docs/LAPTOP_PWA_OPERATIONS.md). For the exact scope of approved Windows effects,
+see the [controlled Windows workflow](docs/CONTROLLED_WINDOWS.md).
 
 Explicit Phase 12 foreground voice: `rtk proxy .\scripts\open-voice.cmd`.
 Local speech, review/edit draft, explicit Send, text replies. Independent host voice controls
@@ -37,8 +38,8 @@ automated scoped PWA lifecycle, large-output cleanup repair and release gates.
 **Phase 9 — Files and attachments complete:** private-files profile, grounded text/PDF reuse,
 explicit unavailable image understanding, recovery/security/release gates and fresh CI.
 [Receipt](docs/phase-reports/current/PHASE_9_COMPLETION.md).
-Next: **Phase 10 — Inspectable memory and project context**. This is not full mobile MVP,
-physical acceptance or production readiness. Manual phone checks: **skipped by owner; unverified**.
+Use the [current phase ledger](docs/JARVIS_MASTER_ROADMAP.md#phase-ledger) for release status.
+Manual phone checks are **skipped by owner; unverified**.
 The capability catalog and dated records below are historical implementation references;
 their phase numbers and next actions do not override the current master roadmap.
 

@@ -376,28 +376,24 @@ def create_encrypted_backup(
             target_owner_node_id=target_owner,
             snapshot=snapshot,
         )
-        encrypted_bytes, encrypted_sha256 = _encrypt_snapshot(
-            snapshot_path,
-            target_path,
-            manifest=manifest,
-            key=key,
-        )
-        created_target = True
+        with _open_private_exclusive(target_path) as output:
+            created_target = True
+            _encrypt_snapshot(snapshot_path, output, manifest=manifest, key=key)
         return MigrationBundleReceipt(
             operation_id=manifest.operation_id,
             bundle_path=str(target_path),
-            encrypted_bytes=encrypted_bytes,
-            encrypted_sha256=encrypted_sha256,
+            encrypted_bytes=target_path.stat().st_size,
+            encrypted_sha256=_sha256_file(target_path),
             key_id=key_id,
             topology_digest=topology.digest,
             accepted_state_sha256=snapshot.content_sha256,
         )
     except MigrationError:
-        if created_target or target_path.exists():
+        if created_target:
             target_path.unlink(missing_ok=True)
         raise
     except (OSError, sqlite3.Error) as exc:
-        if created_target or target_path.exists():
+        if created_target:
             target_path.unlink(missing_ok=True)
         raise MigrationError(MigrationErrorCode.IO_FAILED, "encrypted backup failed") from exc
     finally:
@@ -809,11 +805,11 @@ def _sqlite_value(value: object) -> dict[str, object]:
 
 def _encrypt_snapshot(
     snapshot: Path,
-    destination: Path,
+    output: BinaryIO,
     *,
     manifest: MigrationBundleManifest,
     key: bytes,
-) -> tuple[int, str]:
+) -> None:
     salt = os.urandom(_HKDF_SALT_BYTES)
     nonce = os.urandom(_GCM_NONCE_BYTES)
     header = _BundleHeader(
@@ -835,17 +831,16 @@ def _encrypt_snapshot(
         raise MigrationError(
             MigrationErrorCode.BUNDLE_INVALID, "migration bundle manifest is too large"
         )
-    with _open_private_exclusive(destination) as output, snapshot.open("rb") as source:
-        output.write(prefix)
-        output.write(encryptor.update(struct.pack(">Q", len(manifest_bytes))))
-        output.write(encryptor.update(manifest_bytes))
+    output.write(prefix)
+    output.write(encryptor.update(struct.pack(">Q", len(manifest_bytes))))
+    output.write(encryptor.update(manifest_bytes))
+    with snapshot.open("rb") as source:
         for chunk in iter(lambda: source.read(_CHUNK_BYTES), b""):
             output.write(encryptor.update(chunk))
-        output.write(encryptor.finalize())
-        output.write(encryptor.tag)
-        output.flush()
-        os.fsync(output.fileno())
-    return destination.stat().st_size, _sha256_file(destination)
+    output.write(encryptor.finalize())
+    output.write(encryptor.tag)
+    output.flush()
+    os.fsync(output.fileno())
 
 
 def _decrypt_bundle(

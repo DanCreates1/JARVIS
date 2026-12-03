@@ -3,6 +3,7 @@ import json
 import os
 import sqlite3
 from pathlib import Path
+from typing import BinaryIO
 
 import pytest
 
@@ -98,8 +99,8 @@ def test_interrupted_backup_leaves_no_partial_destination(
     source = _database(tmp_path / "source.db")
     destination = tmp_path / "interrupted.j9b"
 
-    def fail(*_args: object, **_kwargs: object) -> tuple[int, str]:
-        destination.write_bytes(b"partial")
+    def fail(_snapshot: Path, output: BinaryIO, **_kwargs: object) -> None:
+        output.write(b"partial")
         raise OSError("simulated disk failure")
 
     monkeypatch.setattr(migration, "_encrypt_snapshot", fail)
@@ -115,6 +116,35 @@ def test_interrupted_backup_leaves_no_partial_destination(
 
     assert error.value.code is MigrationErrorCode.IO_FAILED
     assert not destination.exists()
+    assert not tuple(tmp_path.glob(".jarvis-phase9b-*"))
+
+
+def test_backup_preserves_destination_created_after_preflight(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = _database(tmp_path / "source.db")
+    destination = tmp_path / "concurrent.j9b"
+    original_open = migration._open_private_exclusive
+
+    def concurrent_destination(path: Path) -> BinaryIO:
+        if path == destination:
+            with destination.open("xb") as other_backup:
+                other_backup.write(b"other backup")
+        return original_open(path)
+
+    monkeypatch.setattr(migration, "_open_private_exclusive", concurrent_destination)
+    with pytest.raises(MigrationError) as error:
+        create_encrypted_backup(
+            source,
+            destination,
+            topology=_remote(),
+            source_owner_node_id="node:laptop",
+            key=KEY,
+            key_id="security-key",
+        )
+
+    assert error.value.code is MigrationErrorCode.DESTINATION_EXISTS
+    assert destination.read_bytes() == b"other backup"
     assert not tuple(tmp_path.glob(".jarvis-phase9b-*"))
 
 

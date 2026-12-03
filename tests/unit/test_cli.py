@@ -206,6 +206,7 @@ def test_remote_backup_creates_verified_snapshot_without_overwrite(
     assert backed_up.exit_code == 0
     receipt = json.loads(output.getvalue())
     assert receipt["integrity_check"] == "ok"
+    assert receipt["foreign_key_check"] == "ok"
     assert receipt["contains_private_data"] is True
     assert len(receipt["sha256"]) == 64
     with sqlite3.connect(backup_path) as connection:
@@ -219,6 +220,28 @@ def test_remote_backup_creates_verified_snapshot_without_overwrite(
     assert duplicate.exit_code == 2
     assert "Destination already exists" in output.getvalue()
     assert backup_path.read_bytes() == original
+
+
+def test_remote_backup_rejects_dangling_foreign_key_and_cleans_up(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    output = capture_console(monkeypatch)
+    monkeypatch.setenv("JARVIS_DATA_DIR", str(tmp_path))
+    with sqlite3.connect(tmp_path / "jarvis.db") as source:
+        source.executescript(
+            """
+            CREATE TABLE parent (id INTEGER PRIMARY KEY);
+            CREATE TABLE child (parent_id INTEGER REFERENCES parent(id));
+            INSERT INTO child VALUES (1);
+            """
+        )
+
+    backup = tmp_path / "backup.db"
+    result = CliRunner().invoke(cli.app, ["remote", "backup", str(backup)])
+
+    assert result.exit_code == 1
+    assert "Backup failed" in output.getvalue()
+    assert not backup.exists()
 
 
 def test_phase6_task_cli_preview_list_show_default_off_and_delete(

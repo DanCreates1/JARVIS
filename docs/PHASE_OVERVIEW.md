@@ -71,6 +71,9 @@ and application identity stay intact. [Architecture decision](JARVIS_ARCHITECTUR
   bounded live public calendar demonstration. Windows release gates and fresh exact-source CI passed.
   [Completion evidence](phase-reports/current/PHASE_18_COMPLETION.md),
   [briefing contract](DAILY_BRIEFING.md).
+- **Phase 19 closeout pending — Laptop/PWA release and operations.** Integrated Windows/PWA,
+  recovery and soak gates passed locally. [Progress and CI verification](phase-reports/current/PHASE_19_PROGRESS.md).
+  [Operations guide](LAPTOP_PWA_OPERATIONS.md).
 - Progress basis: **18/19 primary phase receipts closed (~95%)**. This unweighted count tracks
   phase receipts. Physical acceptance remains unverified.
 

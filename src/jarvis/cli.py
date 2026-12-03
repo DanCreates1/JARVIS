@@ -10,7 +10,7 @@ import secrets
 import sqlite3
 import stat
 from collections.abc import Sequence
-from contextlib import suppress
+from contextlib import closing, suppress
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Annotated, Never
@@ -4289,13 +4289,15 @@ def remote_backup(
             created = True
         source_uri = f"{source_path.as_uri()}?mode=ro"
         with (
-            sqlite3.connect(source_uri, uri=True) as source,
-            sqlite3.connect(target_path) as target,
+            closing(sqlite3.connect(source_uri, uri=True)) as source,
+            closing(sqlite3.connect(target_path)) as target,
         ):
             source.backup(target)
             integrity = target.execute("PRAGMA integrity_check").fetchone()
             if integrity != ("ok",):
                 raise sqlite3.DatabaseError("backup integrity check failed")
+            if target.execute("PRAGMA foreign_key_check").fetchone() is not None:
+                raise sqlite3.DatabaseError("backup foreign key check failed")
         with target_path.open("rb") as backup_file:
             digest = hashlib.file_digest(backup_file, "sha256").hexdigest()
     except (OSError, sqlite3.Error) as exc:
@@ -4311,6 +4313,7 @@ def remote_backup(
                 "bytes": target_path.stat().st_size,
                 "sha256": digest,
                 "integrity_check": "ok",
+                "foreign_key_check": "ok",
                 "contains_private_data": True,
             },
             indent=2,

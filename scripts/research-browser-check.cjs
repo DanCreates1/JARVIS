@@ -92,7 +92,9 @@ async function main(){
     assert.equal(record.sources.length,2);
     for(const claim of record.claims)for(const cite of claim.citations){
       const source=record.sources.find(s=>s.id===cite.source_id),[start,end]=cite.locator.slice(5).split("-").map(Number);
-      assert.equal(source.extracted_text.slice(start,end),cite.quote);assert.ok(cite.quote.split(/\s+/).length<=25);
+      // Core locators count Unicode code points, while JavaScript string offsets count UTF-16 units.
+      assert.equal(Array.from(source.extracted_text).slice(start,end).join(""),cite.quote);
+      assert.ok(cite.quote.split(/\s+/).length<=25);
     }
   }
   assert.ok(records[1].sources.every(s=>s.retrieved_at>records[0].sources.find(x=>x.url===s.url).retrieved_at));

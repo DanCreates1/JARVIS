@@ -58,6 +58,8 @@ Official references checked 2026-10-26: [SQLite deployment fit](https://www.sqli
 Current execution: [Phase Execution](PHASE_EXECUTION.md). Original prototype scope/receipt remains
 [historical evidence](PROTO_2_2_EVIDENCE.md). Physical phone checks remain **skipped by owner;
 unverified**; native/provider changes remain held. Planning grants no consequential-action authority.
+The [Windows laptop/PWA operations guide](LAPTOP_PWA_OPERATIONS.md) defines normal startup,
+failure recovery, verified snapshots and operator rollback with one canonical Core.
 
 **Daily text extension (Phase 7):** explicit `daily-text` reuses this Core/store/PWA and the
 prototype's local-only capability restrictions. It adds generic transient response-format guidance
