@@ -66,14 +66,14 @@ Rows 1–19 form the primary laptop/PWA delivery plan. Rows 20–24 retain the w
 | [16](#phase-16--calendar-and-reminders) | Calendar and reminders | complete | 7 | Protected Google primary read and unsent local proposal verified within the approved window; foreground reminders and release gates pass |
 | [17](#phase-17--background-scheduling-and-proactivity) | Background scheduling and proactivity | complete | 14 | Exact opt-in worker, isolated 1,800-tick soak, full source gates and fresh source CI pass; production activation and external notifications excluded |
 | [18](#phase-18--daily-briefing) | Daily briefing | complete | 10, 15, 16, 17; 8 only for Garmin content | Trusted-local live public export, Windows release gates and exact-source CI pass |
-| [19](#phase-19--laptoppwa-release-and-operations) | Laptop/PWA release and operations | implemented-closeout-pending | 7–18 | Integrated release and recovery verified locally; reviewed publication and exact-source CI pending |
+| [19](#phase-19--laptoppwa-release-and-operations) | Laptop/PWA release and operations | complete | 7–18 | Integrated laptop/PWA release, synthetic recovery, enforced soak and Windows quality/secret CI pass |
 | [20](#phase-20--vision-and-gestures) | Vision and gestures | deferred | 13 + reviewed capture boundary | Existing legacy vision foundation; demonstrated owner need |
 | [21](#phase-21--native-mobile) | Native mobile | deferred | Required OS capability + passing native gates | Existing M1/M2 foundation; dependency publication hold remains |
 | [22](#phase-22--dedicated-server) | Dedicated server | deferred | New availability requirement + approved target | Legacy topology/migration foundation; no server selected or deployed |
 | [23](#phase-23--wearables-and-additional-devices) | Wearables and additional devices | deferred | Supported vendor path + device/scopes authority | Generic legacy wearable boundary; adapter/device acceptance absent |
 | [24](#phase-24--restricted-maintenance-assistance) | Restricted maintenance assistance | deferred | 14, 17, 19 + explicit narrow use case | Proposal-only isolated assistance; no self-authorized production changes |
 
-**Progress basis:** **18/19 primary phase receipts closed (~95%)**. This is an unweighted management
+**Progress basis:** **19/19 primary phase receipts closed (100%)**. This is an unweighted management
 count, not percentage of code written, elapsed effort or mobile MVP acceptance.
 Existing foundations reduce future work but earn no new phase closure without current evidence.
 Prototype acceptance remains **100% = 10/10 groups** under its original scope. Full mobile MVP,
@@ -341,8 +341,9 @@ the chosen source phase reports and [security](SECURITY_MODEL.md).
 
 ### Phase 19 — Laptop/PWA release and operations
 
-Status: **implemented, closeout pending**, 2026-12-03. [Progress report](phase-reports/current/PHASE_19_PROGRESS.md),
-[operations guide](LAPTOP_PWA_OPERATIONS.md).
+Status: **complete**, 2026-12-03. [Completion evidence](phase-reports/current/PHASE_19_COMPLETION.md),
+[operations guide](LAPTOP_PWA_OPERATIONS.md). Current capability matrix, Windows clean-source gates,
+synthetic recovery/rollback, enforced soak and exact-source Windows CI passed.
 
 Outcome: supported laptop/PWA daily-use release with a truthful acceptance receipt. Reuse existing
 startup, diagnostics, migration/backup/restore, auth, lifecycle and release scripts. Exit: full
@@ -452,9 +453,8 @@ as legacy when a number collides. Old PROTO names remain searchable aliases only
 
 ## Next action
 
-**Active: [Phase 19 — Laptop/PWA release and operations](#phase-19--laptoppwa-release-and-operations)**.
-Phases 7–18 satisfy its prerequisites. Phase 19 covers integrated laptop/PWA, recovery, audit and
-CI checks. Physical phone checks remain **skipped by owner; unverified**.
+**Primary delivery complete.** The [laptop/PWA operations guide](LAPTOP_PWA_OPERATIONS.md) covers
+startup, recovery and maintenance. Physical phone checks remain **skipped by owner; unverified**.
 
 Preserve held provider/native changes, `prototype-text`, current locks, Wikimedia/legacy limits
 and endpoint-specific volume qualification. Deferred phases 20–24 require a separate priority

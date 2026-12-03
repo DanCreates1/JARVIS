@@ -1,10 +1,10 @@
 # Phase 19 — Laptop/PWA release and operations
 
-- Status: `implemented-closeout-pending`
+- Status: `complete`
 - Started / updated: 2026-12-03 / 2026-12-03
 - Namespace: current numbered roadmap
 - Recommended Codex model / reasoning: `gpt-6-astra` / `xhigh`, `ultra` for authority decisions
-- Last verified milestone / next action: all local release gates including the enforced soak / verify published source and fresh CI
+- Last verified milestone: working and isolated Windows release gates, recovery, enforced soak and exact-source CI
 
 ## Objective and scope
 
@@ -51,7 +51,7 @@ Targets and fixtures selected before measurement:
   encrypted restore and rollback, retention, optional integrations and maintenance.
 - [x] Current working and clean-source gates, strict locked base/optional/sidecar audits, history
   and source secret scans and the 85% coverage floor.
-- [ ] Reviewed publication, exact ref agreement and fresh Windows CI.
+- [x] Reviewed publication, exact ref agreement and fresh Windows CI.
 
 ## Milestone log
 
@@ -159,7 +159,7 @@ window and its limitations.
 | 7 Text | Real Edge/PWA/Core/Ollama/auth/SQLite, deterministic clock, exact retry/cancel, frozen corpus and warm timings above. | Installed pinned local model. Final cold run passed after natural expiry. |
 | 8 Garmin | `test_garmin_service`, bridge and PWA health lifecycle cover bounds, failed refresh, scopes, stale/unavailable, no disclosure and erase. 13 rendered desktop cases. | [Phase 8](PHASE_8_COMPLETION.md) retains its bounded saved-session read. Current PWA scope and protected source availability depend on existing authorized setup. |
 | 9 Attachments | Actual PWA uploads, provenance, cited reuse, privacy, ownership, restart and cleanup, plus parser and API suites. | Synthetic text/PDF/image. Image understanding unavailable in the tested configuration. |
-| 10 Memory | Actual laptop review, approved context and forget, with canonical, FTS and provenance deletion. Project/ownership/restart integration gates. | Synthetic data; review remains trusted-local. |
+| 10 Memory | Actual laptop review, approved context and forget, with canonical, FTS and provenance deletion. Project/ownership/restart integration gates. | Synthetic trusted-local review. |
 | 11 Research | Real public HTTPS excerpts, exact locators, no reacquisition on replay, fresh restart, deterministic unavailable state and erase. | Python and SQLite publisher sources worked. Wikimedia discovery currently requires authentication. |
 | 12 Voice | Actual Edge worklet, scoped PCM and local STT, reviewed draft, Send, discard, kill switch, restart and erase. | Synthetic SAPI, installed fixture speech cache, text reply. Physical audio input unverified. |
 | 13 Windows controls | Typed approval, policy hash, one-use grant, postcondition and rollback suites. | [Phase 13](PHASE_13_COMPLETION.md) limits the verified volume endpoint and preserves the headphone mismatch. No production effect invoked for this release. |
@@ -174,9 +174,19 @@ window and its limitations.
 Laptop power and reachability are required for Core-backed work. Manual phone checks are
 **skipped by owner; unverified**. Native dependency publication remains held.
 
-## Publication and resumption
+## Publication and handoff
 
-Standing safe-source commit/push authority applies after local gates. Check exact HEAD, tracking,
-live remote and fresh CI independently. Current progress is **18/19 primary phase receipts closed
-(~95%)**, counted without weights. All current local acceptance passed. Next action is reviewed
-publication and exact-source CI before closeout.
+Published reviewed implementation `87f7b4b5145a75450563de1491ed1481420307bd` to `origin/main`.
+Local HEAD, tracking and live remote matched. Exact archive, staged and history Gitleaks scans and
+295 local documentation links and anchors passed. The first local commit attempt lacked a configured
+Git identity. The published commit used the repository's established Codex attribution through
+per-command configuration. Both Windows quality and secret scan jobs passed in [source CI](https://github.com/DanCreates1/JARVIS/actions/runs/47226576890).
+
+This documentation closeout records those results. Its exact refs and fresh CI are verified
+separately after publication. Only reviewed source, tests and documentation entered Git. Raw
+evidence, certificates, fixture keys, databases, model weights and browser data remain ignored.
+
+**19/19 primary phase receipts closed (100%)**, counted without weights. The completed scope is
+the laptop/PWA release and operations for the tested configurations. Physical phone checks
+remain **skipped by owner; unverified**. Native publication and deployment remain separately
+controlled. Phases 20–24 remain deferred and require an owner priority decision.
