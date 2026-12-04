@@ -139,6 +139,12 @@ can supply a generic local cue under existing opt-in controls. Generation is for
 and has no model, store, remote transport or sender. Each section shows observation and
 omission state. [Briefing contract and recovery](DAILY_BRIEFING.md).
 
+**Foreground gesture stop (Phase 20):** the trusted-local vision CLI can explicitly bind a
+confirmed closed fist to ending its own capture. The same local capture controller releases
+the last frame and closes the isolated source before clearing the visible indicator. Dual
+gates and the foreground entry point remain mandatory. The gesture has no route to approval,
+the Phase 13 broker or the PWA. [Capture and recovery](VISION_CAPTURE.md).
+
 ## Historical target architecture and technical contracts
 
 > Active delivery architecture (2026-10-22): [Prototype Plan](PROTOTYPE_PLAN.md).

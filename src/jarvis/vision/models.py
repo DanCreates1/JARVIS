@@ -186,6 +186,7 @@ class CaptureStopReason(StrEnum):
     DURATION_LIMIT = "duration_limit"
     CANCELLED = "cancelled"
     KILL_SWITCH = "kill_switch"
+    CONSUMER_STOP = "consumer_stop"
 
 
 class CaptureSummary(CoreModel):

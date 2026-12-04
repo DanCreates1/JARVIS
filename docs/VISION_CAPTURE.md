@@ -1,7 +1,7 @@
 # Vision Capture Privacy Boundary
 
-Updated: 2026-09-09
-Status: Phase 7 complete; capture remains explicit, foreground-only, and default-off
+Updated: 2026-12-03
+Status: Legacy Phase 7 capture complete; current Phase 20 adds an opt-in foreground stop
 
 Phase 7A provides explicit, bounded camera and screen-region capture. Phase 7B may consume an
 explicit camera frame with a local detector. Neither path retains images, calls a cloud vision
@@ -19,7 +19,7 @@ Capture requires both controls:
 1. `JARVIS_VISION_CAPTURE_ENABLED=true` at process startup.
 2. The persistent local software control enabled with `jarvis vision enable`.
 
-The foreground `jarvis vision capture` command is still required. No startup probe, resident
+An explicit foreground `jarvis vision capture` or `jarvis vision gestures` command is required. No startup probe, resident
 listener, scheduled capture, hidden mode, or full-desktop default exists. The controller displays
 `JARVIS CAPTURE ACTIVE` before opening a source, closes the source before displaying
 `JARVIS CAPTURE OFF`, and permits only one session. Indicator or settings uncertainty denies
@@ -53,9 +53,15 @@ uv run jarvis vision enable
 # Set JARVIS_VISION_CAPTURE_ENABLED=true, then start a new foreground process.
 uv run jarvis vision capture --source camera --source-id camera:0 --x 0 --y 0 --width 640 --height 480 --fps 10 --frames 1 --duration-ms 1000
 # Optional local gesture recognition, still bounded and non-executing:
-uv run jarvis vision gestures --source-id camera:0 --width 640 --height 480 --fps 10 --frames 300 --duration-ms 30000
+uv run jarvis vision gestures --source-id camera:0 --width 640 --height 480 --fps 10 --frames 300 --duration-ms 30000 --stop-on-fist
 uv run jarvis vision disable
 ```
+
+With `--stop-on-fist`, hold one closed fist in view for the recognizer's three-frame debounce.
+Release a preceding recognized pose before presenting the fist. A confirmed fist ends this
+capture, releases its final frame and reports `stop=consumer_stop` after the indicator turns off.
+This mode prints aggregate counts. Ctrl+C, `vision disable` and the physical shutter remain
+available when a gesture is missed. See [current evidence](phase-reports/current/PHASE_20_PROGRESS.md).
 
 For a screen-region test, use `--source screen --source-id screen:desktop` and exact coordinates.
 The command reads the requested frame and immediately discards it; it does not print or save the
@@ -88,8 +94,8 @@ Those OS indicators are independent of the JARVIS terminal indicator.
 Screen-region capture has no equivalent hardware light, so exact coordinates and foreground use
 are mandatory.
 
-Phase 7 adopts optional [`opencv-python-headless`](https://pypi.org/project/opencv-python-headless/)
-5.x and [Pillow](https://pypi.org/project/pillow/) 12.x packages. OpenCV 4.5 and later is
+The locked release uses optional [`opencv-python-headless` 5.0.0.93](https://pypi.org/project/opencv-python-headless/5.0.0.93/)
+and base [Pillow 13.0.0](https://pillow.readthedocs.io/en/stable/about.html#license). OpenCV 4.5 and later is
 [Apache-2.0](https://opencv.org/license/); the Python wrapper is MIT and its wheels include
 LGPL-2.1 FFmpeg components. Pillow is MIT-CMU. JARVIS installs only one OpenCV package and uses no
 OpenCV GUI window. Phase 7B uses pinned OpenCV Zoo palm and hand-pose ONNX models through OpenCV DNN;

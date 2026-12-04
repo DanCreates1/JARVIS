@@ -184,6 +184,54 @@ async def test_kill_cancel_and_persisted_disable_stop_blocked_capture() -> None:
 
 
 @pytest.mark.asyncio
+async def test_already_cancelled_request_never_shows_indicator_or_opens_source() -> None:
+    source = FakeFrameSource()
+    indicator = FakeCaptureIndicator()
+    cancel = asyncio.Event()
+    cancel.set()
+
+    result = await _controller(source, indicator=indicator).run(
+        _request(), consumer=_discard, cancel=cancel
+    )
+
+    assert result.stop_reason is CaptureStopReason.CANCELLED
+    assert source.open_count == 0
+    assert indicator.states == []
+
+
+@pytest.mark.asyncio
+async def test_cancelling_foreground_task_drains_inflight_open_before_cleanup() -> None:
+    events: list[str] = []
+    opened = asyncio.Event()
+
+    class WaitingSource(FakeFrameSource):
+        async def open(self, request: CaptureRequest) -> None:
+            await super().open(request)
+            opened.set()
+            try:
+                await asyncio.Event().wait()
+            finally:
+                events.append("open:cancelled")
+
+    source = WaitingSource(events=events)
+    controller = _controller(source, indicator=FakeCaptureIndicator(events=events))
+    task = asyncio.create_task(controller.run(_request(), consumer=_discard))
+    await opened.wait()
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+
+    assert events == [
+        "indicator:show",
+        "source:open",
+        "open:cancelled",
+        "source:close",
+        "indicator:clear",
+    ]
+    assert not controller.active
+
+
+@pytest.mark.asyncio
 async def test_source_switch_is_rejected_while_session_active() -> None:
     blocker = asyncio.Event()
     source = FakeFrameSource(block_capture=blocker)

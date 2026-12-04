@@ -1,7 +1,7 @@
-# Phase 7B/7C Local Gesture Recognition
+# Local Gesture Recognition
 
-Status: Phase 7B/7C complete
-Updated: 2026-09-09
+Status: Legacy Phase 7B/7C complete; see the [current Phase 20 report](phase-reports/current/PHASE_20_PROGRESS.md)
+Updated: 2026-12-03
 
 ## Current capability
 
@@ -63,6 +63,11 @@ Default profile bounds:
 
 The current CLI exposes bounded detection with the default profile. Persisted guided calibration
 remains optional future usability work; the shipped detector never retains calibration frames.
+
+For a foreground privacy stop, add `--stop-on-fist` to `vision gestures`. One debounced closed
+fist ends that capture before another frame is requested. This option prints aggregate counts
+and the stop reason. Phase 13 approval and Windows execution are outside the capture path. The
+[capture guide](VISION_CAPTURE.md#explicit-bounded-capture) documents the controls and fallback.
 
 ## Detector decision
 

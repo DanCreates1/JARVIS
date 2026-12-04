@@ -74,6 +74,9 @@ and application identity stay intact. [Architecture decision](JARVIS_ARCHITECTUR
 - **Phase 19 complete — Laptop/PWA release and operations.** Integrated Windows/PWA,
   recovery, soak and exact-source CI gates passed. [Completion evidence](phase-reports/current/PHASE_19_COMPLETION.md).
   [Operations guide](LAPTOP_PWA_OPERATIONS.md).
+- **Phase 20 blocked on live acceptance — Vision and gestures.** The foreground closed-fist stop
+  passed camera-free verification. The owner's camera-free selection leaves the target webcam
+  gate open. [Progress](phase-reports/current/PHASE_20_PROGRESS.md).
 - Progress basis: **19/19 primary phase receipts closed (100%)**. This unweighted count tracks
   phase receipts. Physical acceptance remains unverified.
 
@@ -97,7 +100,8 @@ The master records definitions, exact prerequisites, current status, gates and t
 | 17 | Opt-in background scheduling and proactivity |
 | 18 | Daily briefing from approved sources |
 | 19 | Laptop/PWA integrated release and operations |
-| 20–24 | Deferred vision/gestures, native mobile, server, wearables/devices and narrow maintenance assistance |
+| 20 | Opt-in foreground gesture stop |
+| 21–24 | Deferred native mobile, server, wearables/devices and narrow maintenance assistance |
 
 ## Preserved boundaries
 

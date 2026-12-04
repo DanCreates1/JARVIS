@@ -4535,9 +4535,13 @@ def vision_gestures(
     ] = None,
     frames: Annotated[int, typer.Option("--frames")] = 300,
     duration_ms: Annotated[int, typer.Option("--duration-ms")] = 30_000,
+    stop_on_fist: Annotated[
+        bool,
+        typer.Option("--stop-on-fist", help="End this capture when a closed fist is recognized"),
+    ] = False,
 ) -> None:
-    """Run one bounded local detector session; emit gesture names, never actions."""
-    from jarvis.gestures.models import LandmarkError
+    """Run one bounded local detector session without proposing actions."""
+    from jarvis.gestures.models import GestureKind, GestureObservation, LandmarkError
     from jarvis.gestures.opencv_detector import OpenCVDNNHandLandmarkDetector
     from jarvis.gestures.pipeline import GestureFrameProcessor
     from jarvis.gestures.recognizer import TemporalGestureRecognizer
@@ -4571,13 +4575,13 @@ def vision_gestures(
         detector = OpenCVDNNHandLandmarkDetector(settings.vision_model_dir)
         event_count = 0
 
-        async def show_event(event: object) -> None:
+        async def handle_event(event: GestureObservation) -> None:
             nonlocal event_count
-            from jarvis.gestures.models import GestureObservation
-
-            if not isinstance(event, GestureObservation):
-                raise TypeError("gesture sink received an invalid event")
             event_count += 1
+            if stop_on_fist:
+                if event.gesture is GestureKind.CLOSED_FIST:
+                    components.controller.request_stop()
+                return
             console.print(
                 f"[bold cyan]Gesture:[/] {event.gesture.value} "
                 f"confidence={event.confidence:.3f} hand={event.handedness.value}"
@@ -4586,17 +4590,20 @@ def vision_gestures(
         processor = GestureFrameProcessor(
             detector=detector,
             recognizer=TemporalGestureRecognizer(),
-            sink=show_event,
+            sink=handle_event,
         )
         try:
             result = await components.controller.run(request, consumer=processor)
         finally:
-            await processor.close()
-            await components.close()
+            try:
+                await processor.close()
+            finally:
+                await components.close()
         console.print(
             "[bold green]Bounded local gesture session complete.[/] "
             f"frames={result.frames_delivered} events={event_count} "
-            f"duration_ms={result.duration_ms:.3f}; pixels and landmarks discarded; "
+            f"duration_ms={result.duration_ms:.3f} stop={result.stop_reason.value}; "
+            "pixels and landmarks discarded; "
             "no action proposed or executed"
         )
 

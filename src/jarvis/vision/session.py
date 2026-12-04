@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import time
-from collections.abc import Awaitable
+from collections.abc import Awaitable, Callable
 from contextlib import suppress
 from typing import TypeVar, cast
 from uuid import uuid4
@@ -58,8 +58,15 @@ class CaptureController:
 
     def kill(self) -> None:
         """Stop the active in-process capture; persisted disable is owned by the settings store."""
-        self._active_reason = CaptureStopReason.KILL_SWITCH
-        if self._active_stop is not None:
+        self._stop_active(CaptureStopReason.KILL_SWITCH)
+
+    def request_stop(self) -> None:
+        """Let a local frame consumer end its own capture without changing settings."""
+        self._stop_active(CaptureStopReason.CONSUMER_STOP)
+
+    def _stop_active(self, reason: CaptureStopReason) -> None:
+        if self._active_stop is not None and not self._active_stop.is_set():
+            self._active_reason = reason
             self._active_stop.set()
 
     async def run(
@@ -87,6 +94,8 @@ class CaptureController:
             stop_reason = CaptureStopReason.FRAME_LIMIT
             primary_error: BaseException | None = None
             try:
+                if cancel is not None and cancel.is_set():
+                    raise _Stopped
                 state = IndicatorState(
                     session_id=session_id,
                     source=request.source,
@@ -104,6 +113,9 @@ class CaptureController:
                         CaptureFailureCode.INDICATOR_FAILED,
                         "visible capture indicator could not be activated",
                     ) from exc
+                if stop.is_set() or (cancel is not None and cancel.is_set()):
+                    raise _Stopped
+                self._require_enabled()
                 await self._await_or_stop(
                     self.source.open(request),
                     stop,
@@ -125,6 +137,8 @@ class CaptureController:
                         frames_delivered * 1_000_000_000 / request.requested_fps
                     )
                     await self._wait_until(target_ns, stop)
+                    if stop.is_set():
+                        raise _Stopped
                     if time.monotonic_ns() - started_ns >= request.max_duration_ms * 1_000_000:
                         stop_reason = CaptureStopReason.DURATION_LIMIT
                         break
@@ -135,8 +149,11 @@ class CaptureController:
                         timeout_seconds=request.frame_timeout_ms / 1_000,
                         timeout_code=CaptureFailureCode.FRAME_TIMEOUT,
                         timeout_message="frame capture timed out",
+                        discard_result=EphemeralFrame.release,
                     )
                     try:
+                        if stop.is_set():
+                            raise _Stopped
                         self._validate_frame(frame, request, session_id, sequence)
                         await self._await_or_stop(
                             consumer(frame),
@@ -231,8 +248,7 @@ class CaptureController:
     ) -> None:
         while not stop.is_set():
             if cancel is not None and cancel.is_set():
-                self._active_reason = CaptureStopReason.CANCELLED
-                stop.set()
+                self._stop_active(CaptureStopReason.CANCELLED)
                 return
             try:
                 control = self.settings_store.load_control()
@@ -244,8 +260,7 @@ class CaptureController:
                 stop.set()
                 return
             if not control.enabled:
-                self._active_reason = CaptureStopReason.KILL_SWITCH
-                stop.set()
+                self._stop_active(CaptureStopReason.KILL_SWITCH)
                 return
             await asyncio.sleep(self.control_poll_seconds)
 
@@ -267,6 +282,7 @@ class CaptureController:
         timeout_seconds: float,
         timeout_code: CaptureFailureCode,
         timeout_message: str,
+        discard_result: Callable[[_T], None] | None = None,
     ) -> _T:
         operation: asyncio.Future[_T] = asyncio.ensure_future(awaitable)
         stop_wait = asyncio.create_task(stop.wait())
@@ -274,25 +290,27 @@ class CaptureController:
             cast(asyncio.Future[object], operation),
             cast(asyncio.Future[object], stop_wait),
         }
-        done, _ = await asyncio.wait(
-            wait_set,
-            timeout=timeout_seconds,
-            return_when=asyncio.FIRST_COMPLETED,
-        )
-        if operation in done:
+        try:
+            done, _ = await asyncio.wait(
+                wait_set,
+                timeout=timeout_seconds,
+                return_when=asyncio.FIRST_COMPLETED,
+            )
+            if operation in done:
+                return operation.result()
+            if stop.is_set():
+                raise _Stopped
+            raise CaptureError(timeout_code, timeout_message)
+        except BaseException:
+            operation.cancel()
+            (result,) = await asyncio.gather(operation, return_exceptions=True)
+            if discard_result is not None and not isinstance(result, BaseException):
+                discard_result(result)
+            raise
+        finally:
             stop_wait.cancel()
             with suppress(asyncio.CancelledError):
                 await stop_wait
-            return await operation
-        operation.cancel()
-        with suppress(asyncio.CancelledError):
-            await operation
-        stop_wait.cancel()
-        with suppress(asyncio.CancelledError):
-            await stop_wait
-        if stop.is_set():
-            raise _Stopped
-        raise CaptureError(timeout_code, timeout_message)
 
     def _get_monitor_error(self) -> CaptureError | None:
         return self._monitor_error
