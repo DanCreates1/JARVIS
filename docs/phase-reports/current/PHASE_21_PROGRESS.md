@@ -4,7 +4,7 @@
 - Started / updated: 2026-12-05 / 2026-12-05
 - Namespace: current numbered roadmap
 - Recommended Codex model / reasoning: `gpt-6-astra` / `xhigh`, `ultra` for authority decisions
-- Last verified milestone / next action: SDK 58 candidate passed the local mobile verification suite / define the required native workflow and authorize the target build path
+- Last verified milestone / next action: reproduced SDK 58 candidate and verified permission configuration / select the required native workflow and approve the target build path
 
 ## Objective and scope
 
@@ -101,6 +101,21 @@ contracts. Product implementation depends on the selected capability.
 - Local build preflight confirmed the `jarvis-mobile` scheme and absence of application IDs or a
   local mobile toolchain for the pending target. Bundles are JavaScript/asset exports. Native
   binaries and signing remain unverified. Physical phone checks are **skipped by owner; unverified**.
+- Closeout recheck on 2026-12-05 confirmed the published SDK 57 production advisory gate still
+  fails with 29 moderate, eight high and two critical package entries. Its manifests match the
+  documentation publication at `b70a91b`.
+- Ran the mobile verification suite again after narrowing the candidate's native permissions.
+  All 40 tests, Expo Doctor 20/20, 1,476 license records and both static exports passed. The
+  unchanged SDK 58 lock retained 20 moderate, zero high and zero critical production entries.
+- Generated a disposable Android project with `expo prebuild --platform android --no-install`.
+  Its main manifest retained the camera and `jarvis-mobile` scheme, referenced the SecureStore
+  backup exclusions, and marked microphone, storage and overlay permissions for removal.
+  The debug templates still declare the development overlay permission. The Android template
+  reported that automatic system appearance needs `expo-system-ui`. No merged manifest or
+  binary was produced. iOS `expo config --type introspect` retained the camera rationale and
+  custom scheme and omitted microphone and Face ID usage descriptions.
+  [Expo native project generation](https://docs.expo.dev/workflow/continuous-native-generation/).
+  [Expo permission configuration](https://docs.expo.dev/guides/permissions/).
 
 ## Known limits, recovery and deferred scope
 
@@ -113,8 +128,12 @@ has independent native target acceptance. Primary laptop/PWA delivery remains 19
 
 - The credential-erase repair stays in the working checkout while the committed mobile dependency
   gate fails. The passing SDK 58 candidate, its manifests and generated files stay in ignored
-  runtime under the native dependency publication hold. Only the three roadmap/progress documents
-  are in scope for this progress publication.
+  runtime under the native dependency publication hold. GitHub progress publication covers
+  documentation only.
+- Local review patch `runtime/p21/wrap-4bbe5873/phase21-sdk58-reviewed.patch` applies to
+  `b70a91b6b37360aff9bbd1ca3f1265dd602b3ccd`. A fresh archive reproduced all nine candidate files
+  byte-for-byte with `git apply`. The patch SHA-256 is
+  `b8f694a8cdd61aa1a35f4cf5dacdcf670c5e0b900417398019fdeed6b395c520`. The secret scan passed.
 - Resume with the native-only workflow and its acceptance cases, then verify the approved
   target artifact and applicable publication gates. Phase 22 starts after Phase 21 closes under
   the owner's current instruction.
