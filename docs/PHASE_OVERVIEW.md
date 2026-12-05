@@ -77,6 +77,8 @@ and application identity stay intact. [Architecture decision](JARVIS_ARCHITECTUR
 - **Phase 20 complete for the camera-free scope — Vision and gestures.** The foreground closed-fist
   stop passed automated and public-image verification. Live webcam acceptance is deferred and
   unverified. [Completion evidence](phase-reports/current/PHASE_20_COMPLETION.md).
+- **Phase 21 — Native mobile qualification.** The required OS capability and reviewed build path
+  are pending. [Progress and resumption](phase-reports/current/PHASE_21_PROGRESS.md).
 - Progress basis: **19/19 primary phase receipts closed (100%)**. This unweighted count tracks
   phase receipts. Physical acceptance remains unverified.
 
@@ -101,7 +103,8 @@ The master records definitions, exact prerequisites, current status, gates and t
 | 18 | Daily briefing from approved sources |
 | 19 | Laptop/PWA integrated release and operations |
 | 20 | Opt-in foreground gesture stop |
-| 21–24 | Deferred native mobile, server, wearables/devices and narrow maintenance assistance |
+| 21 | Native mobile qualification |
+| 22–24 | Deferred dedicated server, wearables/devices and narrow maintenance assistance |
 
 ## Preserved boundaries
 

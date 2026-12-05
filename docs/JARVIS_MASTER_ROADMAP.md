@@ -44,7 +44,8 @@ integrations globally or creating another runtime. This plan itself enables no f
 ## Phase ledger
 
 Rows 1–19 form the primary laptop/PWA delivery plan. Phase 20 is complete as an optional extension
-under the owner-selected camera-free scope. Rows 21–24 remain **deferred** options.
+under the owner-selected camera-free scope. Phase 21 has entered qualification at the owner's
+request. Rows 22–24 remain **deferred**.
 
 | Phase | Outcome | Status | Actual dependency | Existing implementation / principal remaining gate |
 | --- | --- | --- | --- | --- |
@@ -68,7 +69,7 @@ under the owner-selected camera-free scope. Rows 21–24 remain **deferred** opt
 | [18](#phase-18--daily-briefing) | Daily briefing | complete | 10, 15, 16, 17; 8 only for Garmin content | Trusted-local live public export, Windows release gates and exact-source CI pass |
 | [19](#phase-19--laptoppwa-release-and-operations) | Laptop/PWA release and operations | complete | 7–18 | Integrated laptop/PWA release, synthetic recovery, enforced soak and Windows quality/secret CI pass |
 | [20](#phase-20--vision-and-gestures) | Vision and gestures | complete | 13 + reviewed capture boundary | Foreground closed-fist stop verified with synthetic and public-image input. Live webcam acceptance deferred and unverified. |
-| [21](#phase-21--native-mobile) | Native mobile | deferred | Required OS capability + passing native gates | Existing M1/M2 foundation; dependency publication hold remains |
+| [21](#phase-21--native-mobile) | Native mobile | blocked-prerequisite | Required OS capability + passing native gates | M1/M2 rechecked. Required workflow and target build path pending. Native dependency publication remains held. |
 | [22](#phase-22--dedicated-server) | Dedicated server | deferred | New availability requirement + approved target | Legacy topology/migration foundation; no server selected or deployed |
 | [23](#phase-23--wearables-and-additional-devices) | Wearables and additional devices | deferred | Supported vendor path + device/scopes authority | Generic legacy wearable boundary; adapter/device acceptance absent |
 | [24](#phase-24--restricted-maintenance-assistance) | Restricted maintenance assistance | deferred | 14, 17, 19 + explicit narrow use case | Proposal-only isolated assistance; no self-authorized production changes |
@@ -367,11 +368,13 @@ Read [legacy vision evidence](phase-reports/PHASE_7_COMPLETION.md), [hands-free]
 
 ### Phase 21 — Native mobile
 
-**Deferred.** Trigger: required OS capability unmet by the PWA, plus passing native audit and a
-reviewed build/signing path. Reuse M1/M2 identity contracts and existing Core APIs; provider secrets
-stay in Core. Exit if selected: native dependency/functional/security/recovery/build gates with
-honest target evidence. No native package publication while hold remains; new enrollment/signing
-needs authority. Owner-skipped phone tests remain unverified unless explicitly restored.
+**Blocked on prerequisites**, 2026-12-05. The owner selected Phase 21 for work. The required OS
+capability unmet by the PWA and the reviewed native target/build path are pending. The current
+qualification covers the existing M1/M2 identity and Core contracts. Provider secrets stay in
+Core. Exit requires native dependency, functional, security, recovery and build evidence for the
+selected capability. Native package publication remains held. Enrollment and signing require
+applicable authority. Physical phone checks remain **skipped by owner; unverified**.
+[Progress and resumption](phase-reports/current/PHASE_21_PROGRESS.md).
 Read [native architecture](MOBILE_ARCHITECTURE.md), [legacy milestones](MOBILE_PHASES.md).
 
 ### Phase 22 — Dedicated server
@@ -432,7 +435,7 @@ as legacy when a number collides. Old PROTO names remain searchable aliases only
 | Expansion F / G | Phases 10 / 9 continuity and attachment foundations |
 | Expansion I, IA, IB | Phase 15 bounded email acceptance complete: historical local exports plus current approved protected Gmail live proof; writes/sends remain separate |
 | Expansion J / M | Phases 16 / 18 calendar and briefing |
-| Mobile M1,M2,M2C / native MVP 1–4 | Phase 21 deferred client; previous build/identity/physical status retained |
+| Mobile M1,M2,M2C / native MVP 1–4 | Phase 21 native qualification; previous build/identity/physical status retained |
 | PWA M3A,M3B,M3C / MVP 3 | Phase 8 health; protected-session proof retained; scopes and phone rows separate |
 | PWA M4A / MVP 4 | Phase 19 quality/release; manual phone checks skipped, unverified |
 | F14 / F15 | Phases 9,14 file/task foundations and Phases 7,19 workspace/reliability |
@@ -457,6 +460,8 @@ as legacy when a number collides. Old PROTO names remain searchable aliases only
 **Primary delivery complete.** The [laptop/PWA operations guide](LAPTOP_PWA_OPERATIONS.md) covers
 startup, recovery and maintenance. Physical phone checks remain **skipped by owner; unverified**.
 
-Phase 20 is closed for the owner-selected camera-free scope. Phases 21–24 require a separate
-priority decision. Preserve `prototype-text`, current locks, Wikimedia/legacy limits,
-endpoint-specific volume qualification and held provider/native changes.
+Phase 20 is closed for the owner-selected camera-free scope. Resume Phase 21 from its
+[progress report](phase-reports/current/PHASE_21_PROGRESS.md) once the required OS capability and
+reviewed build path are available. The owner's current instruction starts Phase 22 after Phase 21
+closes. Phases 23–24 require a separate priority decision. Preserve `prototype-text`, current
+locks, Wikimedia/legacy limits, endpoint-specific volume qualification and held provider/native changes.

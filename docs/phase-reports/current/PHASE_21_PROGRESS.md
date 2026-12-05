@@ -1,0 +1,120 @@
+# Phase 21 — Native mobile
+
+- Status: `blocked-prerequisite`
+- Started / updated: 2026-12-05 / 2026-12-05
+- Namespace: current numbered roadmap
+- Recommended Codex model / reasoning: `gpt-6-astra` / `xhigh`, `ultra` for authority decisions
+- Last verified milestone / next action: SDK 58 candidate passed the local mobile verification suite / define the required native workflow and authorize the target build path
+
+## Objective and scope
+
+Evaluate the existing native client for a required OS capability that the PWA cannot provide.
+Reuse the M1 shell, M2 signed identity and existing versioned Core interfaces. The owner selected
+Phase 21 for work on 2026-12-05. The request did not specify the OS capability or choose a build
+target and signing path. Qualification starts with the existing shell, enrollment and recovery
+contracts. Product implementation depends on the selected capability.
+
+## Baseline and preservation
+
+- Working branch `main` at `8f2cc60`, clean and aligned with the local upstream tracking ref.
+- Expo SDK 57 native shell. Chat and Garmin are placeholder screens. The connection surface covers
+  ticket import, secure identity storage, signed status, logout, erase and key rotation.
+- Historical physical Expo Go observations belong to the M1/M2 records. The native dependency
+  publication hold and the existing laptop-first, PWA-first architecture apply.
+
+## Acceptance checklist
+
+- [ ] Identify the required OS capability, the PWA gap and the target acceptance cases.
+- [ ] Verify locked install, formatting, lint, TypeScript, Jest and coverage (80% branches,
+  90% functions, lines and statements), Expo Doctor, licenses and zero high/critical production
+  advisories. Export both Android and iOS bundles. The isolated SDK 58 candidate passed. The
+  published SDK 57 lock still fails the dependency gates.
+- [x] Recheck the existing signed Core contract and failure/recovery coverage with synthetic data,
+  including origin binding, scope denial, expiry, revocation, replay and interrupted rotation.
+- [ ] Review native compilation and signing path and obtain honest build and selected-capability
+  evidence. Manual physical phone checks are **skipped by owner; unverified**.
+- [ ] Verify recovery documentation and full applicable repository release gates before closure.
+
+## Milestone log
+
+- Read the phase protocol, master roadmap, current architecture, native architecture and
+  milestones. Inspected existing client and Core test inventory, historical M2/MVP 1 scope and
+  local tools. The Expo CI workflow pins Node 24.20.0. The installed Node 26 is outside the mobile
+  workspace's range. Verified the portable CI version against the official release checksum and
+  used it from ignored runtime.
+- The locked native graph installed successfully. Formatting, lint, TypeScript, 38 Jest tests
+  with coverage, 1,109 license records and both static exports passed. Expo Doctor passed 20/21
+  checks, reporting seven SDK 57 patch mismatches. The production audit reported 39 affected
+  package entries (29 moderate, eight high, two critical), failing the existing gate.
+- Fixed Settings so it confirms local removal only when both secure-storage deletes succeed.
+  Failed remote session revocation has a distinct result. A secure-storage failure remains
+  visible and retryable, with raw errors kept out of the UI. The 40-test native suite passed
+  after adding regressions for unsuccessful removal and simultaneous remote failure.
+- The 34 focused Core tests passed. They reuse synthetic signed identity, exact-origin, scope,
+  expiration, revocation, denial and replay fixtures. No persistent owner configuration was used.
+
+## Decisions, authority and blockers
+
+- Repository and isolated automated work can proceed. A specific required workflow, PWA limitation
+  and target OS are needed to choose product implementation and final target tests. Existing PWA
+  camera access and the native shell are insufficient to establish a required native-only capability.
+- The owner reserved return participation for consequential steps. Record any needed build or
+  signing decisions for that return. Maintain the $0 cap and physical-phone skip.
+- Local iOS compilation requires macOS with Xcode. A simulator build can use the build-only
+  destination. A cloud artifact adds an external transfer, and a physical-device distribution
+  path adds provisioning and signing. No iOS build host, artifact path, signing identity or
+  authorization has been selected. A local Android build requires a configured SDK and Java.
+  [Expo CLI build and export](https://docs.expo.dev/more/expo-cli/#building).
+  [Expo iOS cloud device builds](https://docs.expo.dev/tutorial/eas/ios-development-build-for-devices/).
+
+## Verification and measurements
+
+- `npm.cmd ci --no-audit` under Node 24.20.0, followed by the individual `mobile/package.json`
+  verification scripts so a failed advisory check did not prevent collecting later export evidence.
+- Repaired-source Jest coverage: 92.07% statements, 87.25% branches, 93.81% functions, 94.06% lines.
+- Core focus: `test_remote_signing_vectors.py`, `test_remote_signing.py`, `test_remote_origin.py`,
+  `test_phase8_remote_identity.py`, `test_phase8_remote_web.py` and
+  `test_phase8_remote_identity_security.py` (34 passed).
+- Full Core: 2,342 passed, three skipped, 87.11% coverage with an 85% floor. Base Python and Garmin
+  bridge locks and isolated environments verified. Ruff format/lint, mypy, the base/optional/Garmin
+  Python advisory scans and baseline Gitleaks passed. The pre-existing Python environments were
+  left in place. Automated PWA checks passed 175 Node tests, 72 desktop accessibility cases and
+  nine `prototype-text` cases.
+- Expo SDK 57 patch alignment and non-forced npm audit fixes are isolated in
+  `runtime/p21/patch-candidate`. The clean install passed Expo Doctor 21/21. Production audit
+  retained 25 moderate and three high entries along the Router/query-string/decode-uri-component
+  chain. The gate remained failed.
+- Expo SDK 58 and React Native 0.88 evaluated in `runtime/p21/sdk58-candidate`. Router 58 removes
+  the affected query-string path. After normal compatible transitive updates, the candidate
+  production audit was down to 20 moderate, zero high and zero critical. Migrated maintained
+  test dependencies to Jest 30 and React Native Testing Library 14 with async component assertions.
+  Reviewed MIT-0 for the candidate's indirect CSS test dependency. Unknown license expressions
+  still fail the existing scanner.
+  [Expo SDK 58](https://expo.dev/changelog/sdk-58).
+  [React Native Testing Library 14 migration](https://oss.callstack.com/react-native-testing-library/docs/start/migration-v14).
+  [MIT-0 SPDX text](https://spdx.org/licenses/MIT-0.html).
+- SDK 58 clean lock install and `npm.cmd run verify` passed. Format, lint and TypeScript passed.
+  Jest passed all 40 tests at 92.07% statements, 87% branches, 93.81% functions and 94.06% lines.
+  Expo Doctor passed 20/20 checks, license scan covered 1,476 package entries, and Android and iOS
+  static exports passed. Candidate lock SHA-256:
+  `83392d045d1fedfeacf74fa2aad7674d0e4e7e643b6b6b58906c2bdc83fab15d`.
+- Local build preflight confirmed the `jarvis-mobile` scheme and absence of application IDs or a
+  local mobile toolchain for the pending target. Bundles are JavaScript/asset exports. Native
+  binaries and signing remain unverified. Physical phone checks are **skipped by owner; unverified**.
+
+## Known limits, recovery and deferred scope
+
+The current native app shell is a client of Core. It does not implement native chat or Garmin.
+Existing disposable tests and historical procedures cover portions of connection and recovery.
+The historical four-milestone native MVP is outside the selected qualification scope. No milestone
+has independent native target acceptance. Primary laptop/PWA delivery remains 19/19 receipts.
+
+## Publication and resumption
+
+- The credential-erase repair stays in the working checkout while the committed mobile dependency
+  gate fails. The passing SDK 58 candidate, its manifests and generated files stay in ignored
+  runtime under the native dependency publication hold. Only the three roadmap/progress documents
+  are in scope for this progress publication.
+- Resume with the native-only workflow and its acceptance cases, then verify the approved
+  target artifact and applicable publication gates. Phase 22 starts after Phase 21 closes under
+  the owner's current instruction.
