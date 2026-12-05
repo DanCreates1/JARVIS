@@ -143,7 +143,8 @@ omission state. [Briefing contract and recovery](DAILY_BRIEFING.md).
 confirmed closed fist to ending its own capture. The same local capture controller releases
 the last frame and closes the isolated source before clearing the visible indicator. Dual
 gates and the foreground entry point remain mandatory. The gesture has no route to approval,
-the Phase 13 broker or the PWA. [Capture and recovery](VISION_CAPTURE.md).
+the Phase 13 broker or the PWA. Phase 20 acceptance covers automated and recorded input. The owner
+deferred live webcam acceptance. [Capture and recovery](VISION_CAPTURE.md).
 
 ## Historical target architecture and technical contracts
 

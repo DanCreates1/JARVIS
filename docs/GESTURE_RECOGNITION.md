@@ -1,7 +1,10 @@
 # Local Gesture Recognition
 
-Status: Legacy Phase 7B/7C complete; see the [current Phase 20 report](phase-reports/current/PHASE_20_PROGRESS.md)
-Updated: 2026-12-03
+Status: Legacy Phase 7B/7C complete. Phase 20 closed for the camera-free scope.
+Updated: 2026-12-05
+
+[Phase 20 completion evidence](phase-reports/current/PHASE_20_COMPLETION.md) records the replay
+results and deferred live webcam acceptance.
 
 ## Current capability
 

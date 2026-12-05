@@ -43,8 +43,8 @@ integrations globally or creating another runtime. This plan itself enables no f
 
 ## Phase ledger
 
-Rows 1–19 form the primary laptop/PWA delivery plan. The owner selected Phase 20 as an optional
-extension. Rows 21–24 remain **deferred** options.
+Rows 1–19 form the primary laptop/PWA delivery plan. Phase 20 is complete as an optional extension
+under the owner-selected camera-free scope. Rows 21–24 remain **deferred** options.
 
 | Phase | Outcome | Status | Actual dependency | Existing implementation / principal remaining gate |
 | --- | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ extension. Rows 21–24 remain **deferred** options.
 | [17](#phase-17--background-scheduling-and-proactivity) | Background scheduling and proactivity | complete | 14 | Exact opt-in worker, isolated 1,800-tick soak, full source gates and fresh source CI pass; production activation and external notifications excluded |
 | [18](#phase-18--daily-briefing) | Daily briefing | complete | 10, 15, 16, 17; 8 only for Garmin content | Trusted-local live public export, Windows release gates and exact-source CI pass |
 | [19](#phase-19--laptoppwa-release-and-operations) | Laptop/PWA release and operations | complete | 7–18 | Integrated laptop/PWA release, synthetic recovery, enforced soak and Windows quality/secret CI pass |
-| [20](#phase-20--vision-and-gestures) | Vision and gestures | blocked-external | 13 + reviewed capture boundary | Foreground closed-fist stop passes camera-free checks; authorized webcam demonstration remains open |
+| [20](#phase-20--vision-and-gestures) | Vision and gestures | complete | 13 + reviewed capture boundary | Foreground closed-fist stop verified with synthetic and public-image input. Live webcam acceptance deferred and unverified. |
 | [21](#phase-21--native-mobile) | Native mobile | deferred | Required OS capability + passing native gates | Existing M1/M2 foundation; dependency publication hold remains |
 | [22](#phase-22--dedicated-server) | Dedicated server | deferred | New availability requirement + approved target | Legacy topology/migration foundation; no server selected or deployed |
 | [23](#phase-23--wearables-and-additional-devices) | Wearables and additional devices | deferred | Supported vendor path + device/scopes authority | Generic legacy wearable boundary; adapter/device acceptance absent |
@@ -77,7 +77,7 @@ extension. Rows 21–24 remain **deferred** options.
 count, not percentage of code written, elapsed effort or mobile MVP acceptance.
 Existing foundations reduce future work but earn no new phase closure without current evidence.
 Prototype acceptance remains **100% = 10/10 groups** under its original scope. Full mobile MVP,
-physical acceptance and production readiness remain unestablished. Optional rows receive no credit.
+physical acceptance and production readiness remain unestablished. The primary count covers rows 1–19.
 
 ## Phase definitions
 
@@ -357,12 +357,12 @@ Read [prototype recovery receipt](PROTO_2_2_EVIDENCE.md), [backup contracts](PHA
 
 ### Phase 20 — Vision and gestures
 
-**Blocked on live acceptance**, 2026-12-03. The opt-in closed-fist stop is implemented in the
-trusted-local foreground CLI. Windows synthetic tests, public-image replay through the pinned local
-models and full local release checks passed. Phase 13 alone executes typed intents. The owner
-selected camera-free verification, leaving current target webcam operation and recognition
-unverified. The progress report keeps the outstanding live gate and its exact envelope.
-[Progress and evidence](phase-reports/current/PHASE_20_PROGRESS.md), [capture controls](VISION_CAPTURE.md).
+**Complete for the camera-free scope**, 2026-12-05. The opt-in closed-fist stop passed Windows
+synthetic tests, public-image replay through the pinned local models, full release checks and
+exact-source CI. Phase 13 alone executes typed intents. The owner deferred live webcam acceptance.
+Target webcam operation and recognition remain unverified. The completion report preserves the
+original live gate and its exact envelope.
+[Completion evidence](phase-reports/current/PHASE_20_COMPLETION.md), [capture controls](VISION_CAPTURE.md).
 Read [legacy vision evidence](phase-reports/PHASE_7_COMPLETION.md), [hands-free](HANDS_FREE_CONTROL.md).
 
 ### Phase 21 — Native mobile
@@ -457,6 +457,6 @@ as legacy when a number collides. Old PROTO names remain searchable aliases only
 **Primary delivery complete.** The [laptop/PWA operations guide](LAPTOP_PWA_OPERATIONS.md) covers
 startup, recovery and maintenance. Physical phone checks remain **skipped by owner; unverified**.
 
-Phase 20 remains open at the current authorized target webcam gate. Preserve `prototype-text`,
-current locks, Wikimedia/legacy limits, endpoint-specific volume qualification and held provider/native
-changes. Phases 21–24 require a separate priority decision.
+Phase 20 is closed for the owner-selected camera-free scope. Phases 21–24 require a separate
+priority decision. Preserve `prototype-text`, current locks, Wikimedia/legacy limits,
+endpoint-specific volume qualification and held provider/native changes.

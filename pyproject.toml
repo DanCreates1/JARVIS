@@ -52,7 +52,7 @@ dev = [
 ]
 
 [tool.uv]
-constraint-dependencies = ["filelock>=4.2.1"]
+constraint-dependencies = ["av>=18.1.1", "filelock>=4.3.0"]
 
 [tool.hatch.build]
 include = [

@@ -1,7 +1,7 @@
 # Vision Capture Privacy Boundary
 
-Updated: 2026-12-03
-Status: Legacy Phase 7 capture complete; current Phase 20 adds an opt-in foreground stop
+Updated: 2026-12-05
+Status: Legacy Phase 7 capture complete. Phase 20 foreground stop verified on camera-free input.
 
 Phase 7A provides explicit, bounded camera and screen-region capture. Phase 7B may consume an
 explicit camera frame with a local detector. Neither path retains images, calls a cloud vision
@@ -61,7 +61,8 @@ With `--stop-on-fist`, hold one closed fist in view for the recognizer's three-f
 Release a preceding recognized pose before presenting the fist. A confirmed fist ends this
 capture, releases its final frame and reports `stop=consumer_stop` after the indicator turns off.
 This mode prints aggregate counts. Ctrl+C, `vision disable` and the physical shutter remain
-available when a gesture is missed. See [current evidence](phase-reports/current/PHASE_20_PROGRESS.md).
+available when a gesture is missed. Live webcam acceptance is deferred and unverified.
+[Phase 20 completion evidence](phase-reports/current/PHASE_20_COMPLETION.md).
 
 For a screen-region test, use `--source screen --source-id screen:desktop` and exact coordinates.
 The command reads the requested frame and immediately discards it; it does not print or save the
