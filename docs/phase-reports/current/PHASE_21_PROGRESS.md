@@ -1,18 +1,21 @@
 # Phase 21 — Native mobile
 
 - Status: `blocked-prerequisite`
-- Started / updated: 2026-12-05 / 2026-12-05
+- Started / updated: 2026-12-05 / 2026-12-07
 - Namespace: current numbered roadmap
 - Recommended Codex model / reasoning: `gpt-6-astra` / `xhigh`, `ultra` for authority decisions
-- Last verified milestone / next action: reproduced SDK 58 candidate and verified permission configuration / select the required native workflow and approve the target build path
+- Last verified milestone / next action: prepared the unsigned Android release project from the reviewed lock / install the Android SDK once its terms are accepted
 
 ## Objective and scope
 
 Evaluate the existing native client for a required OS capability that the PWA cannot provide.
 Reuse the M1 shell, M2 signed identity and existing versioned Core interfaces. The owner selected
-Phase 21 for work on 2026-12-05. The request did not specify the OS capability or choose a build
-target and signing path. Qualification starts with the existing shell, enrollment and recovery
-contracts. Product implementation depends on the selected capability.
+Phase 21 for work on 2026-12-05 and directed us to proceed with its closeout on 2026-12-07.
+The first qualification target uses the existing native enrollment credential storage. The
+Android adapter wraps the stored identity with Android Keystore and excludes it from Android cloud
+backup and device transfer. The iOS adapter requests the unlocked, device-only Keychain class.
+The PWA uses a non-extractable browser key in IndexedDB and has no control over these native
+storage and backup settings. Android is the local unsigned build target on Windows.
 
 ## Baseline and preservation
 
@@ -24,7 +27,8 @@ contracts. Product implementation depends on the selected capability.
 
 ## Acceptance checklist
 
-- [ ] Identify the required OS capability, the PWA gap and the target acceptance cases.
+- [x] Define the OS-backed enrollment credential, the PWA storage boundary and the local Android
+  build acceptance cases.
 - [ ] Verify locked install, formatting, lint, TypeScript, Jest and coverage (80% branches,
   90% functions, lines and statements), Expo Doctor, licenses and zero high/critical production
   advisories. Export both Android and iOS bundles. The isolated SDK 58 candidate passed. The
@@ -55,11 +59,17 @@ contracts. Product implementation depends on the selected capability.
 
 ## Decisions, authority and blockers
 
-- Repository and isolated automated work can proceed. A specific required workflow, PWA limitation
-  and target OS are needed to choose product implementation and final target tests. Existing PWA
-  camera access and the native shell are insufficient to establish a required native-only capability.
-- The owner reserved return participation for consequential steps. Record any needed build or
-  signing decisions for that return. Maintain the $0 cap and physical-phone skip.
+- The local Windows path is a $0 unsigned Android release build under a disposable application ID.
+  The Android SDK license requires explicit acceptance before using the SDK. Signing, external
+  upload, enrollment and release remain separate decisions.
+- The target is to compile the reviewed source with the existing release settings and inspect
+  the unsigned artifact and merged release manifest. Acceptance requires SecureStore integration
+  and both backup exclusion resources, the application scheme and QR camera permission, and the
+  absence of microphone, shared-storage and overlay permissions. Synthetic tests cover credential
+  restore, signed status, rotation and erase failures. Packaging evidence leaves installed-device
+  SecureStore behavior unverified.
+  [Android SDK agreement](https://developer.android.com/studio#command-line-tools-only).
+  [Expo SecureStore](https://docs.expo.dev/versions/v58.0.0/sdk/securestore/).
 - Local iOS compilation requires macOS with Xcode. A simulator build can use the build-only
   destination. A cloud artifact adds an external transfer, and a physical-device distribution
   path adds provisioning and signing. No iOS build host, artifact path, signing identity or
@@ -116,6 +126,16 @@ contracts. Product implementation depends on the selected capability.
   custom scheme and omitted microphone and Face ID usage descriptions.
   [Expo native project generation](https://docs.expo.dev/workflow/continuous-native-generation/).
   [Expo permission configuration](https://docs.expo.dev/guides/permissions/).
+- Rechecked the held SDK 58 candidate on 2026-12-07. The production audit still passes with
+  20 moderate, zero high and zero critical entries. All 34 focused Core identity tests passed.
+  Verified portable Temurin JDK 17.0.21.1 and the generated project's Gradle 9.4.1 distribution
+  against their published checksums and ran both version commands. The generated SDK pins are
+  compile API 37, target API 36, Build Tools 37.0.0 and NDK 27.1.12297006.
+- A fresh lock install and Android prebuild at `runtime/p21/native-build/source/mobile` reproduced
+  the project from the held patch without lock drift. The generated release uses the disposable
+  `invalid.jarvis.phase21rehearsal` ID and an empty signing configuration. Google lists the
+  compile platform as `platforms;android-37.0`. SDK provisioning and Gradle compilation are pending
+  license acceptance. [Android SDK setup](https://developer.android.com/about/versions/17/setup-sdk).
 
 ## Known limits, recovery and deferred scope
 
@@ -134,6 +154,6 @@ has independent native target acceptance. Primary laptop/PWA delivery remains 19
   `b70a91b6b37360aff9bbd1ca3f1265dd602b3ccd`. A fresh archive reproduced all nine candidate files
   byte-for-byte with `git apply`. The patch SHA-256 is
   `b8f694a8cdd61aa1a35f4cf5dacdcf670c5e0b900417398019fdeed6b395c520`. The secret scan passed.
-- Resume with the native-only workflow and its acceptance cases, then verify the approved
-  target artifact and applicable publication gates. Phase 22 starts after Phase 21 closes under
-  the owner's current instruction.
+- Resume the unsigned local Android build after acceptance of the Android SDK terms. Record the
+  exact artifact and observed permission, backup and packaging results. Phase 22 starts after
+  Phase 21 closes under the owner's current instruction.

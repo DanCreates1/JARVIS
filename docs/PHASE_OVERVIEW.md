@@ -1,6 +1,6 @@
 # JARVIS Phase Overview
 
-Navigation view, **2026-12-05**. [Master Roadmap](JARVIS_MASTER_ROADMAP.md) is the **single status
+Navigation view, **2026-12-07**. [Master Roadmap](JARVIS_MASTER_ROADMAP.md) is the **single status
 ledger** and owns scope/dependencies. [Phase Execution](PHASE_EXECUTION.md) owns commands;
 [current reports](phase-reports/current/) hold acceptance evidence. Old phase numbers are legacy
 aliases; the [crosswalk](JARVIS_MASTER_ROADMAP.md#historical-alias-map) resolves collisions.
@@ -77,8 +77,9 @@ and application identity stay intact. [Architecture decision](JARVIS_ARCHITECTUR
 - **Phase 20 complete for the camera-free scope — Vision and gestures.** The foreground closed-fist
   stop passed automated and public-image verification. Live webcam acceptance is deferred and
   unverified. [Completion evidence](phase-reports/current/PHASE_20_COMPLETION.md).
-- **Phase 21 — Native mobile qualification.** The required OS capability and reviewed build path
-  are pending. [Progress and resumption](phase-reports/current/PHASE_21_PROGRESS.md).
+- **Phase 21 — Native mobile qualification.** OS-backed enrollment and the unsigned Android build
+  project are prepared. SDK license acceptance and artifact verification are pending.
+  [Progress and resumption](phase-reports/current/PHASE_21_PROGRESS.md).
 - Progress basis: **19/19 primary phase receipts closed (100%)**. This unweighted count tracks
   phase receipts. Physical acceptance remains unverified.
 
