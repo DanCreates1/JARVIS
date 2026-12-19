@@ -636,6 +636,10 @@ def create_app(
     async def pwa_icon() -> FileResponse:
         return FileResponse(_PWA_ROOT / "icon.svg", media_type="image/svg+xml")
 
+    @app.get("/app/apple-touch-icon.png", include_in_schema=False)
+    async def pwa_apple_touch_icon() -> FileResponse:
+        return FileResponse(_PWA_ROOT / "apple-touch-icon.png", media_type="image/png")
+
     @app.get("/", response_class=HTMLResponse)
     async def index() -> str:
         return _CHAT_HTML

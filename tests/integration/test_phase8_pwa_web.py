@@ -442,9 +442,18 @@ def test_pwa_shell_transport_resume_idempotency_and_logout_cleanup(
         assert "indexedDB" in script.text and '"JARVIS_LOGOUT"' in script.text
         assert 'headers["X-Jarvis-Browser-Origin"]=window.location.origin' in script.text
         assert "SHELL.includes(shellKey)" in worker.text and "cache.put" in worker.text
-        assert 'const CACHE="jarvis-shell-v21"' in worker.text
+        assert 'const CACHE="jarvis-shell-v22"' in worker.text
         assert "self.skipWaiting()" in worker.text
-        assert "/app/app.js?v=21" in shell.text and "/app/sw.js?v=21" in script.text
+        assert "/app/app.js?v=22" in shell.text and "/app/sw.js?v=22" in script.text
+        icon_url = "/app/apple-touch-icon.png"
+        assert f'rel="apple-touch-icon" href="{icon_url}"' in shell.text
+        assert f'"{icon_url}"' in worker.text
+        icon = client.get(icon_url)
+        assert icon.status_code == 200
+        assert icon.headers["content-type"] == "image/png"
+        assert icon.content.startswith(b"\x89PNG\r\n\x1a\n")
+        assert int.from_bytes(icon.content[16:20], "big") == 180
+        assert int.from_bytes(icon.content[20:24], "big") == 180
         assert "ui.logout.disabled=!state.hasIdentity" in script.text
         assert manifest.json()["start_url"] == "/app/"
         asset_bytes = sum(
@@ -456,6 +465,7 @@ def test_pwa_shell_transport_resume_idempotency_and_logout_cleanup(
                 "/app/sw.js",
                 "/app/manifest.webmanifest",
                 "/app/icon.svg",
+                icon_url,
             )
         )
         assert asset_bytes <= 250 * 1024

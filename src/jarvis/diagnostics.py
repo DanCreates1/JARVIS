@@ -352,6 +352,7 @@ def _pwa_shell_check() -> DiagnosticCheck:
         "sw.js",
         "manifest.webmanifest",
         "icon.svg",
+        "apple-touch-icon.png",
     }
     try:
         present = {path.name for path in root.iterdir() if path.is_file()}

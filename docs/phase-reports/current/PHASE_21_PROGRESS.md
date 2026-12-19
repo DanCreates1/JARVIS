@@ -1,10 +1,14 @@
 # Phase 21 — Native mobile
 
-- Status: `blocked-prerequisite`
+- Status: `deferred`
 - Started / updated: 2026-12-05 / 2026-12-19
 - Namespace: current numbered roadmap
 - Recommended Codex model / reasoning: `gpt-6-astra` / `xhigh`, `ultra` for authority decisions
-- Last verified milestone / next action: iOS target confirmed and held dependency audit refreshed / obtain an approved macOS and Xcode build path
+- Last verified milestone / next action: iOS target confirmed and held dependency audit refreshed / iPhone use follows the web app setup
+
+On 2026-12-19 the owner selected the Windows-hosted Home Screen web app for iPhone use.
+Native qualification is deferred. The evidence and any future build prerequisites below are
+preserved. [Phone setup](../../LAPTOP_PWA_OPERATIONS.md#open-jarvis-on-iphone).
 
 ## Objective and scope
 
@@ -153,6 +157,6 @@ has independent native target acceptance. Primary laptop/PWA delivery remains 19
   `b70a91b6b37360aff9bbd1ca3f1265dd602b3ccd`. A fresh archive reproduced all nine candidate files
   byte-for-byte with `git apply`. The patch SHA-256 is
   `b8f694a8cdd61aa1a35f4cf5dacdcf670c5e0b900417398019fdeed6b395c520`. The secret scan passed.
-- Resume iOS compilation once an approved macOS and Xcode path is available. Record the
-  exact simulator artifact and observed permission and packaging results. Phase 22 starts
-  after Phase 21 closes under the owner's current instruction.
+- If the owner resumes native qualification, use an approved macOS and Xcode path for iOS
+  compilation. Record the exact simulator artifact and observed permission and packaging
+  results. The prior instruction to start Phase 22 remains conditional on Phase 21 completion.

@@ -44,8 +44,8 @@ integrations globally or creating another runtime. This plan itself enables no f
 ## Phase ledger
 
 Rows 1–19 form the primary laptop/PWA delivery plan. Phase 20 is complete as an optional extension
-under the owner-selected camera-free scope. Phase 21 has entered qualification at the owner's
-request. Rows 22–24 remain **deferred**.
+under the owner-selected camera-free scope. The owner chose the Home Screen web app for iPhone
+use. Rows 21–24 are **deferred**.
 
 | Phase | Outcome | Status | Actual dependency | Existing implementation / principal remaining gate |
 | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ request. Rows 22–24 remain **deferred**.
 | [18](#phase-18--daily-briefing) | Daily briefing | complete | 10, 15, 16, 17; 8 only for Garmin content | Trusted-local live public export, Windows release gates and exact-source CI pass |
 | [19](#phase-19--laptoppwa-release-and-operations) | Laptop/PWA release and operations | complete | 7–18 | Integrated laptop/PWA release, synthetic recovery, enforced soak and Windows quality/secret CI pass |
 | [20](#phase-20--vision-and-gestures) | Vision and gestures | complete | 13 + reviewed capture boundary | Foreground closed-fist stop verified with synthetic and public-image input. Live webcam acceptance deferred and unverified. |
-| [21](#phase-21--native-mobile) | Native mobile | blocked-prerequisite | Required OS capability + passing native gates | iOS Keychain enrollment selected. Approved macOS/Xcode build path and iOS artifact verification pending. Native dependency publication remains held. |
+| [21](#phase-21--native-mobile) | Native mobile | deferred | Required OS capability + passing native gates | Home Screen web app selected for iPhone use. iOS build acceptance is unverified. Native publication remains held. |
 | [22](#phase-22--dedicated-server) | Dedicated server | deferred | New availability requirement + approved target | Legacy topology/migration foundation; no server selected or deployed |
 | [23](#phase-23--wearables-and-additional-devices) | Wearables and additional devices | deferred | Supported vendor path + device/scopes authority | Generic legacy wearable boundary; adapter/device acceptance absent |
 | [24](#phase-24--restricted-maintenance-assistance) | Restricted maintenance assistance | deferred | 14, 17, 19 + explicit narrow use case | Proposal-only isolated assistance; no self-authorized production changes |
@@ -368,13 +368,11 @@ Read [legacy vision evidence](phase-reports/PHASE_7_COMPLETION.md), [hands-free]
 
 ### Phase 21 — Native mobile
 
-**Blocked on prerequisites**, 2026-12-19. The owner confirmed iOS as the sole phone platform.
-Qualification covers device-only iOS Keychain storage of the existing M1/M2 enrollment credential
-and signed Core recovery. An approved macOS/Xcode build path and iOS artifact verification are
-pending. Provider secrets stay in Core. Exit requires native dependency, functional, security,
-recovery and build evidence for the selected capability. Native package publication remains
-held. Enrollment and signing require applicable authority. Physical phone checks remain
-**skipped by owner; unverified**.
+**Deferred**, 2026-12-19. The owner chose the existing Windows-hosted web app for iPhone use.
+Prior iOS qualification covered device-only Keychain storage of the existing M1/M2 enrollment
+credential and signed Core recovery. An approved macOS/Xcode path and native build evidence are
+still required if the native phase resumes. Native package publication remains held.
+Physical phone checks remain **skipped by owner; unverified**.
 [Progress and resumption](phase-reports/current/PHASE_21_PROGRESS.md).
 Read [native architecture](MOBILE_ARCHITECTURE.md), [legacy milestones](MOBILE_PHASES.md).
 
@@ -461,8 +459,9 @@ as legacy when a number collides. Old PROTO names remain searchable aliases only
 **Primary delivery complete.** The [laptop/PWA operations guide](LAPTOP_PWA_OPERATIONS.md) covers
 startup, recovery and maintenance. Physical phone checks remain **skipped by owner; unverified**.
 
-Phase 20 is closed for the owner-selected camera-free scope. Resume Phase 21 from its
-[progress report](phase-reports/current/PHASE_21_PROGRESS.md) once an approved macOS/Xcode path
-is available for iOS compilation. The owner's current instruction starts Phase 22 after Phase 21
-closes. Phases 23–24 require a separate priority decision. Preserve `prototype-text`, current
-locks, Wikimedia/legacy limits, endpoint-specific volume qualification and held provider/native changes.
+Phase 20 is closed for the owner-selected camera-free scope. The
+[iPhone web app setup](LAPTOP_PWA_OPERATIONS.md#open-jarvis-on-iphone) covers the selected phone
+path. Phase 21 qualification is preserved in its [progress report](phase-reports/current/PHASE_21_PROGRESS.md).
+The prior instruction to start Phase 22 remains conditional on Phase 21 completion.
+Preserve `prototype-text`, current locks, Wikimedia/legacy limits, endpoint-specific volume
+qualification and held provider/native changes.

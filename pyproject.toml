@@ -63,6 +63,7 @@ include = [
   "src/jarvis/**/*.js",
   "src/jarvis/**/*.svg",
   "src/jarvis/**/*.webmanifest",
+  "src/jarvis/pwa/apple-touch-icon.png",
 ]
 
 [tool.hatch.build.targets.wheel]

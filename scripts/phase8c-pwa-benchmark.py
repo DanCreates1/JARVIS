@@ -40,6 +40,7 @@ PWA_ASSETS = (
     "sw.js",
     "manifest.webmanifest",
     "icon.svg",
+    "apple-touch-icon.png",
 )
 
 

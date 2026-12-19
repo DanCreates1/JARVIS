@@ -6,6 +6,22 @@ origin. With the laptop off or unreachable, the cached shell provides connection
 controls. Chat, sync, Windows effects and briefing require Core. With internet unavailable, Core
 can still use the installed local model and durable local state.
 
+## Open JARVIS on iPhone
+
+Start JARVIS Core on Windows and use the approved private HTTPS route with the exact origin
+configured in Core. The phone's Tailscale identity needs HTTPS access to that host. JARVIS
+also requires its existing browser identity or a separately approved enrollment.
+[Private HTTPS setup](PHASE_8D_DEPLOYMENT.md).
+
+On the iPhone, open the private `/app/` link in Safari. Use **Share → Add to Home Screen**,
+turn on **Open as Web App**, and tap **Add**. Open the JARVIS icon. The Windows host must
+be on and reachable for chat. [Apple's Home Screen instructions](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios).
+
+Enroll from **Settings** inside the Home Screen app when setting it up for the first time.
+It has separate storage for the JARVIS device key. Once enrolled, use
+**Settings → Connect existing device** to reconnect from the Home Screen app.
+[WebKit's Home Screen storage behavior](https://webkit.org/blog/14787/webkit-features-in-safari-17-2/#web-apps).
+
 ## Start and diagnose
 
 1. In the intended checkout, run `uv lock --check` and `uv sync --locked --link-mode copy`. See
