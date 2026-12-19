@@ -69,7 +69,7 @@ request. Rows 22–24 remain **deferred**.
 | [18](#phase-18--daily-briefing) | Daily briefing | complete | 10, 15, 16, 17; 8 only for Garmin content | Trusted-local live public export, Windows release gates and exact-source CI pass |
 | [19](#phase-19--laptoppwa-release-and-operations) | Laptop/PWA release and operations | complete | 7–18 | Integrated laptop/PWA release, synthetic recovery, enforced soak and Windows quality/secret CI pass |
 | [20](#phase-20--vision-and-gestures) | Vision and gestures | complete | 13 + reviewed capture boundary | Foreground closed-fist stop verified with synthetic and public-image input. Live webcam acceptance deferred and unverified. |
-| [21](#phase-21--native-mobile) | Native mobile | blocked-prerequisite | Required OS capability + passing native gates | OS-backed enrollment and Android build prepared. SDK license acceptance and native artifact verification pending. Native dependency publication remains held. |
+| [21](#phase-21--native-mobile) | Native mobile | blocked-prerequisite | Required OS capability + passing native gates | iOS Keychain enrollment selected. Approved macOS/Xcode build path and iOS artifact verification pending. Native dependency publication remains held. |
 | [22](#phase-22--dedicated-server) | Dedicated server | deferred | New availability requirement + approved target | Legacy topology/migration foundation; no server selected or deployed |
 | [23](#phase-23--wearables-and-additional-devices) | Wearables and additional devices | deferred | Supported vendor path + device/scopes authority | Generic legacy wearable boundary; adapter/device acceptance absent |
 | [24](#phase-24--restricted-maintenance-assistance) | Restricted maintenance assistance | deferred | 14, 17, 19 + explicit narrow use case | Proposal-only isolated assistance; no self-authorized production changes |
@@ -368,12 +368,13 @@ Read [legacy vision evidence](phase-reports/PHASE_7_COMPLETION.md), [hands-free]
 
 ### Phase 21 — Native mobile
 
-**Blocked on prerequisites**, 2026-12-07. Qualification covers OS-backed storage of the existing
-M1/M2 enrollment credential and signed Core recovery. The local unsigned Android project is
-prepared. SDK license acceptance and compiled artifact verification are pending. Provider secrets
-stay in Core. Exit requires native dependency, functional, security, recovery and build evidence
-for the selected capability. Native package publication remains held. Enrollment and signing
-require applicable authority. Physical phone checks remain **skipped by owner; unverified**.
+**Blocked on prerequisites**, 2026-12-19. The owner confirmed iOS as the sole phone platform.
+Qualification covers device-only iOS Keychain storage of the existing M1/M2 enrollment credential
+and signed Core recovery. An approved macOS/Xcode build path and iOS artifact verification are
+pending. Provider secrets stay in Core. Exit requires native dependency, functional, security,
+recovery and build evidence for the selected capability. Native package publication remains
+held. Enrollment and signing require applicable authority. Physical phone checks remain
+**skipped by owner; unverified**.
 [Progress and resumption](phase-reports/current/PHASE_21_PROGRESS.md).
 Read [native architecture](MOBILE_ARCHITECTURE.md), [legacy milestones](MOBILE_PHASES.md).
 
@@ -461,7 +462,7 @@ as legacy when a number collides. Old PROTO names remain searchable aliases only
 startup, recovery and maintenance. Physical phone checks remain **skipped by owner; unverified**.
 
 Phase 20 is closed for the owner-selected camera-free scope. Resume Phase 21 from its
-[progress report](phase-reports/current/PHASE_21_PROGRESS.md) once the Android SDK license is
-accepted for the local build. The owner's current instruction starts Phase 22 after Phase 21
+[progress report](phase-reports/current/PHASE_21_PROGRESS.md) once an approved macOS/Xcode path
+is available for iOS compilation. The owner's current instruction starts Phase 22 after Phase 21
 closes. Phases 23–24 require a separate priority decision. Preserve `prototype-text`, current
 locks, Wikimedia/legacy limits, endpoint-specific volume qualification and held provider/native changes.

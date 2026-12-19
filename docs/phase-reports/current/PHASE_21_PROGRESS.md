@@ -1,21 +1,19 @@
 # Phase 21 — Native mobile
 
 - Status: `blocked-prerequisite`
-- Started / updated: 2026-12-05 / 2026-12-07
+- Started / updated: 2026-12-05 / 2026-12-19
 - Namespace: current numbered roadmap
 - Recommended Codex model / reasoning: `gpt-6-astra` / `xhigh`, `ultra` for authority decisions
-- Last verified milestone / next action: prepared the unsigned Android release project from the reviewed lock / install the Android SDK once its terms are accepted
+- Last verified milestone / next action: iOS target confirmed and held dependency audit refreshed / obtain an approved macOS and Xcode build path
 
 ## Objective and scope
 
 Evaluate the existing native client for a required OS capability that the PWA cannot provide.
 Reuse the M1 shell, M2 signed identity and existing versioned Core interfaces. The owner selected
-Phase 21 for work on 2026-12-05 and directed us to proceed with its closeout on 2026-12-07.
-The first qualification target uses the existing native enrollment credential storage. The
-Android adapter wraps the stored identity with Android Keystore and excludes it from Android cloud
-backup and device transfer. The iOS adapter requests the unlocked, device-only Keychain class.
-The PWA uses a non-extractable browser key in IndexedDB and has no control over these native
-storage and backup settings. Android is the local unsigned build target on Windows.
+Phase 21 for work on 2026-12-05 and confirmed iPhone as the sole phone platform on 2026-12-19.
+Qualification covers the existing native enrollment credential storage. The iOS adapter requests
+the unlocked, device-only Keychain class. The PWA stores a non-extractable browser key in IndexedDB.
+The iOS build scope covers the native Keychain configuration and signed Core recovery.
 
 ## Baseline and preservation
 
@@ -27,8 +25,8 @@ storage and backup settings. Android is the local unsigned build target on Windo
 
 ## Acceptance checklist
 
-- [x] Define the OS-backed enrollment credential, the PWA storage boundary and the local Android
-  build acceptance cases.
+- [x] Define the iOS Keychain enrollment credential, the PWA storage boundary and the iOS build
+  acceptance cases.
 - [ ] Verify locked install, formatting, lint, TypeScript, Jest and coverage (80% branches,
   90% functions, lines and statements), Expo Doctor, licenses and zero high/critical production
   advisories. Export both Android and iOS bundles. The isolated SDK 58 candidate passed. The
@@ -59,22 +57,20 @@ storage and backup settings. Android is the local unsigned build target on Windo
 
 ## Decisions, authority and blockers
 
-- The local Windows path is a $0 unsigned Android release build under a disposable application ID.
-  The Android SDK license requires explicit acceptance before using the SDK. Signing, external
-  upload, enrollment and release remain separate decisions.
-- The target is to compile the reviewed source with the existing release settings and inspect
-  the unsigned artifact and merged release manifest. Acceptance requires SecureStore integration
-  and both backup exclusion resources, the application scheme and QR camera permission, and the
-  absence of microphone, shared-storage and overlay permissions. Synthetic tests cover credential
-  restore, signed status, rotation and erase failures. Packaging evidence leaves installed-device
-  SecureStore behavior unverified.
-  [Android SDK agreement](https://developer.android.com/studio#command-line-tools-only).
+- The owner confirmed iOS only on 2026-12-19. The previous Windows Android preflight remains
+  historical evidence. The Android SDK license request is withdrawn.
+- Qualification calls for the reviewed SDK 58 source on an approved macOS host with Xcode. A
+  generic iOS Simulator build can produce the app bundle without launching a device. Verify
+  SecureStore integration, the `jarvis-mobile` URL scheme, the QR enrollment camera usage
+  description, and omission of microphone and Face ID prompts. Synthetic tests cover credential
+  restore, signed status, rotation and erase failures. Physical iPhone behavior stays unverified.
+  [Expo CLI build-only workflow](https://docs.expo.dev/more/expo-cli/#build-only-workflow).
   [Expo SecureStore](https://docs.expo.dev/versions/v58.0.0/sdk/securestore/).
-- Local iOS compilation requires macOS with Xcode. A simulator build can use the build-only
-  destination. A cloud artifact adds an external transfer, and a physical-device distribution
-  path adds provisioning and signing. No iOS build host, artifact path, signing identity or
-  authorization has been selected. A local Android build requires a configured SDK and Java.
-  [Expo CLI build and export](https://docs.expo.dev/more/expo-cli/#building).
+- No approved iOS build host is available to the current Windows session. A standard GitHub-hosted
+  macOS runner is a potential $0 build host for the public repository. The candidate is held
+  locally, so a hosted build requires authority for its source transfer. Physical distribution
+  requires separate provisioning and signing authority.
+  [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
   [Expo iOS cloud device builds](https://docs.expo.dev/tutorial/eas/ios-development-build-for-devices/).
 
 ## Verification and measurements
@@ -134,8 +130,11 @@ storage and backup settings. Android is the local unsigned build target on Windo
 - A fresh lock install and Android prebuild at `runtime/p21/native-build/source/mobile` reproduced
   the project from the held patch without lock drift. The generated release uses the disposable
   `invalid.jarvis.phase21rehearsal` ID and an empty signing configuration. Google lists the
-  compile platform as `platforms;android-37.0`. SDK provisioning and Gradle compilation are pending
-  license acceptance. [Android SDK setup](https://developer.android.com/about/versions/17/setup-sdk).
+  compile platform as `platforms;android-37.0`. This was an Android-only rehearsal.
+  [Android SDK setup](https://developer.android.com/about/versions/17/setup-sdk).
+- Rechecked the held SDK 58 candidate's production audit on 2026-12-19. It passes with 21 moderate,
+  zero high and zero critical entries. Confirmed the reviewed patch digest and the iOS
+  `WHEN_UNLOCKED_THIS_DEVICE_ONLY` SecureStore setting.
 
 ## Known limits, recovery and deferred scope
 
@@ -154,6 +153,6 @@ has independent native target acceptance. Primary laptop/PWA delivery remains 19
   `b70a91b6b37360aff9bbd1ca3f1265dd602b3ccd`. A fresh archive reproduced all nine candidate files
   byte-for-byte with `git apply`. The patch SHA-256 is
   `b8f694a8cdd61aa1a35f4cf5dacdcf670c5e0b900417398019fdeed6b395c520`. The secret scan passed.
-- Resume the unsigned local Android build after acceptance of the Android SDK terms. Record the
-  exact artifact and observed permission, backup and packaging results. Phase 22 starts after
-  Phase 21 closes under the owner's current instruction.
+- Resume iOS compilation once an approved macOS and Xcode path is available. Record the
+  exact simulator artifact and observed permission and packaging results. Phase 22 starts
+  after Phase 21 closes under the owner's current instruction.
