@@ -8,10 +8,29 @@ can still use the installed local model and durable local state.
 
 ## Open JARVIS on iPhone
 
-Start JARVIS Core on Windows and use the approved private HTTPS route with the exact origin
-configured in Core. The phone's Tailscale identity needs HTTPS access to that host. JARVIS
-also requires its existing browser identity or a separately approved enrollment.
-[Private HTTPS setup](PHASE_8D_DEPLOYMENT.md).
+From the repository root on Windows, use the `mobile-web` profile for the integrated Home Screen
+app. Install the locked Core and Garmin dependencies as applicable, keep the installed
+`qwen3:1.7b` model available in Ollama, and stop any running Core normally. Keep the original state
+directory and exact approved HTTPS origin. The phone's Tailscale identity needs TCP 443 access
+to the Windows host, and JARVIS needs the enrolled browser key for that origin.
+[Windows setup](setup-windows.md) · [Private HTTPS setup](PHASE_8D_DEPLOYMENT.md).
+
+For a host whose private grant and Certificate Transparency disclosure have already been reviewed,
+start the private gateway and loopback Core in one foreground command. Run `Preflight` first
+to see the planned origin and route without changing them.
+
+```powershell
+./scripts/phase8d-private.ps1 -Action Preflight -MobileWeb
+./scripts/phase8d-private.ps1 -Action Run -MobileWeb `
+  -AcknowledgeCertificateTransparency -AcknowledgePrivateGrant
+```
+
+Add `-WithVoice` to `Run` after setting up the local speech model and enabling the existing host
+voice controls. The script installs the locked voice extra when selected. If an independently
+managed approved Serve route already exists, leave that route in place. Use the loopback module
+commands below with `JARVIS_RUNTIME_PROFILE=mobile-web` and the existing trusted origin in your
+configuration. Use `uv run --locked --extra voice` and set `JARVIS_PWA_VOICE_ENABLED=true` for
+an already enabled voice setup. [Voice controls](FOREGROUND_VOICE.md).
 
 On the iPhone, open the private `/app/` link in Safari. Use **Share → Add to Home Screen**,
 turn on **Open as Web App**, and tap **Add**. Open the JARVIS icon. The Windows host must
@@ -21,6 +40,18 @@ Enroll from **Settings** inside the Home Screen app when setting it up for the f
 It has separate storage for the JARVIS device key. Once enrolled, use
 **Settings → Connect existing device** to reconnect from the Home Screen app.
 [WebKit's Home Screen storage behavior](https://webkit.org/blog/14787/webkit-features-in-safari-17-2/#web-apps).
+
+| In the phone app | How it works |
+| --- | --- |
+| Chat and history | Local replies, saved conversations, search, cancel and retry. Connect the enrolled device and wait for live history. |
+| Files | Select a text file, PDF or supported image, review the preview and send explicitly. Image interpretation requires a configured local model. |
+| Dictation | With voice enabled, tap Record and Stop, then review or edit the local transcript before sending. Type when voice is unavailable. |
+| Garmin | Open Garmin and use **Refresh Garmin**. Core needs the protected saved session and the device's existing `client.health.read` scope. |
+| Public research | Start a fresh conversation with `Research` and include up to four public HTTPS source URLs. Core returns sourced excerpts or an unavailable response. |
+| Tasks | View status and progress. Use the trusted laptop for task controls. |
+
+Use the existing trusted-laptop tools for memory review, Windows effects, Gmail, Calendar,
+reminders, briefing and worker controls. Their configured providers and approvals still apply.
 
 ## Start and diagnose
 
@@ -48,6 +79,7 @@ uv run --locked python -m jarvis serve
 
 | Selection | Supported scope and availability |
 | --- | --- |
+| `mobile-web` | Integrated private iPhone web app described above. One loopback Core with local-only inference, scoped Garmin and tasks, owned files, and explicit public sources. |
 | `prototype-text`, `daily-text` | Explicit local-only text, clock and device-owned history. `prototype-text` remains the regression profile. [Prototype](PROTOTYPE_TEXT_RUNBOOK.md), [daily text](DAILY_TEXT.md). |
 | `private-garmin` | Explicit read-only refresh requires the protected saved session and existing health-scoped browser identity. Missing or denied sources remain unavailable. [Garmin](PRIVATE_GARMIN.md). |
 | `private-files`, `private-memory` | Deliberate owned attachments or trusted-laptop memory review, respectively. Image interpretation depends on a qualified local model. [Files](PRIVATE_FILES.md), [memory](PRIVATE_MEMORY.md). |

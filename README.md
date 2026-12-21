@@ -4,6 +4,10 @@ Windows laptop and PWA startup, diagnostics, recovery and maintenance are covere
 [operations guide](docs/LAPTOP_PWA_OPERATIONS.md). For the exact scope of approved Windows effects,
 see the [controlled Windows workflow](docs/CONTROLLED_WINDOWS.md).
 
+The [iPhone Home Screen app](docs/LAPTOP_PWA_OPERATIONS.md#open-jarvis-on-iphone) uses the
+`mobile-web` profile for local chat, files, optional dictation, scoped Garmin and task status,
+and explicit public-source research.
+
 Explicit Phase 12 foreground voice: `rtk proxy .\scripts\open-voice.cmd`.
 Local speech, review/edit draft, explicit Send, text replies. Independent host voice controls
 remain default off. [Capability and recovery](docs/FOREGROUND_VOICE.md).

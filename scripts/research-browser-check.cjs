@@ -6,13 +6,14 @@ const {spawn,spawnSync}=require("node:child_process");
 const config=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));
 const dir=config.directory,origin=`https://127.0.0.1:${config.port}`;
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-const report={profile:"public-research",checks:[],samples:[]};
+const runtimeProfile=config.profile||"public-research";
+const report={profile:runtimeProfile,checks:[],samples:[]};
 const save=()=>fs.writeFileSync(path.join(dir,"browser-results.json"),JSON.stringify(report,null,2));
 const calls=()=>{try{return fs.readFileSync(path.join(dir,"provider-calls.jsonl"),"utf8").trim().split("\n").filter(Boolean).length;}catch{return 0;}};
 let core,browser,ws,call,evaluate;
 const log=fs.openSync(path.join(dir,"core.log"),"a");
 async function startCore(){
-  core=spawn(config.python,["scripts/research-acceptance.py","--serve",dir,"--port",String(config.port)],{windowsHide:true,stdio:["ignore",log,log]});
+  core=spawn(config.python,["scripts/research-acceptance.py","--serve",dir,"--port",String(config.port),"--profile",runtimeProfile],{windowsHide:true,stdio:["ignore",log,log]});
   for(let i=0;i<200;i++){
     if(core.exitCode!==null)throw Error("Synthetic Core exited; inspect ignored core.log");
     const probe=spawnSync(config.python,["-c",`import socket;s=socket.create_connection(('127.0.0.1',${config.port}),.1);s.close()`],{windowsHide:true,stdio:"ignore"});
@@ -67,8 +68,8 @@ async function main(){
   await call("Page.navigate",{url:origin+"/app/"});await wait("typeof state!=='undefined'&&document.readyState==='complete'");
   const tickets=JSON.parse(fs.readFileSync(path.join(dir,"tickets.json"),"utf8"));
   await click("#nav-settings");await input("#ticket",JSON.stringify(tickets[0]));await click("#enroll");await ready();await click("#nav-chat");
-  assert.equal(await evaluate("state.attachmentsAllowed"),false);
-  assert.equal(await evaluate("document.body.dataset.profile"),"public-research");
+  assert.equal(await evaluate("state.attachmentsAllowed"),runtimeProfile==="mobile-web");
+  assert.equal(await evaluate("document.body.dataset.profile"),runtimeProfile);
   const prompt="Research current Python macOS installer certificates and SQLite Windows support at https://www.python.org/downloads/ and https://www.sqlite.org/changes.html";
   const first=await send(prompt,"live-public-sources");
   assert.match(first.reply,/Source states:/);assert.match(first.reply,/published (unknown|[0-9]{4})/);
@@ -81,9 +82,9 @@ async function main(){
   const before=fs.readFileSync(path.join(dir,"evidence.jsonl"),"utf8").trim().split("\n").length;
   const replay=await evaluate(`(async()=>{const r=await api('/client/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request_id:${JSON.stringify(first.request_id)},subscription_id:state.subscription,conversation_id:null,message:${JSON.stringify(prompt)}})});return r.json();})()`);
   assert.equal(replay.status,"completed");assert.equal(fs.readFileSync(path.join(dir,"evidence.jsonl"),"utf8").trim().split("\n").length,before);
-  const unavailable=await send("What is the latest Python version?","wikimedia-discovery");
+  const unavailable=await send("What is the latest Python version?","no-explicit-sources");
   assert.match(unavailable.reply,/Current evidence is unavailable/);assert.doesNotMatch(unavailable.reply,/\[Source \d/);
-  report.checks.push("immutable request replay performs no acquisition; actual blocked discovery gives deterministic unavailable");
+  report.checks.push("immutable request replay performs no acquisition; unavailable discovery gives deterministic unavailable");
   await stopCore();await startCore();await click("#nav-settings");await click("#connect");await ready();await click("#nav-chat");
   const second=await send(prompt,"fresh-after-restart");assert.match(second.reply,/Source states:/);
   const records=fs.readFileSync(path.join(dir,"evidence.jsonl"),"utf8").trim().split("\n").map(JSON.parse);

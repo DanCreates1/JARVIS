@@ -270,6 +270,7 @@ def test_pwa_proactivity_routes_use_scoped_adapter_and_generic_errors(tmp_path: 
         "private-files",
         "private-memory",
         "private-email",
+        "mobile-web",
     ],
 )
 def test_pwa_garmin_requires_dedicated_scope_and_returns_only_summary(
@@ -292,6 +293,10 @@ def test_pwa_garmin_requires_dedicated_scope_and_returns_only_summary(
     )
     with TestClient(app, base_url="https://testserver") as client:
         _bootstrap(client, key, str(created["device_id"]), [scope.value for scope in ALL_SCOPES])
+        read_headers = {"X-Jarvis-Browser-Origin": ORIGIN}
+        assert client.get("/api/v1/client/status", headers=read_headers).json()["garmin"] == {
+            "available": False
+        }
         denied = client.get("/api/v1/client/garmin", headers={"X-Jarvis-Browser-Origin": ORIGIN})
         assert denied.status_code == 403
         assert reader.calls == []
@@ -302,6 +307,9 @@ def test_pwa_garmin_requires_dedicated_scope_and_returns_only_summary(
             [scope.value for scope in scopes],
             nonce="Q" * 22,
         )
+        assert client.get("/api/v1/client/status", headers=read_headers).json()["garmin"] == {
+            "available": settings.garmin_available
+        }
         allowed = client.get(
             "/api/v1/client/garmin?refresh=true",
             headers={"X-Jarvis-Browser-Origin": ORIGIN},
@@ -407,6 +415,7 @@ def _bootstrap(
         "private-files",
         "private-memory",
         "private-email",
+        "mobile-web",
     ],
 )
 def test_pwa_shell_transport_resume_idempotency_and_logout_cleanup(
@@ -442,9 +451,10 @@ def test_pwa_shell_transport_resume_idempotency_and_logout_cleanup(
         assert "indexedDB" in script.text and '"JARVIS_LOGOUT"' in script.text
         assert 'headers["X-Jarvis-Browser-Origin"]=window.location.origin' in script.text
         assert "SHELL.includes(shellKey)" in worker.text and "cache.put" in worker.text
-        assert 'const CACHE="jarvis-shell-v22"' in worker.text
+        assert 'const CACHE="jarvis-shell-v23"' in worker.text
         assert "self.skipWaiting()" in worker.text
-        assert "/app/app.js?v=22" in shell.text and "/app/sw.js?v=22" in script.text
+        assert "/app/app.js?v=23" in shell.text and "/app/sw.js?v=23" in script.text
+        assert "/app/app.css?v=23" in shell.text and "/app/app.css?v=23" in worker.text
         icon_url = "/app/apple-touch-icon.png"
         assert f'rel="apple-touch-icon" href="{icon_url}"' in shell.text
         assert f'"{icon_url}"' in worker.text

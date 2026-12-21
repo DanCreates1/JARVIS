@@ -16,6 +16,7 @@ import sys
 import tempfile
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Literal, cast
 
 import uvicorn
 from cryptography import x509
@@ -32,11 +33,13 @@ from jarvis.web import create_app
 ROOT = Path(__file__).resolve().parents[1]
 
 
-async def serve(directory: Path, port: int) -> None:
+async def serve(
+    directory: Path, port: int, profile: Literal["public-research", "mobile-web"]
+) -> None:
     settings = Settings(
         _env_file=None,
         data_dir=directory / "core",
-        runtime_profile="public-research",
+        runtime_profile=profile,
         trusted_browser_origins=(f"https://127.0.0.1:{port}",),
         ollama_model="qwen3:1.7b",
     )
@@ -44,7 +47,8 @@ async def serve(directory: Path, port: int) -> None:
     async def factory(config: Settings):
         runtime = await build_runtime(config)
         assert set(runtime.provider.providers) == {ModelRole.LOCAL}
-        assert runtime.research is not None and runtime.attachments is None
+        assert runtime.research is not None
+        assert (runtime.attachments is not None) == (profile == "mobile-web")
         assert set(runtime.service.tools) == {"get_current_time"}
         assert runtime.remote_identity is not None
 
@@ -104,6 +108,9 @@ def main() -> None:
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--serve", type=Path)
     parser.add_argument("--port", type=int)
+    parser.add_argument(
+        "--profile", choices=("public-research", "mobile-web"), default="public-research"
+    )
     args = parser.parse_args()
     # Never inherit a real store, credential, model endpoint or production integration flag.
     for key in list(os.environ):
@@ -115,7 +122,11 @@ def main() -> None:
         }:
             del os.environ[key]
     if args.serve:
-        asyncio.run(serve(args.serve, args.port))
+        asyncio.run(
+            serve(
+                args.serve, args.port, cast(Literal["public-research", "mobile-web"], args.profile)
+            )
+        )
         return
     if not args.live:
         parser.error("public network acceptance requires --live; no credentials or cloud model")
@@ -157,7 +168,13 @@ def main() -> None:
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
-    config = {"directory": str(directory), "python": sys.executable, "port": port, "spki": spki}
+    config = {
+        "directory": str(directory),
+        "python": sys.executable,
+        "port": port,
+        "spki": spki,
+        "profile": args.profile,
+    }
     (directory / "config.json").write_text(json.dumps(config), encoding="utf-8")
     print(f"Synthetic evidence: {directory}", flush=True)
     result = subprocess.run(

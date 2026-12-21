@@ -9,8 +9,8 @@
   <link rel="manifest" href="/app/manifest.webmanifest">
   <link rel="icon" href="/app/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/app/apple-touch-icon.png" sizes="180x180">
-  <link rel="stylesheet" href="/app/app.css">
-  <script src="/app/app.js?v=22" type="module"></script>
+  <link rel="stylesheet" href="/app/app.css?v=23">
+  <script src="/app/app.js?v=23" type="module"></script>
 </head>
 <body data-profile="standard">
   <header>
@@ -35,6 +35,8 @@
         <button id="notify" type="button" class="quiet" data-optional disabled>Enable notifications</button>
       </div>
       <select id="conversation-list" hidden aria-label="Current conversation" disabled><option value="">New conversation</option></select>
+      <details id="history-tools" open>
+      <summary>Saved conversations and search</summary>
       <section aria-labelledby="library-title">
         <h3 id="library-title" tabindex="-1">Conversation library</h3>
         <label for="library-archived"><input id="library-archived" type="checkbox"> Browse archived history</label>
@@ -46,7 +48,7 @@
           <button id="library-next" type="button" class="secondary" hidden>Next conversations</button>
         </div>
       </section>
-      <div class="actions">
+      <div id="conversation-actions" class="actions">
         <button id="new-conversation" type="button" class="secondary" disabled>New conversation</button>
         <button id="refresh-history" type="button" class="secondary" disabled>Refresh history</button>
         <button id="older-history" type="button" class="secondary" hidden disabled>Load earlier messages</button>
@@ -60,6 +62,7 @@
       <p id="search-state" class="hint" role="status" aria-live="polite"></p>
       <ul id="search-results" aria-label="Matching messages"></ul>
       <button id="search-more" type="button" class="secondary" hidden disabled>More matches</button>
+      </details>
       <div id="log" class="log" role="log" aria-live="off" aria-labelledby="chat-title" tabindex="0"></div>
       <button id="jump-latest" type="button" class="secondary" aria-controls="log" hidden>Jump to latest</button>
       <p id="chat-status" class="hint" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -102,6 +105,7 @@
       <p class="hint voice-only">Foreground voice: Record, Stop, review or edit transcript, then Send. Discard or Escape cancels recording; Cancel reply stops generation. Speech stays local. Replies appear as text. Voice unavailable? Type and Send. Files, health, live web research, email, calendar and computer actions are unavailable.</p>
       <p class="hint garmin-only">Private workspace: daily local text and read-only Garmin with existing approved health access. Garmin data stays outside chat and model context. Files, web research, email, calendar, capture and computer actions are unavailable.</p>
       <p class="hint files-only">Private files: daily local text and deliberately selected text, PDF or PNG/JPEG files. Select files, review previews, then Send to process on Core. Select ready files again to reuse in this conversation. Image understanding needs a configured installed local vision model. Files grant no actions or automatic memory. Health, live web research, email, calendar, capture and computer actions are unavailable.</p>
+      <p class="hint mobile-only">For public research, start a new conversation and begin your message with Research. Include the public HTTPS sources you want to cite. To dictate, record and stop, then review the draft before sending.</p>
     </section>
 
     <section id="task-panel" class="panel" aria-labelledby="tasks-title">

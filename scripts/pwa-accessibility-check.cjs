@@ -18,10 +18,11 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 const allowed = new Set(["index.html", "app.js", "app.css", "sw.js", "pcm-worklet.js", "manifest.webmanifest", "icon.svg", "apple-touch-icon.png"]);
 const apiRequests = [];
 const textProfile = process.env.PWA_TEST_PROFILE;
-const privateGarmin = textProfile === "private-garmin";
-const privateFiles = textProfile === "private-files";
-const foregroundVoice = textProfile === "foreground-voice";
-const textPrototype = ["prototype-text", "daily-text", "private-garmin", "private-files", "private-memory", "public-research","foreground-voice","private-email"].includes(textProfile);
+const mobileWeb = textProfile === "mobile-web";
+const privateGarmin = mobileWeb || textProfile === "private-garmin";
+const privateFiles = mobileWeb || textProfile === "private-files";
+const foregroundVoice = mobileWeb || textProfile === "foreground-voice";
+const textPrototype = mobileWeb || ["prototype-text", "daily-text", "private-garmin", "private-files", "private-memory", "public-research","foreground-voice","private-email"].includes(textProfile);
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, "http://127.0.0.1");
   if (url.pathname.startsWith("/api/")) apiRequests.push({ method: request.method, path: url.pathname });
@@ -30,6 +31,11 @@ const server = http.createServer((request, response) => {
     const now=new Date(),day=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
     response.writeHead(200,{"Content-Type":"application/json","Cache-Control":"no-store"});
     response.end(JSON.stringify({date:day,refreshed_at:now.toISOString(),steps:123456,resting_heart_rate:57,sleep_minutes:null,stress:24,body_battery:null,activities_available:false,activities:[]}));return;
+  }
+  if (mobileWeb && url.pathname === "/api/v1/client/tasks" && request.method === "GET") {
+    response.writeHead(200, {"Content-Type": "application/json", "Cache-Control": "no-store"});
+    response.end(JSON.stringify([{id: "task:fixture", status: "completed"}]));
+    return;
   }
   const uploadId=url.pathname.match(/^\/api\/v1\/client\/attachments\/([0-9a-f]{32})$/)?.[1];
   if(uploadId&&request.headers['x-jarvis-csrf']==='synthetic'){
@@ -126,7 +132,8 @@ async function main() {
     const visible = selector => evaluate(`Boolean(document.querySelector(${JSON.stringify(selector)}).getClientRects().length)`);
     assert.equal(await evaluate("pwaTest.navigation.view"), "chat");
     for (const selector of ["#nav-chat", "#nav-settings", "#log"]) assert.ok(await visible(selector));
-    for (const selector of ["#task-panel", "#notify"]) assert.equal(await visible(selector), false);
+    assert.equal(await visible("#task-panel"), mobileWeb);
+    assert.equal(await visible("#notify"), false);
     assert.equal(await visible("#record-message"),foregroundVoice);
     assert.equal(await visible("#attachment-file"),privateFiles);
     assert.equal(await visible("#nav-garmin"),privateGarmin);
@@ -138,7 +145,7 @@ async function main() {
     await key("Tab", 9);
     assert.equal(await evaluate("document.activeElement.id"), textProfile==="private-memory"?"memory-link":"ticket");
     assert.ok((await evaluate("document.querySelector('#view-settings').textContent")).includes("Core unreachable"));
-    await evaluate("(async()=>{pwaTest.selectView('chat'); pwaTest.state.csrf='synthetic'; pwaTest.setConnected(true); await pwaTest.refreshTasks(); await pwaTest.loadAttachmentMetadata();})()");
+    await evaluate("(async()=>{pwaTest.selectView('chat'); pwaTest.setConnected(true); await pwaTest.refreshTasks(); await pwaTest.loadAttachmentMetadata();})()");
     assert.equal(await evaluate("document.querySelector('#send').disabled"), true, "profile never bypasses authenticated history readiness");
     for (const width of [320, 1280]) {
       await call("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
@@ -147,6 +154,7 @@ async function main() {
     const ax = await call("Accessibility.getFullAXTree");
     assert.ok(ax.nodes.some(node => node.role?.value === "log" && node.name?.value === "Conversation"));
     assert.equal(apiRequests.length, 0, "navigation makes no health, task, capture, cloud or research request");
+    await evaluate("pwaTest.state.csrf='synthetic'");
     output.cases = ["Chat/Settings only", "dormant controls hidden", "Garmin deep link normalized", "Settings focus and keyboard", "specific recovery", "Send retains readiness gate", "320/1280 reflow", "named conversation log", "zero optional navigation requests"];
     if(privateFiles){
       await evaluate(`(async()=>{pwaTest.state.historyReady=true;pwaTest.state.attachmentsAllowed=true;
@@ -172,8 +180,9 @@ async function main() {
     }
     if(privateGarmin){
       output.cases[0]="Chat/Garmin/Settings only";output.cases[2]="Garmin navigation makes no read";
+      const countBeforeRefresh = apiRequests.length;
       await evaluate("(async()=>{pwaTest.state.healthAllowed=true;pwaTest.selectView('garmin');await pwaTest.refreshGarmin(true);})()");
-      assert.equal(apiRequests.length,1);assert.equal(apiRequests[0].path,"/api/v1/client/garmin");
+      assert.equal(apiRequests.length,countBeforeRefresh+1);assert.equal(apiRequests.at(-1).path,"/api/v1/client/garmin");
       assert.equal(await evaluate("document.querySelectorAll('#garmin-metrics > div').length"),5);
       assert.ok((await evaluate("document.querySelector('#garmin-metrics').textContent")).includes("Unavailable"));
       assert.ok((await evaluate("document.querySelector('#garmin-activities').textContent")).includes("unavailable"));
@@ -188,7 +197,25 @@ async function main() {
       assert.equal(await evaluate("document.querySelector('#garmin-metrics').children.length"),0);
       output.cases.push("explicit bounded refresh","partial unavailable fields","health reflow and named AX heading","logout clears health");
     }
-    if(foregroundVoice){await verifyVoice();output.cases.push("actual worklet and synthetic capture", "keyboard Record/Stop/Discard", "editable draft without Send", "44px controls and reflow");}
+    if(foregroundVoice){await evaluate("pwaTest.selectView('chat')");await verifyVoice();output.cases.push("actual worklet and synthetic capture", "keyboard Record/Stop/Discard", "editable draft without Send", "44px controls and reflow");}
+    if (mobileWeb) {
+      await evaluate("(async()=>{pwaTest.selectView('chat');await pwaTest.refreshTasks();})()");
+      assert.match(await evaluate("document.querySelector('#tasks').textContent"), /task:fixture · completed/);
+      assert.equal(await evaluate("document.querySelector('#cancel-task').disabled"), true);
+      assert.ok(await visible(".mobile-only"));
+      assert.equal(await evaluate("document.title"), "Chat · JARVIS");
+      await call("Emulation.setDeviceMetricsOverride", {width:390,height:844,deviceScaleFactor:1,mobile:false});
+      await call("Page.setFontSizes", {fontSizes:{standard:16,fixed:16}});
+      await evaluate("window.scrollTo(0, 0)");
+      assert.equal(await evaluate("document.querySelector('#history-tools').open"), false);
+      assert.ok(await evaluate("document.querySelector('#send').getBoundingClientRect().bottom < innerHeight"));
+      await evaluate("document.querySelector('#history-tools>summary').focus()");
+      await key("Enter",13);
+      assert.equal(await evaluate("document.querySelector('#history-tools').open"), true);
+      await key("Enter",13);
+      assert.equal(await evaluate("document.querySelector('#history-tools').open"), false);
+      output.cases.push("read-only task list", "explicit public-source guidance", "phone-width composer and keyboard history disclosure");
+    }
     fs.writeFileSync(path.join(outputDir, `${textProfile}-desktop.json`), JSON.stringify(output, null, 2));
     console.log(JSON.stringify({ profile: textProfile, cases: output.cases.length, passed: true }));
     return;

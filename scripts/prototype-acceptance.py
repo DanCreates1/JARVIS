@@ -46,7 +46,8 @@ async def serve(directory: Path, port: int, model: str, profile: str = "prototyp
     async def factory(config: Settings):
         runtime = await build_runtime(config)
         assert set(runtime.provider.providers) == {ModelRole.LOCAL}
-        assert runtime.research is None and runtime.attachments is None
+        assert (runtime.research is not None) == (profile == "mobile-web")
+        assert (runtime.attachments is not None) == (profile == "mobile-web")
         assert runtime.remote_identity is not None
         local = runtime.provider.providers[ModelRole.LOCAL]
         original_stream = local.stream_chat
@@ -116,7 +117,9 @@ def main() -> None:
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--model", default="qwen3:1.7b")
     parser.add_argument(
-        "--profile", choices=("prototype-text", "daily-text"), default="prototype-text"
+        "--profile",
+        choices=("prototype-text", "daily-text", "mobile-web"),
+        default="prototype-text",
     )
     parser.add_argument("--serve", type=Path)
     parser.add_argument("--port", type=int)

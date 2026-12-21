@@ -360,21 +360,14 @@ async def build_runtime(settings: Settings) -> RuntimeComponents:
             created_providers.append(nvidia_reasoning_provider)
             providers[ModelRole.REASONING] = nvidia_reasoning_provider
         privacy_gate = PrivacyGate()
+        daily_text = settings.runtime_profile not in {"standard", "prototype-text"}
+        grounded_research = settings.runtime_profile in {"public-research", "mobile-web"}
         provider = ModelRouter(
             providers,
             advertise_tools=settings.runtime_profile == "standard",
             policy=RoutingPolicy(
                 privacy_gate,
-                local_text_only=settings.runtime_profile
-                in {
-                    "daily-text",
-                    "private-garmin",
-                    "private-files",
-                    "private-memory",
-                    "public-research",
-                    "foreground-voice",
-                    "private-email",
-                },
+                local_text_only=daily_text,
             ),
             max_cloud_cost_usd=settings.max_cloud_cost_usd,
             health=ProviderHealthTracker(
@@ -390,8 +383,10 @@ async def build_runtime(settings: Settings) -> RuntimeComponents:
         )
         if settings.research_enabled:
             research_fetcher = HttpDocumentFetcher()
-            search_delegate: SearchProvider
-            if settings.research_search_provider == "searxng":
+            search_delegate: SearchProvider | None
+            if settings.runtime_profile == "mobile-web":
+                search_delegate = None
+            elif settings.research_search_provider == "searxng":
                 search_delegate = SearxngSearchProvider(
                     fetcher=research_fetcher,
                     endpoint=str(settings.research_search_endpoint),
@@ -413,7 +408,7 @@ async def build_runtime(settings: Settings) -> RuntimeComponents:
             routed_synthesizer = RoutedResearchSynthesizer(provider, gate=privacy_gate)
             synthesizer = (
                 ExtractiveResearchSynthesizer()
-                if settings.runtime_profile == "public-research"
+                if grounded_research
                 else FallbackResearchSynthesizer(
                     routed_synthesizer, ExtractiveResearchSynthesizer()
                 )
@@ -435,16 +430,7 @@ async def build_runtime(settings: Settings) -> RuntimeComponents:
         registered_tools: tuple[Tool, ...] = phase_one_tools(
             allowed_file_roots=(settings.data_dir,)
         )
-        if settings.runtime_profile in {
-            "prototype-text",
-            "daily-text",
-            "private-garmin",
-            "private-files",
-            "private-memory",
-            "public-research",
-            "foreground-voice",
-            "private-email",
-        }:
+        if settings.runtime_profile != "standard":
             # Keep the deterministic clock path; text generation needs no tool schemas.
             registered_tools = (CurrentTimeTool(),)
         tool_policy: ToolPolicy = phase_one_policy()
@@ -471,48 +457,16 @@ async def build_runtime(settings: Settings) -> RuntimeComponents:
                 + "\n"
                 + (
                     PUBLIC_RESEARCH_PROMPT
-                    if settings.runtime_profile == "public-research"
+                    if grounded_research
                     else DAILY_TEXT_PROMPT
-                    if settings.runtime_profile
-                    in {
-                        "daily-text",
-                        "private-garmin",
-                        "private-files",
-                        "private-memory",
-                        "public-research",
-                        "foreground-voice",
-                        "private-email",
-                    }
+                    if daily_text
                     else TEXT_PROFILE_PROMPT
                 )
-                if settings.runtime_profile
-                in {
-                    "prototype-text",
-                    "daily-text",
-                    "private-garmin",
-                    "private-files",
-                    "private-memory",
-                    "public-research",
-                    "foreground-voice",
-                    "private-email",
-                }
+                if settings.runtime_profile != "standard"
                 else SYSTEM_PROMPT
             ),
             context_message_limit=settings.context_message_limit,
-            response_guidance=(
-                text_response_guidance
-                if settings.runtime_profile
-                in {
-                    "daily-text",
-                    "private-garmin",
-                    "private-files",
-                    "private-memory",
-                    "public-research",
-                    "foreground-voice",
-                    "private-email",
-                }
-                else None
-            ),
+            response_guidance=text_response_guidance if daily_text else None,
             context_recent_message_limit=settings.context_recent_message_limit,
             context_summary_max_chars=settings.context_summary_max_chars,
             max_tool_iterations=settings.max_tool_iterations,
@@ -543,7 +497,7 @@ async def build_runtime(settings: Settings) -> RuntimeComponents:
                     max_projection_chars=settings.automatic_research_max_projection_chars,
                     max_age_seconds=settings.automatic_research_max_age_seconds,
                     privacy_gate=privacy_gate,
-                    grounded_answers=settings.runtime_profile == "public-research",
+                    grounded_answers=grounded_research,
                 )
                 if research is not None and settings.automatic_research_enabled
                 else None

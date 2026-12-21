@@ -1,6 +1,6 @@
 # JARVIS Phase Overview
 
-Navigation view, **2026-12-19**. [Master Roadmap](JARVIS_MASTER_ROADMAP.md) is the **single status
+Navigation view, **2026-12-21**. [Master Roadmap](JARVIS_MASTER_ROADMAP.md) is the **single status
 ledger** and owns scope/dependencies. [Phase Execution](PHASE_EXECUTION.md) owns commands;
 [current reports](phase-reports/current/) hold acceptance evidence. Old phase numbers are legacy
 aliases; the [crosswalk](JARVIS_MASTER_ROADMAP.md#historical-alias-map) resolves collisions.
@@ -77,9 +77,10 @@ and application identity stay intact. [Architecture decision](JARVIS_ARCHITECTUR
 - **Phase 20 complete for the camera-free scope — Vision and gestures.** The foreground closed-fist
   stop passed automated and public-image verification. Live webcam acceptance is deferred and
   unverified. [Completion evidence](phase-reports/current/PHASE_20_COMPLETION.md).
-- **Phase 21 deferred — Native mobile qualification.** The owner chose the iPhone Home Screen
-  web app. [Phone setup](LAPTOP_PWA_OPERATIONS.md#open-jarvis-on-iphone).
-  [Prior native qualification](phase-reports/current/PHASE_21_PROGRESS.md).
+- **Phase 21 — iPhone web app.** The integrated profile passed the local release checks.
+  Live access needs the current node's approved private route. Live Garmin needs a protected session.
+  [Phone setup](LAPTOP_PWA_OPERATIONS.md#open-jarvis-on-iphone).
+  [Progress and prior native qualification](phase-reports/current/PHASE_21_PROGRESS.md).
 - Progress basis: **19/19 primary phase receipts closed (100%)**. This unweighted count tracks
   phase receipts. Physical acceptance remains unverified.
 
@@ -104,7 +105,7 @@ The master records definitions, exact prerequisites, current status, gates and t
 | 18 | Daily briefing from approved sources |
 | 19 | Laptop/PWA integrated release and operations |
 | 20 | Opt-in foreground gesture stop |
-| 21 | Deferred native mobile qualification |
+| 21 | Integrated iPhone Home Screen web app |
 | 22–24 | Deferred dedicated server, wearables/devices and narrow maintenance assistance |
 
 ## Preserved boundaries

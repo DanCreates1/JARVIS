@@ -22,6 +22,7 @@ from jarvis.web import create_app
         "public-research",
         "foreground-voice",
         "private-email",
+        "mobile-web",
     ],
 )
 def test_text_profile_overrides_existing_feature_flags(
@@ -61,12 +62,12 @@ def test_text_profile_overrides_existing_feature_flags(
         getattr(settings, flag)
         is (
             (
-                profile == "public-research"
+                profile in {"public-research", "mobile-web"}
                 and flag in {"research_enabled", "automatic_research_enabled"}
             )
-            or (profile == "private-files" and flag == "attachments_enabled")
+            or (profile in {"private-files", "mobile-web"} and flag == "attachments_enabled")
             or (profile == "private-memory" and flag == "coding_context_enabled")
-            or (profile == "foreground-voice" and flag == "pwa_voice_enabled")
+            or (profile in {"foreground-voice", "mobile-web"} and flag == "pwa_voice_enabled")
             or (profile == "private-email" and flag == "email_enabled")
         )
         for flag in flags
@@ -85,6 +86,7 @@ def test_text_profile_overrides_existing_feature_flags(
         "public-research",
         "foreground-voice",
         "private-email",
+        "mobile-web",
     ],
 )
 def test_text_profile_rejects_remote_model_even_with_old_opt_in(profile: str) -> None:
@@ -109,6 +111,7 @@ def test_text_profile_rejects_remote_model_even_with_old_opt_in(profile: str) ->
         "public-research",
         "foreground-voice",
         "private-email",
+        "mobile-web",
     ],
 )
 def test_shell_profile_keeps_security_headers(profile: str) -> None:
@@ -129,9 +132,12 @@ def test_standard_profile_retains_historical_research() -> None:
 
 
 @pytest.mark.parametrize("requested", [False, True])
-def test_foreground_profile_preserves_independent_host_gate(requested: bool) -> None:
+@pytest.mark.parametrize("profile", ["foreground-voice", "mobile-web"])
+def test_foreground_profile_preserves_independent_host_gate(requested: bool, profile: str) -> None:
     settings = Settings(
-        _env_file=None, runtime_profile="foreground-voice", pwa_voice_enabled=requested
+        _env_file=None,
+        runtime_profile=profile,  # type: ignore[arg-type]
+        pwa_voice_enabled=requested,
     )
     assert settings.pwa_voice_enabled is requested
 
@@ -148,6 +154,7 @@ def test_foreground_profile_preserves_independent_host_gate(requested: bool) -> 
         "public-research",
         "foreground-voice",
         "private-email",
+        "mobile-web",
     ],
 )
 async def test_text_runtime_exposes_only_clock_and_never_model_file_tools(
@@ -158,7 +165,7 @@ async def test_text_runtime_exposes_only_clock_and_never_model_file_tools(
     ) as runtime:
         assert set(runtime.service.tools) == {"get_current_time"}
         assert not runtime.provider.advertise_tools
-        assert (runtime.research is not None) == (profile == "public-research")
+        assert (runtime.research is not None) == (profile in {"public-research", "mobile-web"})
         assert runtime.provider.policy.local_text_only == (
             profile
             in {
@@ -169,6 +176,7 @@ async def test_text_runtime_exposes_only_clock_and_never_model_file_tools(
                 "public-research",
                 "foreground-voice",
                 "private-email",
+                "mobile-web",
             }
         )
         assert (runtime.service.response_guidance is not None) == (
@@ -181,6 +189,7 @@ async def test_text_runtime_exposes_only_clock_and_never_model_file_tools(
                 "public-research",
                 "foreground-voice",
                 "private-email",
+                "mobile-web",
             }
         )
-        assert (runtime.attachments is not None) == (profile == "private-files")
+        assert (runtime.attachments is not None) == (profile in {"private-files", "mobile-web"})

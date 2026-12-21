@@ -19,7 +19,7 @@ from tests.integration.test_phase8_remote_web import _headers as signed_headers
 from tests.unit.test_pwa_voice import PCM, service
 
 
-@pytest.fixture(params=["standard", "foreground-voice"])
+@pytest.fixture(params=["standard", "foreground-voice", "mobile-web"])
 def voice_web(tmp_path: Path, request):
     svc, stt = service(tmp_path, runtime_profile=request.param)
     settings = Settings(

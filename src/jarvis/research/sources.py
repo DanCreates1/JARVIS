@@ -22,7 +22,7 @@ class ExplicitSourceSearchProvider:
     Place PrivacyRoutedSearchProvider outside this adapter.
     """
 
-    def __init__(self, delegate: SearchProvider) -> None:
+    def __init__(self, delegate: SearchProvider | None = None) -> None:
         self._delegate = delegate
         self._policy = PublicResearchUrlPolicy()
 
@@ -32,6 +32,10 @@ class ExplicitSourceSearchProvider:
             if re.search(r"https?://", request.query, re.IGNORECASE):
                 raise ResearchSearchError(
                     ResearchErrorCode.INVALID_URL, "explicit source URL empty"
+                )
+            if self._delegate is None:
+                raise ResearchSearchError(
+                    ResearchErrorCode.INVALID_URL, "explicit public HTTPS sources required"
                 )
             return await self._delegate.search(request)
         results: dict[str, SearchResult] = {}
@@ -61,4 +65,5 @@ class ExplicitSourceSearchProvider:
         return tuple(results.values())[: request.limit]
 
     async def close(self) -> None:
-        await self._delegate.close()
+        if self._delegate is not None:
+            await self._delegate.close()

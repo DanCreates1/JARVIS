@@ -1,4 +1,77 @@
-# Phase 21 — Native mobile
+# Phase 21 — iPhone web app
+
+- Current status: `blocked-external` for live phone access and Garmin data
+- Updated: 2026-12-21
+- Namespace: current numbered roadmap
+- Last verified milestone: integrated `mobile-web` sources pass the Windows release suite
+
+## Objective and scope
+
+On 2026-12-21 the owner requested the integrated iPhone Home Screen web app. Treat this as
+Phase 21's current delivery scope. The native qualification record below remains historical
+evidence with Xcode compilation pending and its publication hold intact.
+
+- [x] One opt-in Core profile serves local chat, owned files, foreground voice, read-only Garmin,
+  read-only task status and explicitly selected public sources together. Retain each existing
+  scope, host control and private-data boundary. Email, calendar, briefing and state-changing
+  Windows actions retain the trusted-laptop workflows documented in Phase 19.
+- [x] Authenticate synthetic browser sessions, cover independent feature availability and denial,
+  and verify narrow and wide shell reflow, cache versioning and legacy profile behavior.
+- [x] Run Phase Execution's locked checks with base, voice/vision and Garmin audits. Review the
+  exact source proposed for publication. Record phone checks as **skipped by owner; unverified**.
+- [x] Document normal startup and unavailable states. Verify existing private-route status without
+  changing access policy or device enrollment.
+
+## Verification
+
+Baseline `1e48af5`. The focused suite passed 209 tests. Edge passed 25 combined profile checks,
+72 standard checks and nine prototype checks. The collapsed history controls keep the composer
+in the first 390×844 viewport and are reachable from the keyboard. In the mobile profile, two real public
+acquisitions through authenticated local HTTPS passed citation, unavailable discovery, immutable replay, restart and erase checks
+with zero model calls and zero persisted research rows. Transport delivered 10,000 events across
+100 reconnects with zero gaps, duplicates or cross-session delivery (0.1402 ms p95, 0.715 MiB RSS
+growth, 144,099 shell bytes). Disposable `doctor` found the installed local chat model. The
+real `mobile-web` chat harness passed seven groups including enrollment, streaming, history,
+one immutable replay receipt with two durable messages, cancel, restart, offline and erase.
+The ten frozen text prompts ran as functional samples. No new manual usefulness rating was assigned.
+
+The foreground voice reference passed using the existing isolated `base.en` model and synthetic
+SAPI audio, with 875 ms transcription and one local chat model call. The default speech cache
+was empty. It now contains a byte-verified copy of that model. The runtime's voice controls
+remain independently configured. The locked wheel contained all eight expected shell assets.
+The isolated files reference passed six real browser/Core groups, including three grounded
+answers, same-conversation reuse, restart and cleanup. No memory candidate was promoted.
+
+The full Windows suite passed 2,398 tests with three existing skips, one existing Starlette
+test-client warning, and 87.12% branch-aware coverage against the 85% floor. Locked Core/Garmin
+sync, Ruff format/lint, mypy, Node lifecycle/worklet (175), strict base/voice/vision/Garmin audits,
+and the Gitleaks history scan passed. RTK was unavailable, so the allowed gate programs ran directly.
+
+## Live availability and resumption
+
+Tailscale private-route preflight passed on Windows. The current node was created after the
+historical approved deployment and has no tags. The prior tagged-node grant does not establish
+access policy for it. Status showed no Serve route, no Funnel route and no Core listener. The
+launch command is documented in the [iPhone operations guide](../../LAPTOP_PWA_OPERATIONS.md#open-jarvis-on-iphone).
+Use it when the intended TCP 443 private grant and hostname disclosure have been reviewed for
+the current node. Connect the existing browser identity or use the existing enrollment procedure
+under its authority.
+
+The bounded Garmin Core check returned unavailable. The locked bridge imports succeeded and its
+protected store had no saved session. Live Garmin requires a previously selected local session
+source or a separately authorized login and an existing approved device health scope.
+The web profile's connector and denial paths passed synthetic tests. No health values or
+credentials were retained in acceptance evidence.
+
+Physical phone checks are **skipped by owner; unverified**. Keep the native dependency
+publication hold. Native build/Xcode evidence remains below. The primary release count stays 19/19.
+
+Readiness estimate counts eight local delivery groups (package, chat/auth/recovery, files,
+dictation, scoped Garmin behavior, read-only tasks, public research and release checks) and two
+live setup groups (approved private route and protected Garmin session). Physical acceptance
+is tracked separately.
+
+## Prior native qualification
 
 - Status: `deferred`
 - Started / updated: 2026-12-05 / 2026-12-19

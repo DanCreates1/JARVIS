@@ -51,6 +51,7 @@ class Settings(BaseSettings):
         "public-research",
         "foreground-voice",
         "private-email",
+        "mobile-web",
     ] = "standard"
     ollama_base_url: AnyHttpUrl = AnyHttpUrl("http://127.0.0.1:11434")
     ollama_model: str = "qwen3:0.6b"
@@ -353,21 +354,14 @@ class Settings(BaseSettings):
     @model_validator(mode="after")
     def apply_runtime_profile(self) -> Settings:
         """Keep the opt-in text slice local even with older feature flags in dotenv."""
-        if self.runtime_profile in {
-            "prototype-text",
-            "daily-text",
-            "private-garmin",
-            "private-files",
-            "private-memory",
-            "public-research",
-            "foreground-voice",
-            "private-email",
-        }:
+        if self.runtime_profile != "standard":
             coding_requested = self.coding_context_enabled
             voice_requested = self.pwa_voice_enabled
             email_requested = self.email_enabled
             self.ollama_temperature = 0
             self.cloud_policy = "local_only"
+            if self.runtime_profile == "mobile-web":
+                self.max_cloud_cost_usd = 0
             self.local_model = self.ollama_model
             self.allow_remote_ollama = False
             self.web_host = "127.0.0.1"
@@ -388,15 +382,21 @@ class Settings(BaseSettings):
                 "pwa_voice_enabled",
             ):
                 setattr(self, name, False)
-            self.research_enabled = self.runtime_profile == "public-research"
-            self.pwa_voice_enabled = self.runtime_profile == "foreground-voice" and voice_requested
+            self.research_enabled = self.runtime_profile in {"public-research", "mobile-web"}
+            self.pwa_voice_enabled = (
+                self.runtime_profile in {"foreground-voice", "mobile-web"} and voice_requested
+            )
             self.automatic_research_enabled = self.research_enabled
-            self.attachments_enabled = self.runtime_profile == "private-files"
+            self.attachments_enabled = self.runtime_profile in {"private-files", "mobile-web"}
             self.email_enabled = self.runtime_profile == "private-email" and email_requested
             self.coding_context_enabled = (
                 self.runtime_profile == "private-memory" and coding_requested
             )
         return self
+
+    @property
+    def garmin_available(self) -> bool:
+        return self.runtime_profile in {"standard", "private-garmin", "mobile-web"}
 
     @model_validator(mode="after")
     def require_explicit_remote_opt_in(self) -> Settings:

@@ -4,6 +4,8 @@ param(
     [string]$Action = "Preflight",
     [ValidateRange(1, 65535)]
     [int]$Port = 8765,
+    [switch]$MobileWeb,
+    [switch]$WithVoice,
     [switch]$AcknowledgeCertificateTransparency,
     [switch]$AcknowledgePrivateGrant
 )
@@ -57,7 +59,7 @@ function Get-PrivatePlan {
     $status = Invoke-Tailscale -Executable $Tailscale -Arguments @("status", "--json")
     [IO.File]::WriteAllLines($statusPath, $status.Output)
     try {
-        $rendered = & uv run jarvis remote deployment-plan `
+        $rendered = & uv run --locked python -m jarvis remote deployment-plan `
             --tailscale-status-json $statusPath `
             --backend-port $BackendPort
         if ($LASTEXITCODE -ne 0) {
@@ -221,6 +223,10 @@ function Stop-OwnedServe {
 
 $tailscale = Get-TailscaleCommand
 
+if ($WithVoice -and -not $MobileWeb) {
+    throw "WithVoice requires MobileWeb and existing enabled host voice controls."
+}
+
 if ($Action -eq "Stop") {
     Stop-OwnedServe -Tailscale $tailscale
     exit 0
@@ -288,18 +294,31 @@ $previousHost = $env:JARVIS_WEB_HOST
 $previousPort = $env:JARVIS_WEB_PORT
 $previousOrigins = $env:JARVIS_TRUSTED_BROWSER_ORIGINS
 $previousPythonIoEncoding = $env:PYTHONIOENCODING
+$previousProfile = $env:JARVIS_RUNTIME_PROFILE
+$previousModel = $env:JARVIS_OLLAMA_MODEL
+$previousVoice = $env:JARVIS_PWA_VOICE_ENABLED
 try {
     $env:JARVIS_WEB_HOST = "127.0.0.1"
     $env:JARVIS_WEB_PORT = [string]$Port
     $env:JARVIS_TRUSTED_BROWSER_ORIGINS = ConvertTo-Json -InputObject @($plan.origin) -Compress
     $env:PYTHONIOENCODING = "utf-8"
-    & uv run jarvis doctor
+    $runArguments = @("run", "--locked")
+    if ($MobileWeb) {
+        $env:JARVIS_RUNTIME_PROFILE = "mobile-web"
+        $env:JARVIS_OLLAMA_MODEL = "qwen3:1.7b"
+        $env:JARVIS_PWA_VOICE_ENABLED = if ($WithVoice) { "true" } else { "false" }
+        if ($WithVoice) {
+            $runArguments += @("--extra", "voice")
+        }
+    }
+    $runArguments += @("python", "-m", "jarvis")
+    & uv @runArguments doctor
     if ($LASTEXITCODE -ne 0) {
         throw "JARVIS diagnostics failed; private listener not started."
     }
     Write-Host "Private PWA: $($plan.origin)/app/"
     Write-Host "Press Ctrl+C to stop JARVIS; Serve rollback runs automatically."
-    & uv run jarvis serve
+    & uv @runArguments serve
     if ($LASTEXITCODE -ne 0) {
         throw "JARVIS server exited with code $LASTEXITCODE."
     }
@@ -309,6 +328,9 @@ finally {
     $env:JARVIS_WEB_PORT = $previousPort
     $env:JARVIS_TRUSTED_BROWSER_ORIGINS = $previousOrigins
     $env:PYTHONIOENCODING = $previousPythonIoEncoding
+    $env:JARVIS_RUNTIME_PROFILE = $previousProfile
+    $env:JARVIS_OLLAMA_MODEL = $previousModel
+    $env:JARVIS_PWA_VOICE_ENABLED = $previousVoice
     if (Test-Path -LiteralPath $markerPath -PathType Leaf) {
         Stop-OwnedServe -Tailscale $tailscale
     }

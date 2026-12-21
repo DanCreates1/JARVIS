@@ -61,6 +61,13 @@ unverified**; native/provider changes remain held. Planning grants no consequent
 The [Windows laptop/PWA operations guide](LAPTOP_PWA_OPERATIONS.md) defines normal startup,
 failure recovery, verified snapshots and operator rollback with one canonical Core.
 
+**Mobile web profile (Phase 21):** the Home Screen app shares the Windows PWA and one Core.
+`mobile-web` composes local chat, owned attachments, scoped read-only Garmin and tasks, and
+bounded explicit public-source research. Foreground voice additionally requires the existing
+host gate. Gmail, Calendar, briefing, memory review and Windows effects use their trusted-laptop
+workflows. The selected app still uses application identity over an approved private HTTPS
+origin. [iPhone startup](LAPTOP_PWA_OPERATIONS.md#open-jarvis-on-iphone).
+
 **Daily text extension (Phase 7):** explicit `daily-text` reuses this Core/store/PWA and the
 prototype's local-only capability restrictions. It adds generic transient response-format guidance
 and fixes local text routing to non-thinking generation without fallback roles. Full-context privacy,

@@ -29,7 +29,7 @@ from tests.security.test_attachment_processing import pdf
 UPLOAD = "/api/v1/client/attachments/" + "1" * 32
 
 
-@pytest.fixture(params=["standard", "private-files"])
+@pytest.fixture(params=["standard", "private-files", "mobile-web"])
 def workflows(tmp_path: Path, request):
     settings = Settings(
         data_dir=tmp_path,
